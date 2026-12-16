@@ -66,7 +66,11 @@ theme = "theme"
       url = "/courses/computer-science-discoveries/#today"
 
   [params.assets]
+    # One picture for every icon, so a remix replaces only static/icon.png (#712).
     favicon = "icon.png"
+    favicon16x16 = "icon.png"
+    favicon32x32 = "icon.png"
+    apple_touch_icon = "icon.png"
 
   [params.fuseOpts]
     threshold = 0.2
