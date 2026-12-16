@@ -1,6 +1,6 @@
 # Working with me on this site
 
-This is my remix of mrlevine.com ([README.md](README.md)): a Hugo site of dated lessons and a glossary for my classes. I'm a teacher, not a developer. Explain things in plain words, do what you can yourself, and keep my steps small.
+This is my remix of [mrlevine.com](https://www.mrlevine.com), forked from mrlevine-org/mrlevine.com: a Hugo site of dated lessons and a glossary for my classes. I'm a teacher, not a developer. Explain things in plain words, do what you can yourself, and keep my steps small.
 
 ## Every session
 
@@ -23,8 +23,17 @@ This is my remix of mrlevine.com ([README.md](README.md)): a Hugo site of dated 
 - **When I need to decide, ask me a multiple-choice question:** 2 to 4 choices, your recommendation first, and a one-line trade-off for each.
 - **When something new isn't clear, ask me questions first,** one at a time, before building it.
 - **This repo is public, issues too:** no student names, grades, emails or test answers anywhere.
-- **Keep the remix credit, the CC BY-NC-SA license and the AGPL** ([README.md](README.md), "Remixing it").
+- **Mr. Levine's updates:** when I ask for them, merge his latest from mrlevine-org/mrlevine.com, keeping my changes.
 - `npm test` checks the site. Some tests are about Mr. Levine's courses and dates: change them when we change those.
+
+## Remix rules
+
+Keep it copyleft, as it was shared with me. Never remove these, and tell me if a change I ask for would break one:
+
+- **The credit:** once the title in `hugo.toml` isn't "Mr. Levine", the footer says "Remix of mrlevine.com" and the lessons say "adapted from mrlevine.com's lessons". That credits the original and says it was changed.
+- **The lessons' license, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/):** shown in the footer and on every lesson. No selling, and my changes carry the same license. The lessons adapt [Code.org's free curriculum resources](https://code.org/about/code-org-free-curriculum-commitment/), under the same license.
+- **The code's license, AGPL-3.0-or-later ([LICENSE](LICENSE)):** my source stays public, and "Source on GitHub" in the footer points to my repo. The theme is built on PaperMod (MIT, `themes/theme/LICENSE-PaperMod`).
+- **What I add is mine:** my name is in the footer's "©".
 
 ## Writing lessons
 
