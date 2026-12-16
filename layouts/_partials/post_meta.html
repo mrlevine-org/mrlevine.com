@@ -1,0 +1,89 @@
+{{- /* A lesson's header line, as on the old site: the class day (linking to the calendar), its unit, a QR button, and the
+       unit's dots (#687). Dates come from schedule.html, so a course with several starts shows its latest run. */ -}}
+{{- $lesson := . }}
+{{- $course := .Parent }}
+{{- $entry := false }}
+{{- if and (eq .Section "courses") .File }}
+  {{- range partialCached "schedule.html" $course $course.RelPermalink }}{{ if eq .lesson $lesson }}{{ $entry = . }}{{ end }}{{ end }}
+{{- end }}
+{{- if $entry }}
+  {{- $fmt := site.Params.dateFormat | default ":date_long" }}
+  {{- $first := time.AsTime $entry.first }}
+  {{- $label := $first | time.Format $fmt }}
+  {{- if ne $entry.first $entry.last }}{{ $label = printf "%s&nbsp;&nbsp;&ndash;&nbsp;&nbsp;%s" $label ((time.AsTime $entry.last) | time.Format $fmt) }}{{ end }}
+  <a href="{{ $course.RelPermalink }}#{{ $entry.first }}" title="View in Calendar">{{ $label | safeHTML }}</a>&nbsp;·&nbsp;
+  {{- /* The old site's units: each test ends one, and lessons after a test tagged with its units stay in that unit. */ -}}
+  {{- $pages := $course.RegularPages.ByWeight }}
+  {{- $unitNum := 0 }}{{ $hereNum := 0 }}{{ $afterTest := false }}{{ $testUnits := "" }}{{ $unitNums := slice }}
+  {{- range $p := $pages }}
+    {{- $units := delimit ($p.Params.units | default slice) "|" }}
+    {{- if and $afterTest (or (eq $units "") (ne $units $testUnits)) }}{{ $unitNum = add $unitNum 1 }}{{ $afterTest = false }}{{ end }}
+    {{- if hasPrefix $p.File.ContentBaseName "test-" }}{{ $afterTest = true }}{{ $testUnits = $units }}{{ end }}
+    {{- if eq $p $lesson }}{{ $hereNum = $unitNum }}{{ end }}
+    {{- $unitNums = $unitNums | append $unitNum }}
+  {{- end }}
+  {{- $mates := slice }}{{ $test := false }}{{ $tagged := cond (gt (len (.GetTerms "units")) 0) $lesson false }}
+  {{- range $i, $p := $pages }}
+    {{- if eq (index $unitNums $i) $hereNum }}
+      {{- $mates = $mates | append $p }}
+      {{- if hasPrefix $p.File.ContentBaseName "test-" }}{{ $test = $p }}{{ end }}
+      {{- if and (not $tagged) (gt (len ($p.GetTerms "units")) 0) }}{{ $tagged = $p }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- /* A tagged lesson is in the unit its own tags name (the tests that ended units are hidden drafts here); the grouping above only serves untagged ones. */ -}}
+  {{- $show := $test }}
+  {{- with .Params.units }}
+    {{- $own := index . (sub (len .) 1) }}
+    {{- $mates = slice }}
+    {{- range $p := $pages }}{{ with $p.Params.units }}{{ if eq (index . (sub (len .) 1)) $own }}{{ $mates = $mates | append $p }}{{ end }}{{ end }}{{ end }}
+    {{- $show = true }}{{ $tagged = $lesson }}
+  {{- end }}
+  {{- if $show }}
+    {{- with $tagged }}{{ with index (last 1 (.GetTerms "units")) 0 }}<a href="{{ .RelPermalink }}" title="View Unit">{{ .LinkTitle }}</a>{{ end }}
+    {{- else }}<span>{{ strings.TrimPrefix "Test: " $test.Title }}</span>{{ end }}&nbsp;·&nbsp;
+  {{- end }}
+  {{- with images.QR .Permalink -}}
+    <button type="button" class="post-qr-button" onclick="document.getElementById('post-qr').showModal()" title="Show QR Code">QR</button>
+    <dialog id="post-qr" class="post-qr" onclick="if (event.target === this) this.close()">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="QR code for this lesson">
+    </dialog>
+  {{- end }}
+
+  {{- /* The unit's dots: its lessons in course order, one per class day, each on its date. */ -}}
+  {{- if $show }}
+  {{- $dates := dict }}
+  {{- range partialCached "schedule.html" $course $course.RelPermalink }}{{ $dates = merge $dates (dict .lesson.RelPermalink .first) }}{{ end }}
+  {{- $days := partialCached "class-days.html" . }}
+  {{- $at := dict }}
+  {{- range $i, $day := $days }}{{ $at = merge $at (dict $day $i) }}{{ end }}
+  {{- $prev := "" }}
+  {{- with index $mates 0 }}{{ with index $at (index $dates .RelPermalink) }}{{ if gt . 0 }}{{ $prev = index $days (sub . 1) }}{{ end }}{{ end }}{{ end }}
+  <div class="unit-progress" data-prev="{{ $prev }}">
+  {{- range $mates }}
+    {{- $p := . }}
+    {{- $n := .Params.days | default 1 }}
+    {{- $isTest := hasPrefix .File.ContentBaseName "test-" }}
+    {{- range $k := seq $n }}
+      {{- $when := index $days (add (index $at (index $dates $p.RelPermalink)) (sub $k 1)) }}
+      {{- $title := printf "%s%s · %s" ($p.Title | plainify) (cond (gt $n 1) (printf " (Day %d)" $k) "") ((time.AsTime $when) | time.Format $fmt) }}
+    <a class="unit-progress-dot{{ if $isTest }} is-test{{ end }}{{ if eq $p $lesson }} is-here{{ end }}" href="{{ $p.RelPermalink }}" data-date="{{ $when }}" title="{{ $title }}" aria-label="{{ $title }}">
+      {{- if $isTest }}<span>{{ ":memo:" | emojify }}</span>{{ end -}}
+    </a>
+    {{- end }}
+  {{- end }}
+  </div>
+  <script>
+    (() => {
+      const el = document.currentScript.previousElementSibling;
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      const dots = [...el.querySelectorAll(".unit-progress-dot")];
+      dots.forEach((dot) => {
+        if (dot.dataset.date < today) dot.dataset.state = "past";
+      });
+      const next = dots.findIndex((dot) => dot.dataset.date >= today);
+      if (next > 0 || (next === 0 && el.dataset.prev < today)) dots[next].dataset.state = "today";
+    })();
+  </script>
+  {{- end }}
+{{- end }}

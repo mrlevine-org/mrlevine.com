@@ -97,10 +97,27 @@ test("Iteration's glossary page lists Loops Explore", () => {
   assert.match(html, /<a href=\/courses\/computer-science-principles\/loops-explore\/>Loops Explore<\/a>/);
 });
 
-test("a lesson shows its unit progress, and a unit page lists its lessons", () => {
+test("a lesson's header has its class day, unit, QR button and the unit's dots; Prev and Next stay in its course (#687)", () => {
   const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
-  assert.match(lesson, /<a href=\/units\/lists-loops-and-traversals\/>Lists, Loops, and Traversals<\/a>:\s*lesson \d+ of \d+/);
+  assert.match(lesson, /<a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a>/);
+  assert.match(lesson, /<a href=\/units\/lists-loops-and-traversals\/ title="View Unit">Lists, Loops, and Traversals<\/a>/);
+  assert.match(lesson, /class=post-qr-button/);
+  assert.equal((lesson.match(/<a class="?unit-progress-dot/g) ?? []).length, 18, "one dot per class day in the unit, as on the old site");
+  assert.match(lesson, /class="?unit-progress-dot is-here"? href=\/courses\/computer-science-principles\/loops-explore\//);
+  const nav = lesson.slice(lesson.indexOf("paginav"));
+  assert.match(nav, /class=prev href=\S*\/courses\/computer-science-principles\/lists-make\//);
+  assert.match(nav, /class=next href=\S*\/courses\/computer-science-principles\/loops-investigate\//);
   assert.match(readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8"), /lesson-card.*loops-explore/);
+});
+
+test("every lesson's Prev and Next stay inside its own course (#687)", () => {
+  for (const path of pages().filter((p) => /^courses\/[^/]+\/[^/]+\/index\.html$/.test(p))) {
+    const course = path.split("/")[1];
+    const html = readFileSync(`public/${path}`, "utf8");
+    for (const [, href] of html.slice(html.indexOf("paginav") >= 0 ? html.indexOf("paginav") : html.length).matchAll(/class="?(?:prev|next)"? href=(\S+)/g)) {
+      assert.match(href, new RegExp(`/courses/${course}/`), `${path} -> ${href}`);
+    }
+  }
 });
 
 // Videos live in the media bucket (root ADR 0014, #446).

@@ -1,14 +1,5 @@
-{{- /* On a lesson: its unit progress. On a glossary page: the lessons that mention it. */ -}}
-{{- if and (eq .Section "courses") .Params.units -}}
-  {{- $unit := index .Params.units (sub (len .Params.units) 1) -}}
-  {{- $page := . -}}
-  {{- $mates := slice -}}
-  {{- range .Parent.RegularPages.ByWeight }}{{ with .Params.units }}{{ if eq (index . (sub (len .) 1)) $unit }}{{ $mates = $mates | append $.Permalink }}{{ end }}{{ end }}{{ end -}}
-  {{- $n := 1 -}}
-  {{- range $i, $p := $mates }}{{ if eq $p $page.Permalink }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
-  <p class="unit-progress">{{ range $page.GetTerms "units" }}{{ if eq .Title $unit }}<a href="{{ .RelPermalink }}">{{ $unit }}</a>{{ end }}{{ end }}:
-    lesson {{ $n }} of {{ len $mates }} <progress value="{{ $n }}" max="{{ len $mates }}" aria-label="Lesson {{ $n }} of {{ len $mates }} in this unit"></progress></p>
-{{- else if eq .Section "glossary" -}}
+{{- /* On a glossary page: the lessons that mention it. */ -}}
+{{- if eq .Section "glossary" -}}
   {{- $term := .Title -}}
   {{- $needle := printf `define "%s"` $term -}}
   {{- $link := printf "(/glossary/%s/)" (path.Base .RelPermalink) -}}

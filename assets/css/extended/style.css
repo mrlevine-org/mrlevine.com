@@ -1,4 +1,12 @@
 /* In dark mode, lesson drawings (SVGs in /images) are inverted: draw each for light mode with a transparent background. */
+:root {
+  --today-accent: #24707f;
+}
+
+:root[data-theme="dark"] {
+  --today-accent: #53a1b3;
+}
+
 :root[data-theme="dark"] img[src^="/images/"][src$=".svg"] {
   filter: invert(1) hue-rotate(180deg);
 }
@@ -37,4 +45,83 @@ body:has(.footer-remix) .main {
 }
 body:has(.footer-remix) .main .profile {
   min-height: calc(100vh - var(--header-height) - var(--footer-height) - 38px - (var(--gap) * 2));
+}
+
+/* The lesson header, from the old site (#687). */
+.post-qr-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+.post-qr {
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.post-qr::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.post-qr img {
+  width: min(80vmin, 480px);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.unit-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--content-gap);
+}
+
+.unit-progress-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--secondary);
+  border-radius: 50%;
+  text-decoration: none !important;
+}
+
+.unit-progress-dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.unit-progress-dot[data-state="past"] {
+  background: var(--secondary);
+}
+
+.unit-progress-dot[data-state="today"] {
+  border-color: var(--today-accent);
+  background: var(--today-accent);
+}
+
+.unit-progress-dot.is-here {
+  outline: 2px solid var(--today-accent);
+  outline-offset: 2px;
+}
+
+.unit-progress-dot.is-test {
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  line-height: 1;
+}
+
+.unit-progress-dot.is-test[data-state="past"] > span {
+  opacity: 0.6;
 }
