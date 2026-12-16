@@ -1,0 +1,79 @@
+# www.mrlevine.com at the switch (root ADR 0015); until then the preview address.
+baseURL = "https://mrlevine.heyyy.website/"
+locale = "en-us"
+title = "Mr. Levine"
+enableEmoji = true
+buildFuture = true
+
+# heyyy's shared theme (heyyy ADR 0021).
+theme = "theme"
+
+# A unit is the group of lessons a lesson's `units` front matter names.
+[taxonomies]
+  unit = "units"
+
+[pagination]
+  pagerSize = 1000
+
+[outputs]
+  home = ["html", "rss", "json"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  noClasses = false
+
+[[menus.main]]
+  name = "Calendar"
+  pageRef = "/calendar"
+[[menus.main]]
+  name = "Courses"
+  pageRef = "/courses"
+[[menus.main]]
+  name = "Glossary"
+  pageRef = "/glossary"
+[[menus.main]]
+  name = "Search"
+  pageRef = "/search"
+
+[params]
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  dateFormat = "Mon, Jan 2"
+  # The glossary's mentions and the lessons are pages of the site's own sections.
+  mainSections = ["courses"]
+
+  # A remix changes this link to its own repo, as AGPL asks.
+  [params.footer]
+    text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
+
+  # The original. A remix (another title) credits it in the footer and every lesson (#666, #678).
+  [params.original]
+    name = "Mr. Levine"
+    credit = "mrlevine.com"
+    url = "https://www.mrlevine.com/"
+
+  [params.profileMode]
+    enabled = true
+    title = "Computer Science Teacher"
+    subtitle = ":round_pushpin: Archbishop McCarthy High School"
+    imageUrl = "icon.png"
+    imageTitle = "Mr. Levine"
+    imageWidth = 200
+    imageHeight = 200
+    [[params.profileMode.buttons]]
+      name = "AP Computer Science Principles"
+      url = "/courses/computer-science-principles/"
+    [[params.profileMode.buttons]]
+      name = "Artificial Intelligence in the World"
+      url = "/courses/artificial-intelligence-foundations/"
+    [[params.profileMode.buttons]]
+      name = "Computer Fundamentals"
+      url = "/courses/computer-science-discoveries/"
+
+  [params.assets]
+    favicon = "icon.png"
+
+  [params.fuseOpts]
+    threshold = 0.2
+    keys = ["name", "summary", "content"]

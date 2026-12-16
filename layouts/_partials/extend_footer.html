@@ -1,0 +1,5 @@
+{{- /* A remix (a site with another title) credits the original, on a line under PaperMod's footer (#678). */ -}}
+{{- $original := site.Params.original }}
+{{- if and $original (ne site.Title $original.name) }}
+<div class="footer footer-remix" id="remix">Remix of <a href="{{ $original.url }}">{{ $original.credit }}</a></div>
+{{- end }}

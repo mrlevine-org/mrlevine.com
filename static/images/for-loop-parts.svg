@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <text x="320" y="70" font-family="monospace" font-size="24">for (<tspan fill="#2166ac">var i = 0;</tspan> <tspan fill="#b2182b">i &lt; 5;</tspan> <tspan fill="#1b7837">i++</tspan>) {</text>
+  <line x1="255" y1="88" x2="255" y2="125" stroke="#2166ac" stroke-width="2"/>
+  <line x1="385" y1="88" x2="385" y2="125" stroke="#b2182b" stroke-width="2"/>
+  <line x1="463" y1="88" x2="463" y2="125" stroke="#1b7837" stroke-width="2"/>
+  <text x="200" y="150" fill="#2166ac" font-weight="bold">1. Start</text><text x="200" y="172">runs once</text>
+  <text x="340" y="150" fill="#b2182b" font-weight="bold">2. Condition</text><text x="340" y="172">checked every round</text>
+  <text x="500" y="150" fill="#1b7837" font-weight="bold">3. Update</text><text x="500" y="172">after every round</text>
+</svg>

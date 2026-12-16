@@ -1,0 +1,7 @@
+### Question of the Day
+Record the Question of the Day and answer it concisely in your own words or bullet points:
+
+"{{ .Get "question" }}"
+{{ with .Get "hint" }}
+_(Hint: {{ . }})_
+{{ end }}

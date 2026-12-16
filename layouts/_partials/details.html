@@ -1,0 +1,4 @@
+{{- /* A collapsed block of Markdown: partial "details.html" (dict "page" . "summary" "..." "markdown" "...") */ -}}
+<details><summary>{{ .summary | markdownify }}</summary>
+{{ .markdown | .page.RenderString (dict "display" "block") }}
+</details>

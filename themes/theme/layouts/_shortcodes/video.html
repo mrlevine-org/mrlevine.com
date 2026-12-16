@@ -1,0 +1,21 @@
+{{- /*
+  A captioned video from the shared media bucket (root ADR 0014).
+  {{< video name="how-computers-work-data-and-binary" title="How Computers Work - Data and Binary" >}}
+  Files are <mediaURL>/videos/<name>.mp4, .vtt (captions, required) and .jpg (poster).
+  credit="code.org" (default) adds Code.org's license line; credit="none" leaves it out.
+*/ -}}
+{{- $name := .Get "name" -}}
+{{- $title := .Get "title" -}}
+{{- if not (and $name $title) }}{{ errorf "video shortcode needs name and title: %s" .Position }}{{ end -}}
+{{- $credit := .Get "credit" | default "code.org" -}}
+{{- $base := printf "%s/videos/%s" (site.Params.mediaURL | default "https://media.mrlevine.com") $name -}}
+<figure class="video">
+  <video controls preload="metadata" poster="{{ $base }}.jpg" aria-label="{{ $title }}" crossorigin="anonymous">
+    <source src="{{ $base }}.mp4" type="video/mp4">
+    <track kind="captions" src="{{ $base }}.vtt" srclang="en" label="English" default>
+    <a href="{{ $base }}.mp4">{{ $title }}</a>
+  </video>
+  {{- if eq $credit "code.org" }}
+  <figcaption><a href="{{ $base }}.mp4">{{ $title }}</a> © {{ now.Year }} by <a href="https://code.org/about/code-org-free-curriculum-commitment/">Code.org</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. This video keeps that license; the rest of the page does not.</figcaption>
+  {{- end }}
+</figure>

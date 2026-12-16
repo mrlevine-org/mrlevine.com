@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <rect x="20" y="80" width="130" height="70" rx="10" fill="#92c5de" stroke="#333"/>
+  <text x="85" y="110">Button click</text><text x="85" y="132" font-family="monospace">onEvent()</text>
+  <line x1="150" y1="115" x2="200" y2="115" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="60" width="200" height="110" rx="4" fill="#f4a582" stroke="#333"/>
+  <text x="300" y="88" font-weight="bold">Loop: i from 0 to 19</text>
+  <text x="300" y="115" font-family="monospace">pick an item from</text>
+  <text x="300" y="137" font-family="monospace">the list</text>
+  <text x="300" y="159" font-family="monospace">show it in "icon" + i</text>
+  <line x1="400" y1="115" x2="450" y2="115" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="455" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="489" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="523" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="557" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="591" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="455" y="90" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="489" y="90" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="523" y="90" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="557" y="90" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="591" y="90" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="455" y="120" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="489" y="120" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="523" y="120" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="557" y="120" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="591" y="120" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="455" y="150" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="489" y="150" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="523" y="150" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="557" y="150" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <rect x="591" y="150" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
+  <text x="540" y="200">20 icons, updated at once</text>
+</svg>

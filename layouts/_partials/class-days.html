@@ -1,0 +1,18 @@
+{{- /* Every class day of the year as "2006-01-02" strings, oldest first: weekdays that the events list doesn't mark No School or No Lesson. */ -}}
+{{- $off := slice -}}
+{{- $dates := slice -}}
+{{- range hugo.Data.events -}}
+  {{- $d := dateFormat "2006-01-02" .date -}}
+  {{- $dates = $dates | append $d -}}
+  {{- if in (slice "No School" "No Lesson") .type }}{{ $off = $off | append $d }}{{ end -}}
+{{- end -}}
+{{- $first := index (sort $dates) 0 -}}
+{{- $last := index (sort $dates) (sub (len $dates) 1) -}}
+{{- $days := slice -}}
+{{- $t := time.AsTime $first -}}
+{{- range seq 0 400 -}}
+  {{- $day := $t.AddDate 0 0 . -}}
+  {{- $s := $day.Format "2006-01-02" -}}
+  {{- if and (le $s $last) (ne $day.Weekday.String "Saturday") (ne $day.Weekday.String "Sunday") (not (in $off $s)) }}{{ $days = $days | append $s }}{{ end -}}
+{{- end -}}
+{{- return $days -}}

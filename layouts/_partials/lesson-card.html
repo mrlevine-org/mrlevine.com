@@ -1,0 +1,6 @@
+{{- /* A lesson as a card: its course, title, summary and units. */ -}}
+<article class="lesson-card">
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p><small>{{ .Parent.Title }}{{ with .Params.units }} · {{ delimit . ", " }}{{ end }}</small></p>
+  {{- with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}
+</article>

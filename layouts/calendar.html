@@ -1,0 +1,56 @@
+{{- define "main" }}
+{{- $fmt := "Mon, Jan 2" -}}
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+  <div class="post-content md-content">
+  {{- if eq .Kind "section" }}
+    {{ .Content }}
+    <ol class="schedule">
+    {{- range partial "schedule.html" . }}
+      <li{{ if gt .run 0 }} data-run="{{ .run }}"{{ end }}>
+        <time datetime="{{ .first }}">{{ time.Format $fmt .first }}{{ if ne .first .last }} to {{ time.Format $fmt .last }}{{ end }}</time>:
+        <a href="{{ .lesson.RelPermalink }}">{{ .lesson.Title }}</a>
+      </li>
+    {{- end }}
+    </ol>
+  {{- else }}
+    {{- /* Every class day, with each course's lesson on it, and the day's events. */ -}}
+    {{- $entries := slice -}}
+    {{- range (site.GetPage "/courses").Sections -}}
+      {{- $course := . -}}
+      {{- $days := partial "class-days.html" . -}}
+      {{- range partial "schedule.html" . -}}
+        {{- $lesson := . -}}
+        {{- range $days }}{{ if and (ge . $lesson.first) (le . $lesson.last) }}{{ $entries = $entries | append (dict "day" . "course" $course.Title "lesson" $lesson.lesson) }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    <p><a href="#" id="view-today">View Today</a></p>
+    {{- range sort (partial "class-days.html" .) }}
+    {{- $day := . }}
+    {{- with where $entries "day" $day }}
+    <section id="{{ $day }}" class="class-day">
+      <h2>{{ time.Format "Monday, Jan 2" $day }}</h2>
+      <ul>
+        {{- range hugo.Data.events }}{{ if eq (dateFormat "2006-01-02" .date) $day }}<li>{{ .title | markdownify }} ({{ .type }})</li>{{ end }}{{ end }}
+        {{- range . }}
+        <li>{{ .course }}: <a href="{{ .lesson.RelPermalink }}">{{ .lesson.Title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- end }}
+    <script>
+      // View Today: jump to today's class day, or the next one.
+      document.getElementById("view-today").addEventListener("click", function (e) {
+        var d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        var days = document.querySelectorAll("section.class-day");
+        for (var i = 0; i < days.length; i++) if (days[i].id >= t) { e.preventDefault(); days[i].scrollIntoView(); location.hash = days[i].id; return; }
+      });
+    </script>
+  {{- end }}
+  </div>
+</article>
+{{- end }}

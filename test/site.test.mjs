@@ -1,0 +1,142 @@
+// Builds the site and checks that it keeps the old addresses and stays public-safe (root ADR 0015, #443).
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { execSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+before(() => execSync("hugo --minify --gc", { stdio: "inherit" }));
+
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+const norm = (p) => p.replace(/\\/g, "/");
+const markdown = () => walk("content").map(norm).filter((f) => f.endsWith(".md"));
+const isDraft = (file) => /^draft: true$/m.test(readFileSync(file, "utf8").split("\n---")[0]);
+const pages = () => walk("public").map(norm).filter((f) => f.endsWith("index.html") && !f.includes("/page/") && !f.startsWith("public/examples/")).map((f) => f.slice("public/".length));
+
+test("every lesson and glossary page that isn't a draft keeps its old address", () => {
+  let checked = 0;
+  for (const file of markdown().filter((f) => /^content\/(courses\/[^/]+|glossary)\/[^/_][^/]*\.md$/.test(f))) {
+    const address = file.replace(/^content\//, "").replace(/\.md$/, "");
+    assert.equal(existsSync(`public/${address}/index.html`), !isDraft(file), `${address}${isDraft(file) ? " is a draft" : ""}`);
+    checked++;
+  }
+  assert.ok(checked > 380, `only ${checked} pages checked`);
+  for (const path of ["courses/computer-science-principles/loops-explore", "courses/artificial-intelligence-foundations/encryption", "glossary/abstraction", "calendar", "search", "units"]) {
+    assert.ok(existsSync(`public/${path}/index.html`), path);
+  }
+});
+
+test("the three courses are there, with the old home page buttons", () => {
+  for (const course of ["computer-science-principles", "artificial-intelligence-foundations", "computer-science-discoveries"]) assert.ok(existsSync(`public/courses/${course}/index.html`), course);
+  const home = readFileSync("public/index.html", "utf8");
+  for (const name of ["AP Computer Science Principles", "Artificial Intelligence in the World", "Computer Fundamentals"]) assert.match(home, new RegExp(name));
+});
+
+test("every page has a language, one h1, a skip link, and every image an alt attribute", () => {
+  for (const path of pages()) {
+    const html = readFileSync(`public/${path}`, "utf8");
+    assert.match(html, /<html lang=/, path);
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${path}: one h1`);
+    assert.match(html, /href=#main|href="#main"/, `${path}: skip link`);
+    for (const img of html.match(/<img[^>]*>/g) ?? []) assert.match(img, /\salt[\s=>]/, `${path}: ${img.slice(0, 80)}`);
+  }
+});
+
+test("no lesson shows an unrendered shortcode, and the custom ones work", () => {
+  for (const path of pages()) assert.doesNotMatch(readFileSync(`public/${path}`, "utf8"), /\{\{[<%]/, path);
+  const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
+  assert.match(lesson, /<details>/);
+  assert.match(lesson, /Iteration<\/strong>|Iteration<\/a><\/strong>/);
+  assert.match(lesson, /CC BY-NC-SA 4\.0/);
+});
+
+test("videos are named, not linked: no lesson still points at /videos/", () => {
+  for (const file of markdown()) assert.doesNotMatch(readFileSync(file, "utf8"), /src="\/videos\//, file);
+});
+
+test("nothing private or personal is here: no tests, Canvas or grading files, and no emails or phone numbers in the writing", () => {
+  for (const dir of ["assessments", "canvas", "grading"]) assert.ok(!existsSync(dir), `${dir}/ must stay out`);
+  for (const file of markdown()) {
+    const text = readFileSync(file, "utf8");
+    assert.doesNotMatch(text, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, `${file}: an email`);
+    assert.doesNotMatch(text, /\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/, `${file}: a phone number`);
+  }
+});
+
+// Lesson dates (root ADR 0015, #444).
+const day = (html, date) => (html.match(new RegExp(`id=${date} class=class-day>.*?</section>`)) ?? [""])[0];
+const calendar = () => readFileSync("public/calendar/index.html", "utf8");
+
+test("AP CSP's Loops Explore lands on 2027-01-04", () => {
+  assert.match(day(calendar(), "2027-01-04"), /AP Computer Science Principles: <a href=\/courses\/computer-science-principles\/loops-explore\/>/);
+  assert.match(readFileSync("public/courses/computer-science-principles/index.html", "utf8"), /datetime=2027-01-04>[^<]*<\/time>:\s*<a href=\/courses\/computer-science-principles\/loops-explore\/>/);
+});
+
+test("a No School day has no lesson, and a Shorter Classes day still does", () => {
+  assert.equal(day(calendar(), "2026-09-07"), "", "Labor Day (No School)");
+  assert.match(day(calendar(), "2026-08-26"), /<a href=/, "All School Mass (Shorter Classes)");
+});
+
+test("AI in the World starts over on 2027-01-04, with its first lesson", () => {
+  const first = readdirSync("content/courses/artificial-intelligence-foundations").filter((f) => !f.startsWith("_"))
+    .map((f) => ({ f, text: readFileSync(`content/courses/artificial-intelligence-foundations/${f}`, "utf8") }))
+    .filter((p) => !isDraft(`content/courses/artificial-intelligence-foundations/${p.f}`))
+    .sort((a, b) => Number(a.text.match(/^weight: (\d+)/m)[1]) - Number(b.text.match(/^weight: (\d+)/m)[1]))[0].f.replace(/\.md$/, "");
+  assert.match(day(calendar(), "2027-01-04"), new RegExp(`Artificial Intelligence in the World: <a href=/courses/artificial-intelligence-foundations/${first}/>`));
+});
+
+test("Computer Fundamentals has no dates in Q3", () => {
+  assert.doesNotMatch(readFileSync("public/courses/computer-science-discoveries/index.html", "utf8"), /datetime=2027/);
+});
+
+// Lesson parts (root ADR 0015, #445).
+test("Iteration's glossary page lists Loops Explore", () => {
+  const html = readFileSync("public/glossary/iteration/index.html", "utf8");
+  assert.match(html, /Lessons that mention Iteration/);
+  assert.match(html, /<a href=\/courses\/computer-science-principles\/loops-explore\/>Loops Explore<\/a>/);
+});
+
+test("a lesson shows its unit progress, and a unit page lists its lessons", () => {
+  const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
+  assert.match(lesson, /<a href=\/units\/lists-loops-and-traversals\/>Lists, Loops, and Traversals<\/a>:\s*lesson \d+ of \d+/);
+  assert.match(readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8"), /lesson-card.*loops-explore/);
+});
+
+// Videos live in the media bucket (root ADR 0014, #446).
+test("every lesson video has its file, captions and poster in the bucket", async () => {
+  const names = new Set(markdown().flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\{\{< video name="([^"]+)"/g)].map((m) => m[1])));
+  assert.ok(names.size >= 38, `only ${names.size} videos used`);
+  for (const name of names) {
+    for (const ext of ["mp4", "vtt", "jpg"]) {
+      const res = await fetch(`https://media.mrlevine.com/videos/${name}.${ext}`, { method: "HEAD" });
+      assert.equal(res.status, 200, `${name}.${ext}`);
+    }
+  }
+});
+
+test("Binary's glossary page has the video", () => {
+  assert.match(readFileSync("public/glossary/binary/index.html", "utf8"), /how-computers-work-data-and-binary\.mp4/);
+});
+
+const footerText = (html) => html.slice(html.indexOf("<footer")).replace(/<[^>]+>/g, " ").replace(/&#183;/g, "·").replace(/\s+/g, " ");
+
+test("every page's footer has the license and a link to the source on GitHub (#678)", () => {
+  for (const path of pages()) {
+    const html = readFileSync(`public/${path}`, "utf8");
+    assert.match(footerText(html), /CC BY-NC-SA 4\.0 · Source on GitHub/, path);
+    assert.match(html, /href=https:\/\/github\.com\/mrlevine-org\/mrlevine\.com>GitHub/, path);
+  }
+});
+
+test("a remix (another title) credits mrlevine.com in its footer and lessons; his own site doesn't credit itself (#678)", () => {
+  const lesson = "courses/computer-science-principles/loops-explore/index.html";
+  assert.doesNotMatch(readFileSync(`public/${lesson}`, "utf8"), /mrlevine\.com's lessons|Remix of/);
+  const out = mkdtempSync(join(tmpdir(), "fork-"));
+  execSync(`hugo --minify -d "${out}"`, { stdio: "ignore", env: { ...process.env, HUGO_TITLE: "Mr. Pauley" } });
+  const text = readFileSync(join(out, lesson), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text, /by Mr\. Pauley is licensed/);
+  assert.match(text, /adapted from mrlevine\.com's lessons , which adapt Code\.org/);
+  assert.match(readFileSync(join(out, lesson), "utf8"), /<a href=https:\/\/www\.mrlevine\.com\/>mrlevine\.com's lessons<\/a>/);
+  assert.match(footerText(readFileSync(join(out, lesson), "utf8")), /Remix of mrlevine\.com/);
+});

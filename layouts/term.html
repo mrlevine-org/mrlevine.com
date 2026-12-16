@@ -1,0 +1,10 @@
+{{- define "main" }}
+<header class="page-header">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="post-content md-content">
+  <p>{{ len .Pages }} lessons.</p>
+  {{- range .Pages.ByWeight }}{{ partial "lesson-card.html" . }}{{ end }}
+</div>
+{{- end }}

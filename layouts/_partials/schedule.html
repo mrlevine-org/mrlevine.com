@@ -1,0 +1,24 @@
+{{- /* A course's lessons with their dates: a list of (lesson, run, first, last), where first and last are class days as "2006-01-02". A course's `start` is one date or a list of them; each start begins the lessons again, and a run ends when its lessons run out or the next start begins. */ -}}
+{{- $days := partial "class-days.html" . -}}
+{{- $starts := slice -}}
+{{- range (cond (reflect.IsSlice .Params.start) .Params.start (slice .Params.start)) -}}
+  {{- $starts = $starts | append (dateFormat "2006-01-02" .) -}}
+{{- end -}}
+{{- $starts = sort $starts -}}
+{{- $lessons := .RegularPages.ByWeight -}}
+{{- $out := slice -}}
+{{- range $run, $start := $starts -}}
+  {{- $end := "9999-12-31" -}}
+  {{- with index $starts (add $run 1) }}{{ $end = . }}{{ end -}}
+  {{- $mine := slice -}}
+  {{- range $days }}{{ if and (ge . $start) (lt . $end) }}{{ $mine = $mine | append . }}{{ end }}{{ end -}}
+  {{- $next := 0 -}}
+  {{- range $lessons -}}
+    {{- $n := .Params.days | default 1 -}}
+    {{- if le (add $next $n) (len $mine) -}}
+      {{- $out = $out | append (dict "lesson" . "run" $run "first" (index $mine $next) "last" (index $mine (sub (add $next $n) 1))) -}}
+      {{- $next = add $next $n -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

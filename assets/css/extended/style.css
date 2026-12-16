@@ -1,0 +1,40 @@
+/* In dark mode, lesson drawings (SVGs in /images) are inverted: draw each for light mode with a transparent background. */
+:root[data-theme="dark"] img[src^="/images/"][src$=".svg"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.md-content figure > figcaption {
+  text-align: center;
+}
+
+li::marker {
+  font-size: 11.1px;
+  color: var(--secondary);
+}
+
+code {
+  line-height: 1 !important;
+}
+
+.license {
+  display: block;
+  font-size: 14px;
+  padding: 0;
+}
+
+/* A remix's credit line under the footer (#678). Only a remix has it, so only then is the page shortened to fit. */
+.footer-remix {
+  margin-top: -4px;
+  padding-top: 0;
+  letter-spacing: 0.02em;
+}
+.footer-remix a {
+  font-weight: 600;
+  color: var(--primary);
+}
+body:has(.footer-remix) .main {
+  min-height: calc(100vh - var(--header-height) - var(--footer-height) - 38px);
+}
+body:has(.footer-remix) .main .profile {
+  min-height: calc(100vh - var(--header-height) - var(--footer-height) - 38px - (var(--gap) * 2));
+}

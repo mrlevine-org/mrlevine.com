@@ -1,0 +1,15 @@
+### Complete Today's Code.org Lesson
+It's time to work on Code.org!
+
+| Unit | Lesson |
+|---|---|
+| {{ index .Page.Params.units 0 }} | {{ .Page.Title }} |
+
+{{ partial "details.html" (dict "page" .Page "summary" "Click here for instructions on how to access Code.org." "markdown" (printf `Do the following:
+
+1. Sign into [Canvas](https://mccarthyhigh.instructure.com/).
+2. Open your "%s" course.
+3. Open "Modules".
+4. Click "Launch Code.org".
+5. Sign into Code.org.
+6. Complete today's lesson.` .Page.Parent.Title)) }}

@@ -1,0 +1,4 @@
+/* Videos from the shared media bucket (root ADR 0014). */
+figure.video { margin: 1.5rem 0; }
+figure.video video { display: block; width: 100%; height: auto; }
+figure.video figcaption { font-size: 0.875rem; margin-top: 0.5rem; }

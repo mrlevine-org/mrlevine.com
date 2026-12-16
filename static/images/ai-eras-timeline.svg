@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" font-family="sans-serif" font-size="14" text-anchor="middle">
+  <g fill="none" stroke-width="3">
+    <rect x="2" y="10" width="128" height="110" rx="10" stroke="#337ab7"/>
+    <rect x="150" y="10" width="128" height="110" rx="10" stroke="#5b8c3a"/>
+    <rect x="298" y="10" width="128" height="110" rx="10" stroke="#808080" stroke-dasharray="7 5"/>
+    <rect x="446" y="10" width="128" height="110" rx="10" stroke="#c77d0a"/>
+    <rect x="594" y="10" width="124" height="110" rx="10" stroke="#a04a9a"/>
+  </g>
+  <g font-weight="bold" font-size="15">
+    <text x="66" y="40" fill="#337ab7">Rules</text>
+    <text x="214" y="40" fill="#5b8c3a">Expert systems</text>
+    <text x="362" y="40" fill="#808080">AI winters</text>
+    <text x="510" y="40" fill="#c77d0a">Learning</text>
+    <text x="656" y="40" fill="#a04a9a">Deep learning</text>
+  </g>
+  <g fill="#333">
+    <text x="66" y="66">1950s-60s</text>
+    <text x="214" y="66">1970s-80s</text>
+    <text x="362" y="66">mid-70s, late 80s</text>
+    <text x="510" y="66">1990s-2000s</text>
+    <text x="656" y="66">2012 on</text>
+    <text x="66" y="92">Humans write</text>
+    <text x="66" y="110">the rules</text>
+    <text x="214" y="92">Experts' rules</text>
+    <text x="214" y="110">in one field</text>
+    <text x="362" y="92">Hype fades,</text>
+    <text x="362" y="110">money dries up</text>
+    <text x="510" y="92">Computers find</text>
+    <text x="510" y="110">patterns in data</text>
+    <text x="656" y="92">Huge networks,</text>
+    <text x="656" y="110">huge data</text>
+  </g>
+  <line x1="10" y1="152" x2="700" y2="152" stroke="#333" stroke-width="3"/>
+  <path d="M712,152 L698,144 L698,160 Z" fill="#333"/>
+  <g fill="#333">
+    <text x="130" y="178">Mostly following rules</text>
+    <text x="580" y="178">Mostly learning from data</text>
+  </g>
+</svg>

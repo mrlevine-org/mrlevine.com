@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <rect x="20" y="95" width="120" height="60" rx="4" fill="#92c5de" stroke="#333"/>
+  <text x="80" y="121" font-family="monospace">var steps</text><text x="80" y="141" font-family="monospace">= 0;</text>
+  <line x1="140" y1="125" x2="190" y2="125" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M265,80 L340,125 L265,170 L190,125 z" fill="#f4a582" stroke="#333"/>
+  <text x="265" y="121" font-family="monospace">steps</text><text x="265" y="141" font-family="monospace">&lt; 4 ?</text>
+  <line x1="340" y1="125" x2="400" y2="125" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="370" y="115">true</text>
+  <rect x="400" y="85" width="140" height="80" rx="4" fill="#92c5de" stroke="#333"/>
+  <text x="470" y="115" font-family="monospace">moveForward();</text><text x="470" y="140" font-family="monospace">steps++;</text>
+  <path d="M470,165 L470,225 L265,225 L265,172" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="370" y="215">repeat</text>
+  <line x1="265" y1="80" x2="265" y2="35" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="58">false</text>
+  <text x="265" y="25" font-weight="bold">exit the loop</text>
+</svg>
