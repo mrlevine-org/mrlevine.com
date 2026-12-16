@@ -13,7 +13,7 @@ Fork it to adapt the lessons for your own classes. It is shared as is, with no s
 
 ## Make it yours
 
-- **`hugo.toml`:** your `title`, `baseURL`, home page (`[params.profileMode]`) and the "Source on GitHub" link (`[params.footer] text`), which must point to **your** repo. Leave `[params.original]` as it is: it credits mrlevine.com on your remix, as the license requires.
+- **`hugo.toml`:** your `title`, `baseURL`, home page (`[params.profileMode]`) and the "Source on GitHub" link (`[params.footer] text`), which must point to **your** repo. Once your title isn't "Mr. Levine", your site credits mrlevine.com in its footer and lessons, as the license requires.
 - **`data/events.yaml`** and each course's `start` (in `content/courses/<course>/_index.md`): your school's days off and start dates. Lesson dates are worked out from them.
 - **`content/`:** the lessons and glossary, one Markdown file each. `CLAUDE.md` has the rules they're written by.
 - Videos are served from media.mrlevine.com.
