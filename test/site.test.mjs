@@ -31,6 +31,8 @@ test("the three courses are there, with the old home page buttons", () => {
   for (const course of ["computer-science-principles", "artificial-intelligence-foundations", "computer-science-discoveries"]) assert.ok(existsSync(`public/courses/${course}/index.html`), course);
   const home = readFileSync("public/index.html", "utf8");
   for (const name of ["AP Computer Science Principles", "Artificial Intelligence in the World", "Computer Fundamentals"]) assert.match(home, new RegExp(name));
+  assert.match(home, /href=\S*\/courses\/computer-science-principles\/#today/, "the old buttons jump to today (#689)");
+  assert.match(home, /\.profile \.buttons[\s\S]*replaceWith/, "on a school day, today's lessons replace the buttons (#689)");
 });
 
 test("every page has a language, one h1, a skip link, and every image an alt attribute", () => {
@@ -65,17 +67,21 @@ test("nothing private or personal is here: no tests, Canvas or grading files, an
 });
 
 // Lesson dates (root ADR 0015, #444).
-const day = (html, date) => (html.match(new RegExp(`id=${date} class=class-day>.*?</section>`)) ?? [""])[0];
+// One class day on the old site's calendar (#689): its block, up to the next day or month.
+const day = (html, date) => (html.match(new RegExp(`id=(?:mon-)?${date}><h3[\\s\\S]*?(?=<div class=archive-(?:month|year) |$)`)) ?? [""])[0];
+const lessonOn = (html, date) => [...day(html, date).matchAll(/class=entry-link[^>]*href=\S*?(\/courses\/[^ >]+)/g)].map((m) => m[1]);
 const calendar = () => readFileSync("public/calendar/index.html", "utf8");
 
 test("AP CSP's Loops Explore lands on 2027-01-04", () => {
-  assert.match(day(calendar(), "2027-01-04"), /AP Computer Science Principles: <a href=\/courses\/computer-science-principles\/loops-explore\/>/);
-  assert.match(readFileSync("public/courses/computer-science-principles/index.html", "utf8"), /datetime=2027-01-04>[^<]*<\/time>:\s*<a href=\/courses\/computer-science-principles\/loops-explore\/>/);
+  assert.ok(lessonOn(calendar(), "2027-01-04").includes("/courses/computer-science-principles/loops-explore/"));
+  assert.match(day(calendar(), "2027-01-04"), /Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles</);
+  assert.deepEqual(lessonOn(readFileSync("public/courses/computer-science-principles/index.html", "utf8"), "2027-01-04"), ["/courses/computer-science-principles/loops-explore/"]);
 });
 
 test("a No School day has no lesson, and a Shorter Classes day still does", () => {
-  assert.equal(day(calendar(), "2026-09-07"), "", "Labor Day (No School)");
-  assert.match(day(calendar(), "2026-08-26"), /<a href=/, "All School Mass (Shorter Classes)");
+  assert.match(day(calendar(), "2026-09-07"), /Labor Day/);
+  assert.deepEqual(lessonOn(calendar(), "2026-09-07"), [], "Labor Day (No School)");
+  assert.equal(lessonOn(calendar(), "2026-08-26").length, 3, "All School Mass (Shorter Classes)");
 });
 
 test("AI in the World starts over on 2027-01-04, with its first lesson", () => {
@@ -83,11 +89,12 @@ test("AI in the World starts over on 2027-01-04, with its first lesson", () => {
     .map((f) => ({ f, text: readFileSync(`content/courses/artificial-intelligence-foundations/${f}`, "utf8") }))
     .filter((p) => !isDraft(`content/courses/artificial-intelligence-foundations/${p.f}`))
     .sort((a, b) => Number(a.text.match(/^weight: (\d+)/m)[1]) - Number(b.text.match(/^weight: (\d+)/m)[1]))[0].f.replace(/\.md$/, "");
-  assert.match(day(calendar(), "2027-01-04"), new RegExp(`Artificial Intelligence in the World: <a href=/courses/artificial-intelligence-foundations/${first}/>`));
+  assert.ok(lessonOn(calendar(), "2027-01-04").includes(`/courses/artificial-intelligence-foundations/${first}/`));
 });
 
 test("Computer Fundamentals has no dates in Q3", () => {
-  assert.doesNotMatch(readFileSync("public/courses/computer-science-discoveries/index.html", "utf8"), /datetime=2027/);
+  const html = readFileSync("public/courses/computer-science-discoveries/index.html", "utf8");
+  assert.doesNotMatch(html.slice(html.indexOf("id=2027-01")), /class=entry-link style/, "no lesson in 2027");
 });
 
 // Lesson parts (root ADR 0015, #445).

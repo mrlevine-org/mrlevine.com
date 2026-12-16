@@ -25,6 +25,63 @@ code {
   line-height: 1 !important;
 }
 
+/* The calendar's today and next class day, from the old site. */
+.is-today,
+.is-next {
+  --entry-link-border: var(--today-accent);
+  --entry-link-width: 3px;
+}
+
+.is-today .archive-month-header,
+.is-next .archive-month-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.is-today .archive-month-header::after,
+.is-next .archive-month-header::after {
+  content: "Today";
+  padding: 2px 10px;
+  border-radius: var(--radius);
+  background: var(--today-accent);
+  color: var(--theme);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.is-next .archive-month-header::after {
+  content: "Up Next";
+}
+
+.is-past {
+  opacity: 0.6;
+}
+
+.home-today {
+  flex-direction: column;
+  width: 100%;
+  text-align: start;
+}
+
+.is-today .archive-month-header::after,
+.is-next .archive-month-header::after {
+  animation: today-pulse 2s ease-in-out infinite;
+}
+
+@keyframes today-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--today-accent) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-today .archive-month-header::after,
+  .is-next .archive-month-header::after {
+    animation: none;
+  }
+}
+
 .md-content blockquote {
   padding: 8px 14px;
   border-inline-start: 4px solid var(--today-accent);

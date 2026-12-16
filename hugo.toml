@@ -63,13 +63,13 @@ theme = "theme"
     imageHeight = 200
     [[params.profileMode.buttons]]
       name = "AP Computer Science Principles"
-      url = "/courses/computer-science-principles/"
+      url = "/courses/computer-science-principles/#today"
     [[params.profileMode.buttons]]
       name = "Artificial Intelligence in the World"
-      url = "/courses/artificial-intelligence-foundations/"
+      url = "/courses/artificial-intelligence-foundations/#today"
     [[params.profileMode.buttons]]
       name = "Computer Fundamentals"
-      url = "/courses/computer-science-discoveries/"
+      url = "/courses/computer-science-discoveries/#today"
 
   [params.assets]
     favicon = "icon.png"

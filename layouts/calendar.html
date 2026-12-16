@@ -1,56 +1,226 @@
-{{- define "main" }}
-{{- $fmt := "Mon, Jan 2" -}}
-<article class="post-single">
-  <header class="post-header">
-    {{ partial "breadcrumbs.html" . }}
-    <h1 class="post-title">{{ .Title }}</h1>
-  </header>
-  <div class="post-content md-content">
-  {{- if eq .Kind "section" }}
-    {{ .Content }}
-    <ol class="schedule">
-    {{- range partial "schedule.html" . }}
-      <li{{ if gt .run 0 }} data-run="{{ .run }}"{{ end }}>
-        <time datetime="{{ .first }}">{{ time.Format $fmt .first }}{{ if ne .first .last }} to {{ time.Format $fmt .last }}{{ end }}</time>:
-        <a href="{{ .lesson.RelPermalink }}">{{ .lesson.Title }}</a>
-      </li>
-    {{- end }}
-    </ol>
-  {{- else }}
-    {{- /* Every class day, with each course's lesson on it, and the day's events. */ -}}
-    {{- $entries := slice -}}
-    {{- range (site.GetPage "/courses").Sections -}}
-      {{- $course := . -}}
-      {{- $days := partial "class-days.html" . -}}
-      {{- range partial "schedule.html" . -}}
-        {{- $lesson := . -}}
-        {{- range $days }}{{ if and (ge . $lesson.first) (le . $lesson.last) }}{{ $entries = $entries | append (dict "day" . "course" $course.Title "lesson" $lesson.lesson) }}{{ end }}{{ end -}}
-      {{- end -}}
-    {{- end -}}
-    <p><a href="#" id="view-today">View Today</a></p>
-    {{- range sort (partial "class-days.html" .) }}
-    {{- $day := . }}
-    {{- with where $entries "day" $day }}
-    <section id="{{ $day }}" class="class-day">
-      <h2>{{ time.Format "Monday, Jan 2" $day }}</h2>
-      <ul>
-        {{- range hugo.Data.events }}{{ if eq (dateFormat "2006-01-02" .date) $day }}<li>{{ .title | markdownify }} ({{ .type }})</li>{{ end }}{{ end }}
-        {{- range . }}
-        <li>{{ .course }}: <a href="{{ .lesson.RelPermalink }}">{{ .lesson.Title }}</a></li>
-        {{- end }}
-      </ul>
-    </section>
-    {{- end }}
-    {{- end }}
-    <script>
-      // View Today: jump to today's class day, or the next one.
-      document.getElementById("view-today").addEventListener("click", function (e) {
-        var d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-        var days = document.querySelectorAll("section.class-day");
-        for (var i = 0; i < days.length; i++) if (days[i].id >= t) { e.preventDefault(); days[i].scrollIntoView(); location.hash = days[i].id; return; }
-      });
-    </script>
-  {{- end }}
-  </div>
-</article>
+{{ define "main" }}
+
+<header class="page-header">
+	{{ partial "breadcrumbs.html" . }}
+	<div style="display: flex; align-items: start; gap: var(--card-gap); flex-direction: column;">
+		<h1>{{ .Title }}</h1>
+		<a href="#" id="today" hidden class="button" title="View Today">View Today</a>
+	</div>
+</header>
+
+{{ partial "cover.html" (dict "cxt" .) }}
+
+{{ if .Content }}
+	<div class="post-content md-content">
+		{{- if not (.Param "disableAnchoredHeadings") }}
+			{{- partial "anchored_headings.html" .Content -}}
+		{{- else }}{{ .Content }}{{ end }}
+	</div>
 {{- end }}
+
+{{/* The old site's calendar, with each lesson's class days from schedule.html, so a course can run twice a year (#641). */}}
+{{ $items := slice }}
+{{ $allEvents := hugo.Data.events }}
+{{ $courseFilter := .File.ContentBaseName }}
+{{ $courses := cond (eq .Kind "section") (slice .) (site.GetPage "/courses").Sections }}
+
+{{ range $courses }}
+	{{ $course := . }}
+	{{ $days := partial "class-days.html" . }}
+	{{ range partial "schedule.html" . }}
+		{{ $entry := . }}
+		{{ $lesson := .lesson }}
+		{{ $isMultiDay := ne .first .last }}
+		{{ $day := 1 }}
+		{{ range $days }}
+			{{ if and (ge . $entry.first) (le . $entry.last) }}
+				{{ $d := time.AsTime . }}
+				{{ $items = $items | append (dict
+					"page" $lesson
+					"day" $day
+					"isMultiDay" $isMultiDay
+					"date" $d
+					"sortKey" (printf "%s|%03d" ($d.Format "2006-01-02") $course.Weight)
+					"yearKey" ($d.Format "2006")
+					"monthKey" ($d.Format "01")
+					"dayKey" ($d.Format "02")
+				) }}
+				{{ $day = add $day 1 }}
+			{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ $noSchool := slice }}
+
+{{ range $allEvents }}
+	{{ $d := .date | time.AsTime }}
+	{{ $noSchool = $noSchool | append (dict
+		"event" (dict "title" .title "type" .type)
+		"page" nil
+		"day" nil
+		"isMultiDay" nil
+		"date" $d
+		"sortKey" ($d.Format "2006-01-02")
+		"yearKey" ($d.Format "2006")
+		"monthKey" ($d.Format "01")
+		"dayKey" ($d.Format "02")
+	) }}
+{{ end }}
+
+{{ $items = $items | append $noSchool }}
+
+{{ $sorted := sort $items "sortKey" "asc" }}
+{{ $yearCounts := dict }}
+{{ $monthCounts := dict }}
+{{ $dayCounts := dict }}
+
+{{ range $sorted }}
+	{{ $y := .yearKey }}
+	{{ $m := .monthKey }}
+	{{ $d := .dayKey }}
+	{{ $ym := printf "%s|%s" $y $m }}
+	{{ $ymd := printf "%s|%s|%s" $y $m $d }}
+	{{ $yearCounts = merge $yearCounts (dict $y (add (index $yearCounts $y | default 0) 1)) }}
+	{{ $monthCounts = merge $monthCounts (dict $ym (add (index $monthCounts $ym | default 0) 1)) }}
+	{{ $dayCounts = merge $dayCounts (dict $ymd (add (index $dayCounts $ymd | default 0) 1)) }}
+{{ end }}
+
+{{ $haveOpenYear := false }}
+{{ $haveOpenMonth := false }}
+{{ $currentYear := "" }}
+{{ $currentMonth := "" }}
+{{ $currentQuarter := 0 }}
+{{ $currentWeek := 0 }}
+{{ $quarterTestCounts := dict }}
+
+{{ range $sorted }}
+	{{ $p := .page }}
+	{{ $event := .event }}
+	{{ $day := .day }}
+	{{ $isMultiDay := .isMultiDay }}
+	{{ $y := .yearKey }}
+	{{ $m := .monthKey }}
+	{{ $d := .dayKey }}
+	{{ $ym := printf "%s|%s" $y $m }}
+	{{ $ymd := printf "%s|%s|%s" $y $m $d }}
+	{{ $ymFormatted := .date.Format "January 2006" }}
+	{{ $dFormatted := .date.Format "Mon 2" }}
+	{{ $dayOfWeek := .date.Format "Mon" }}
+
+	{{ if and $haveOpenYear (ne $ym $currentYear) }}
+		{{ if $haveOpenMonth }}
+			</div>{{/* .archive-posts */}}
+			</div>{{/* .archive-month */}}
+		{{ end }}
+		</div>{{/* .archive-year */}}
+		{{ $haveOpenMonth = false }}
+		{{ $haveOpenYear = false }}
+	{{ end }}
+
+	{{ if and $haveOpenMonth (ne $ymd $currentMonth) }}
+		{{ if eq $ym $currentYear }}
+			</div>{{/* .archive-posts */}}
+			</div>{{/* .archive-month */}}
+		{{ end }}
+		{{ $haveOpenMonth = false }}
+	{{ end }}
+
+	{{ if not $haveOpenYear }}
+		{{ $currentYear = $ym }}
+		{{ $currentMonth = "" }}
+		<div class="archive-year" style="margin: 0; padding-top: var(--card-gap);" id="{{ $y }}-{{ $m }}">
+		<h2 class="archive-year-header" style="margin-bottom: var(--card-gap)">
+			<a class="archive-header-link" href="#{{ $y }}-{{ $m }}">
+				{{- $ymFormatted -}}
+			</a>
+			<!--<sup class="archive-count">{{- index $monthCounts $ym -}}</sup>-->
+		</h2>
+		{{ $haveOpenYear = true }}
+	{{ end }}
+
+	{{ if not $haveOpenMonth }}
+		{{ $currentMonth = $ymd }}
+		{{ $date := add $y "-" $m "-" $d }}
+		{{ if eq $dayOfWeek "Mon" }}
+			{{ $currentWeek = add $currentWeek 1 }}
+			{{ $weekEvents := where (where $allEvents "date" "ge" $date) "date" "lt" ((.date.AddDate 0 0 7).Format "2006-01-02") }}
+			{{ if where $weekEvents "title" "like" "^Begin Quarter" }}
+				{{ $currentQuarter = add $currentQuarter 1 }}
+				{{ $currentWeek = 1 }}
+			{{ end }}
+			<div id="{{ $date }}" class="archive-month" style="padding: var(--card-gap) 0">Quarter {{ $currentQuarter }} Week {{ $currentWeek }} &nbsp;{{ ":books:" | markdownify }}</div>
+		{{ end }}
+		<div class="archive-month" style="padding: var(--card-gap) 0" id="{{ cond (eq $dayOfWeek "Mon") (add "mon-" $date) $date }}">
+		<h3 class="archive-month-header" style="margin: 0 0 var(--card-gap) 0">
+			<a class="archive-header-link" href="#{{ $date }}">
+				{{- $dFormatted -}}
+			</a>
+			<!--<sup class="archive-count">{{- index $dayCounts $ymd -}}</sup>-->
+		</h3>
+		<div class="archive-posts" style="display: flex; flex-direction: column; gap: var(--card-gap)">
+		{{ $haveOpenMonth = true }}
+	{{ end }}
+
+	{{ $testLabel := "" }}
+	{{ if and $p (hasPrefix $p.File.ContentBaseName "test-") }}
+		{{ $qKey := printf "%s|%d" $p.Parent.File.ContentBaseName $currentQuarter }}
+		{{ $testNum := add (index $quarterTestCounts $qKey | default 0) 1 }}
+		{{ $quarterTestCounts = merge $quarterTestCounts (dict $qKey $testNum) }}
+		{{ $testLabel = printf "[Q%dT%d] " $currentQuarter $testNum }}
+	{{ end }}
+
+	{{ partial "lesson-card.html" (dict
+		"page" $p
+		"event" $event
+		"label" $testLabel
+		"suffix" (cond $isMultiDay (add " (Day " (string .day) ")") "")
+		"content" (printf "%s%s"
+			(cond (eq $courseFilter "calendar") ($p.Parent.Title | default $event.type) (cond (ne $p.Params.Summary ":construction:") ($p.Summary | plainify | htmlUnescape | default $event.type) "This page is under construction..."))
+			(cond (and $p hugo.IsDevelopment) (cond (or (not $p.Params.Units) (eq $p.Params.Summary ":construction:")) " ○" " ●") ""))
+	) }}
+{{ end }}
+
+{{ if $haveOpenMonth }}
+	</div>{{/* .archive-posts */}}
+	</div>{{/* .archive-month */}}
+{{ end }}
+
+{{ if $haveOpenYear }}
+	</div>{{/* .archive-year */}}
+{{ end }}
+
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+		const d = new Date();
+		const todayId = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+		const days = [...document.querySelectorAll(".archive-month")].filter((day) => day.querySelector(".archive-month-header"));
+		const highlight = days.find((day) => day.id.replace("mon-", "") >= todayId && day.querySelector("a.entry-link"));
+		const today = document.getElementById("today");
+		if (highlight) {
+			const id = highlight.id.replace("mon-", "");
+			const target = document.getElementById(id);
+			today.removeAttribute("hidden");
+			today.addEventListener("click", (e) => {
+				e.preventDefault();
+				target.scrollIntoView({ behavior: "smooth" });
+				history.pushState(null, "", `#${id}`);
+			});
+			highlight.classList.add(id === todayId ? "is-today" : "is-next");
+			if (id !== todayId) {
+				today.textContent = today.title = "View Up Next";
+			}
+			if (location.hash === "#today") {
+				target.scrollIntoView();
+				history.replaceState(null, "", `#${id}`);
+			}
+		}
+		days.forEach((day) => {
+			if (day.id.replace("mon-", "") < todayId) {
+				day.classList.add("is-past");
+			}
+		});
+	});
+</script>
+
+{{ end }}{{/* end main */}}
