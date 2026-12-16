@@ -4,6 +4,31 @@ The source of [www.mrlevine.com](https://www.mrlevine.com): Mr. Levine's compute
 
 Fork it to adapt the lessons for your own classes. It is shared as is, with no support promised.
 
+## Quick start: the way Mr. Levine does it
+
+Mr. Levine builds and changes this site by talking to Claude Code, and hosts it on Cloudflare. You can set yours up the same way, with no coding. It takes about an hour.
+
+1. **Get Claude, free.** [Claude for Teachers](https://claude.ai/teachers) is free for verified US K-12 educators through July 30, 2028, and includes Claude Code. Verify with your school email.
+2. **Fork this repo** on GitHub. Your fork is your site's source.
+3. **Install Claude Code and connect it to Cloudflare** by following [Cloudflare's Claude Code setup](https://developers.cloudflare.com/agent-setup/claude-code/). It's an install command and two lines to paste into Claude Code:
+   ```
+   /plugin marketplace add cloudflare/skills
+   /plugin install cloudflare@cloudflare
+   ```
+4. **Open your fork in Claude Code:** clone it, open a terminal in its folder, and run `claude`.
+5. **Paste this, and answer its questions:**
+   > This is my remix of mrlevine.com, a Hugo site of computer science lessons. Read README.md, then help me make it mine, one step at a time, asking me before each change:
+   > 1. Install Hugo and show me the site on localhost.
+   > 2. In hugo.toml: my title, my school, my courses' buttons, and the "Source on GitHub" link to my fork. Keep the remix credit and the CC BY-NC-SA license.
+   > 3. Replace static/icon.png (the home page picture and tab icon) with a picture I give you.
+   > 4. Put my school's days off in data/events.yaml, and each course's start date.
+   > 5. Change the Canvas, Code.org and Notability steps in layouts/_shortcodes/ to fit my school, or remove them.
+   > 6. Remove the courses I don't teach.
+   > 7. Rewrite CLAUDE.md for my site and school.
+   > 8. Put it online on Cloudflare, rebuilt from my GitHub repo on every push, at my own address if I have one, and set baseURL to it.
+
+Cloudflare serves a static site like this one free, with no limit on visits.
+
 ## Run it
 
 1. Install [Hugo](https://gohugo.io/installation/) (extended, v0.158 or newer).
@@ -15,8 +40,10 @@ Fork it to adapt the lessons for your own classes. It is shared as is, with no s
 
 - **`hugo.toml`:** your `title`, `baseURL`, home page (`[params.profileMode]`) and the "Source on GitHub" link (`[params.footer] text`), which must point to **your** repo. Once your title isn't "Mr. Levine", your site credits mrlevine.com in its footer and lessons, as the license requires.
 - **`data/events.yaml`** and each course's `start` (in `content/courses/<course>/_index.md`): your school's days off and start dates. Lesson dates are worked out from them.
-- **`content/`:** the lessons and glossary, one Markdown file each. `CLAUDE.md` has the rules they're written by.
-- Videos are served from media.mrlevine.com.
+- **`static/icon.png`:** the picture on the home page and in the browser tab.
+- **`layouts/_shortcodes/`:** the Canvas, Code.org and Notability steps name Mr. Levine's school's Canvas and iPads.
+- **`content/`:** the lessons and glossary, one Markdown file each. Each course's `_index.md` has its title, summary and start date. `CLAUDE.md` has the rules the lessons are written by. It's written for Mr. Levine's setup, so rewrite it for yours.
+- Videos are served from media.mrlevine.com. They keep working with no setup.
 
 ## Remixing it
 
