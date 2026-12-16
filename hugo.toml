@@ -1,5 +1,5 @@
 # www.mrlevine.com at the switch (root ADR 0015); until then the preview address.
-baseURL = "https://mrlevine.heyyy.website/"
+baseURL = "https://www.mrlevine.com/"
 locale = "en-us"
 title = "Mr. Levine"
 enableEmoji = true
