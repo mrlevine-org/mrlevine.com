@@ -1,0 +1,30 @@
+# mrlevine
+
+Mr. Levine's classes at www.mrlevine.com (root [ADR 0015](../../docs/adr/0015-port-mrlevine-as-one-site.md)): each course's dated lessons, and a glossary of concepts that links back to the lessons that use them. For his students. The monorepo's root `CLAUDE.md` rules apply; this file adds this site's. Its nouns are in [GLOSSARY.md](GLOSSARY.md).
+
+## How it works
+
+- **A heyyy site** ([root ADR 0013](../../docs/adr/0013-heyyy-sites-in-the-monorepo.md)) on heyyy's shared theme ([packages/theme](../../packages/theme/CLAUDE.md)). When a pull request that changes `sites/mrlevine/` merges, `deploy.yml` tests and builds it, and heyyy serves it at mrlevine.heyyy.website (www.mrlevine.com at the switch). Commits use the scope `mrlevine`.
+- **`content/courses/<course>/<lesson>.md`** is one lesson at `/courses/<course>/<lesson>/`; **`content/glossary/<term>.md`** is one concept at `/glossary/<term>/`. These addresses never change: Canvas and bookmarks use them.
+- **Front matter:** `title`, `units` (the unit names, in order, the lesson's last one is its own), `summary`, `weight` (the order), `days` (class days it takes, default 1), `endsUnit: true` to end a unit like a test (its dots show 📝), `draft: true` to hide it. Lesson dates come from `weight` and `days`, skipping weekends and the days in `data/events.yaml`; add a line there for every day off or schedule change. A course's `start` (in its `_index.md`) is a date or a list of them: each start begins its lessons again, so a course can run twice a year.
+- **Shortcodes** (`layouts/_shortcodes/`): `collapse`, `define`, `video`, and the Unit Journal and Code.org instructions. Videos are named, not linked: `{{< video name="x" title="..." >}}` is `media.mrlevine.com/videos/x.mp4` with its captions and poster ([ADR 0014](../../docs/adr/0014-big-media-in-one-r2-bucket.md)).
+- **`npm test`** builds the site and checks it (`test/`), including that every video is in the media bucket (needs the network). It needs Hugo installed.
+
+## Writing a lesson
+
+- **Students only see the lesson,** never the Code.org plan it came from: copy or adapt what they need, and speak to them directly ("you"). Copy the plan's objectives word for word and in order, ending each with a period.
+- **Make it easy and rewarding:** high schoolers on iPads. One main hand-drawn todo of about 15 minutes, plus terms and Code.org. Ask a question and let them guess before the answer is shown. Let them design something themselves. Add one playful step. Never countdowns, streaks or threats of lost points.
+- **Assignment:** at most 3 todos of at most 3 steps each (every `###` and shortcode counts except the journal update). Each `###` opens with a sentence that starts with a verb. Time estimates only in those headings, like `~10mins`. Unit Journals are written in Notability, so favor hand-drawing.
+- **Vocabulary:** define each term once per unit, in the unit's first lesson that uses it: a glossary page, `{{% define "Term" %}}` in the overview (outside any `collapse`), and `{{% unit-journal-define-terms "Term" %}}` in the assignment, with no tip under it.
+- **Question of the Day:** a `hint` is one short line pointing to where the answer is, never extra work. Don't change it in a lesson already taught: journals are graded against it.
+- **Visuals:** at least one simple SVG in `static/images/`, placed beside what it explains, with alt text saying what it shows. Draw it for light mode on a transparent background in mid-tones, because dark mode inverts it.
+- **Code:** a fenced block with `js {linenos=table}`.
+- **Videos** have captions. Say in the chat where you found anything you added, and whether you changed it.
+- **A lesson already taught** (check the calendar) keeps its tips and wording until its course runs again.
+
+## Rules
+
+- **Public repo, public site.** No student names, IDs, grades, journals or Canvas exports, anywhere. Write about students by count.
+- **No tests or answers here.** Tests live in Canvas and stay private; never put answers in `content/` or `static/`.
+- **WCAG 2.1 AA.** One `h1` a page, a skip link, and every image has an `alt` attribute. The tests check all of it.
+- **Keep it small.** Rebuild only what the pages need ([root CLAUDE.md](../../CLAUDE.md), Simple and short). An improvement idea becomes an issue, not part of the change.

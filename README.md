@@ -12,17 +12,17 @@ About an hour. No coding: Claude Code does the work, and asks you before each ch
 4. **Open your fork:** clone it, open a terminal in its folder, run `claude`.
 5. **Paste this:**
 
-   > This is my remix of mrlevine.com, a Hugo site of computer science lessons. Read README.md, then help me make it mine, one step at a time, asking before each change:
+   > This is my remix of mrlevine.com. Read README.md and CLAUDE.md, and set up GitHub as CLAUDE.md says. Then put each of these on my board as an issue, and do them one at a time:
    > 1. Install Hugo and show me the site on localhost.
    > 2. In hugo.toml: my title, my school, my courses' buttons, and the "Source on GitHub" link to my fork.
    > 3. Replace static/icon.png (home page picture and tab icon) with a picture I give you.
    > 4. Put my school's days off in data/events.yaml, and each course's start date.
    > 5. Fit the Canvas, Code.org and Notability steps in layouts/_shortcodes/ to my school, or remove them.
    > 6. Remove the courses I don't teach.
-   > 7. Rewrite CLAUDE.md for my site and school.
+   > 7. Adapt LESSONS.md, the rules for writing lessons, to my school.
    > 8. Put it online on Cloudflare, rebuilt from my GitHub repo on every push, at my own address if I have one, and set baseURL to it.
-   >
-   > Keep the remix credit, the CC BY-NC-SA license and the AGPL.
+
+From then on, your Claude keeps your changes and saved-for-later ideas as issues on your GitHub project board, so nothing gets lost. Just tell it what you want.
 
 Hosting on Cloudflare is free for a site like this.
 
