@@ -47,12 +47,6 @@ theme = "theme"
   [params.footer]
     text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
 
-  # The original. A remix (another title) credits it in the footer and every lesson (#666, #678).
-  [params.original]
-    name = "Mr. Levine"
-    credit = "mrlevine.com"
-    url = "https://www.mrlevine.com/"
-
   [params.profileMode]
     enabled = true
     title = "Computer Science Teacher"

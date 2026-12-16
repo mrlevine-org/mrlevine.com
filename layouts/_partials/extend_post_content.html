@@ -5,9 +5,8 @@
   <a href="{{ .Permalink }}">{{ .Title }}</a> &copy; {{ now.Year }} by <a href="{{ site.Home.Permalink }}">{{ site.Title }}</a>
   is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
   and adapted from
-  {{- with site.Params.original }}
-    {{- if ne site.Title .name }} <a href="{{ .url }}">{{ .credit }}'s lessons</a>, which adapt{{ else }}{{ end }}
-  {{- end }}
+  {{- /* A remix credits the original's lessons (#669, #693). */ -}}
+  {{- if ne site.Title "Mr. Levine" }} <a href="https://www.mrlevine.com/">mrlevine.com's lessons</a>, which adapt{{ end }}
   <a href="https://code.org/about/code-org-free-curriculum-commitment/">Code.org's free curriculum resources</a>
   {{- range slice "cc" "by" "nc" "sa" }}
   <img class="in-text" src="/cc/{{ . }}.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">

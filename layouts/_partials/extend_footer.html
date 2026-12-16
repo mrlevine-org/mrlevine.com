@@ -1,7 +1,7 @@
-{{- /* A remix (a site with another title) credits the original, on a line under PaperMod's footer (#678). */ -}}
-{{- $original := site.Params.original }}
-{{- if and $original (ne site.Title $original.name) }}
-<div class="footer footer-remix" id="remix">Remix of <a href="{{ $original.url }}">{{ $original.credit }}</a></div>
+{{- /* A remix (a site with another title) credits the original, on a line under PaperMod's footer (#678). Written here, like
+       PaperMod's own credit, so a remix keeps it (#693). */ -}}
+{{- if ne site.Title "Mr. Levine" }}
+<div class="footer footer-remix" id="remix">Remix of <a href="https://www.mrlevine.com/">mrlevine.com</a></div>
 {{- end }}
 {{- /* On the home page, today's (or the next) class day from the calendar replaces the course buttons, as on the old site. */ -}}
 {{ if .IsHome }}
