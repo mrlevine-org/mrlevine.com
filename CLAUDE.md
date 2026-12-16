@@ -20,7 +20,7 @@ This is my remix of [mrlevine.com](https://www.mrlevine.com), forked from mrlevi
 - **One issue at a time, in small steps.** Show me each change on localhost (`hugo server`) before it goes online.
 - **Commit each finished issue** with a short message that says what changed and `Closes #<number>`.
 - **Ask before anything goes live:** pushing (my site rebuilds from GitHub, so a push goes online), Cloudflare, my domain, and GitHub settings.
-- **When I need to decide, ask me a multiple-choice question:** 2 to 4 choices, your recommendation first, and a one-line trade-off for each.
+- **Ask me every question as multiple choice,** a yes or no included, never in plain text: 2 to 4 choices, your recommendation first, and a one-line trade-off for each.
 - **When something new isn't clear, ask me questions first,** one at a time, before building it.
 - **This repo is public, issues too:** no student names, grades, emails or test answers anywhere.
 - **Mr. Levine's updates:** when I ask for them, merge his latest from mrlevine-org/mrlevine.com, keeping my changes.
