@@ -1,4 +1,4 @@
-# www.mrlevine.com at the switch (root ADR 0015); until then the preview address.
+# The site's address. A remix sets its own.
 baseURL = "https://www.mrlevine.com/"
 locale = "en-us"
 title = "Mr. Levine"
