@@ -1,0 +1,7 @@
+{{- /* A lesson's schedule entry (lesson, run, first, last) in its course's latest run, or false. */ -}}
+{{- $lesson := . }}
+{{- $entry := false }}
+{{- if and (eq .Section "courses") .File .Parent }}
+  {{- range partialCached "schedule.html" .Parent .Parent.RelPermalink }}{{ if eq .lesson $lesson }}{{ $entry = . }}{{ end }}{{ end }}
+{{- end }}
+{{- return $entry -}}

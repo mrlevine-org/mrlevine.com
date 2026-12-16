@@ -1,6 +1,7 @@
 /* In dark mode, lesson drawings (SVGs in /images) are inverted: draw each for light mode with a transparent background. */
 :root {
   --today-accent: #24707f;
+  --card-gap: 14px;
 }
 
 :root[data-theme="dark"] {
@@ -24,10 +25,15 @@ code {
   line-height: 1 !important;
 }
 
-.license {
-  display: block;
-  font-size: 14px;
-  padding: 0;
+.md-content blockquote {
+  padding: 8px 14px;
+  border-inline-start: 4px solid var(--today-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in srgb, var(--today-accent) 8%, transparent);
+}
+
+.md-content blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 /* A remix's credit line under the footer (#678). Only a remix has it, so only then is the page shortened to fit. */

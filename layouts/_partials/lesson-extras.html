@@ -1,14 +1,22 @@
-{{- /* On a glossary page: the lessons that mention it. */ -}}
+{{- /* On a glossary page: the lessons whose rendered page links to it (in a define, or in another term's definition), as the old site's mentioned-in listed them, by date. */ -}}
 {{- if eq .Section "glossary" -}}
-  {{- $term := .Title -}}
-  {{- $needle := printf `define "%s"` $term -}}
-  {{- $link := printf "(/glossary/%s/)" (path.Base .RelPermalink) -}}
-  {{- $lessons := slice -}}
-  {{- range (where site.RegularPages "Section" "courses") }}{{ if or (strings.Contains .RawContent $needle) (strings.Contains .RawContent $link) }}{{ $lessons = $lessons | append . }}{{ end }}{{ end -}}
-  {{- with $lessons }}
-  <section class="mentions">
-    <h2>Lessons that mention {{ $term }}</h2>
-    {{- range . }}{{ partial "lesson-card.html" . }}{{ end }}
-  </section>
+  {{- $href := printf `href="%s"` .RelPermalink -}}
+  {{- $items := slice -}}
+  {{- range (where site.RegularPages "Section" "courses") }}
+    {{- if strings.Contains (string .Content) $href }}
+      {{- $entry := partial "lesson-date.html" . }}
+      {{- $first := cond (not $entry) "9999-12-31" (index $entry "first") }}
+      {{- $content := .Parent.Title }}
+      {{- with $entry }}{{ $content = printf "%s · %s" $content ((time.AsTime .first) | time.Format (default ":date_long" site.Params.dateFormat)) }}{{ end }}
+      {{- $items = $items | append (dict "page" . "content" $content "sortKey" (printf "%s|%03d" $first .Parent.Weight)) }}
+    {{- end }}
+  {{- end -}}
+  {{- with $items }}
+<h2>Lessons</h2>
+<div class="archive-posts" style="display: flex; flex-direction: column; gap: var(--card-gap); padding-top: var(--card-gap);">
+    {{- range sort . "sortKey" "asc" }}
+      {{ partial "lesson-card.html" (dict "page" .page "content" .content) }}
+    {{- end }}
+</div>
   {{- end }}
 {{- end -}}

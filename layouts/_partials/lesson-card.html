@@ -1,6 +1,15 @@
-{{- /* A lesson as a card: its course, title, summary and units. */ -}}
-<article class="lesson-card">
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-  <p><small>{{ .Parent.Title }}{{ with .Params.units }} · {{ delimit . ", " }}{{ end }}</small></p>
-  {{- with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}
-</article>
+{{ $p := .page }}
+{{ $event := .event }}
+<div class="archive-entry" style="margin: 0; {{ if not $p }}font-style: italic; padding-bottom: 0; margin-bottom: -10px{{ end }}">
+	<h3 class="archive-entry-title entry-hint-parent" style="{{ cond ($p) "margin: 10px" "" }}">
+		{{- .label -}}{{- $p.Title | default $event.title | markdownify -}}{{- .suffix -}}
+	</h3>
+	<div class="entry-content" style="{{ cond ($p) "margin: 10px" "" }}">
+		{{- .content -}}
+	</div>
+	{{- if $p -}}
+		<a class="entry-link" style="border: var(--entry-link-width, 1px) solid var(--entry-link-border, var(--tertiary))" aria-label="post link to {{ $p.Title | plainify }}" href="{{ $p.Permalink }}"></a>
+	{{- else -}}
+		<div class="entry-link"></div>
+	{{- end -}}
+</div>

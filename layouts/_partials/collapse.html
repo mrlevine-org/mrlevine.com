@@ -1,0 +1,10 @@
+{{ if .summary }}
+{{ else }}
+{{ warnf "missing value for param 'summary': %s" .Position }}
+{{ end }}
+<p><details {{ if (eq (.openByDefault) true) }} open=true {{ end }} style="padding-inline-start: 1.24rem; border-left: 1px dotted var(--secondary);">
+	<summary style="color: var(--secondary); margin-inline-start: -1.11rem;" markdown="span">{{ .summary | markdownify }}</summary>
+	<div style="padding-top: var(--content-gap);">
+		{{ .page.Page.RenderString (inner .page) }}
+	</div>
+</details></p>

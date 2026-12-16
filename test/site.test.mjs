@@ -46,7 +46,7 @@ test("every page has a language, one h1, a skip link, and every image an alt att
 test("no lesson shows an unrendered shortcode, and the custom ones work", () => {
   for (const path of pages()) assert.doesNotMatch(readFileSync(`public/${path}`, "utf8"), /\{\{[<%]/, path);
   const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
-  assert.match(lesson, /<details>/);
+  assert.match(lesson, /<details style=/, "the old site's collapse, with its dotted line");
   assert.match(lesson, /Iteration<\/strong>|Iteration<\/a><\/strong>/);
   assert.match(lesson, /CC BY-NC-SA 4\.0/);
 });
@@ -91,10 +91,17 @@ test("Computer Fundamentals has no dates in Q3", () => {
 });
 
 // Lesson parts (root ADR 0015, #445).
-test("Iteration's glossary page lists Loops Explore", () => {
+test("Iteration's glossary page lists Loops Explore on a card with its course and day, as on the old site (#690)", () => {
   const html = readFileSync("public/glossary/iteration/index.html", "utf8");
-  assert.match(html, /Lessons that mention Iteration/);
-  assert.match(html, /<a href=\/courses\/computer-science-principles\/loops-explore\/>Loops Explore<\/a>/);
+  assert.match(html, /<h2>Lessons<\/h2>/);
+  assert.match(html, /Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4<\/div><a class=entry-link[^>]*href=\S*\/courses\/computer-science-principles\/loops-explore\//);
+});
+
+test("a unit page lists its lessons as cards with their days, and a page with endsUnit: true gets a 📝 dot (#690)", () => {
+  const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
+  assert.match(unit, /Loops Explore<\/h2>[\s\S]*?<footer class=entry-footer><a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a><\/footer>/);
+  const lesson = readFileSync("public/courses/computer-science-principles/lists-explore/index.html", "utf8");
+  assert.equal((lesson.match(/unit-progress-dot is-test"? href=\S*lists-make\//g) ?? []).length, 8, "Lists Make ends the unit, one 📝 per day");
 });
 
 test("a lesson's header has its class day, unit, QR button and the unit's dots; Prev and Next stay in its course (#687)", () => {
@@ -107,7 +114,6 @@ test("a lesson's header has its class day, unit, QR button and the unit's dots; 
   const nav = lesson.slice(lesson.indexOf("paginav"));
   assert.match(nav, /class=prev href=\S*\/courses\/computer-science-principles\/lists-make\//);
   assert.match(nav, /class=next href=\S*\/courses\/computer-science-principles\/loops-investigate\//);
-  assert.match(readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8"), /lesson-card.*loops-explore/);
 });
 
 test("every lesson's Prev and Next stay inside its own course (#687)", () => {

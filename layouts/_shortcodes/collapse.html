@@ -1,0 +1,7 @@
+{{ $ctx := dict
+	"page" .
+	"summary" (.Get "summary")
+}}
+{{ with partial "collapse.html" $ctx }}
+{{ .Inner }}
+{{ end }}

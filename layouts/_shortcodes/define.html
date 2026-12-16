@@ -1,5 +1,6 @@
-{{- /* {{% define %}} shows this glossary page's own definition; {{% define "Term" %}} shows another term's, linked. */ -}}
-{{- $term := .Get 0 | default .Page.Title -}}
-{{- range first 1 (where (where site.RegularPages "Section" "glossary") "Title" $term) }}
-> **{{ if eq . $.Page }}{{ .Title }}{{ else }}[{{ .Title }}]({{ .RelPermalink }}){{ end }}**: {{ .Params.summary | safeHTML }}
-{{ else }}{{ warnf "define: no glossary page titled %q (%s)" $term .Position }}{{ end }}
+{{ $glossary := where .Site.Pages "Section" "glossary" }}
+{{ $term := .Get 0 }}
+{{ $page := index (where $glossary "Params.Title" (cond $term $term .Page.Params.Title)) 0 }}
+{{ with $page -}}
+	> **{{ if .Eq $.Page }}{{ .Title }}{{ else }}[{{ .Title }}]({{ .RelPermalink }}){{ end }}**: {{ .Params.Summary | safeHTML }}
+{{ end }}

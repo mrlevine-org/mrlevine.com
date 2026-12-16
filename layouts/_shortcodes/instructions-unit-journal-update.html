@@ -1,10 +1,21 @@
 ### Update Your Unit Journal
+
 It's time to update your Unit Journal!
-{{ partial "details.html" (dict "page" .Page "summary" "Click here for instructions." "markdown" (printf `Do the following:
+
+{{ $ctx := dict
+	"page" .
+	"summary" "Click here for instructions."
+}}
+
+{{ with partial "collapse.html" $ctx }}
+
+Do the following:
 
 1. Open Notability on your iPad.
-2. Open your "%s" folder.
-3. Open your "%s" note.
+2. Open your "{{ .Page.Parent.Title }}" folder.
+3. Open your "{{ index (last 1 .Page.Params.Units) 0 }}" note.
 4. Add the following information to this note:
-	- The title of today's lesson: "%s"
-	- Your work for today's assignment` .Page.Parent.Title (index (last 1 .Page.Params.units) 0) .Page.Title)) }}
+	- The title of today's lesson: "{{ .Page.Title }}"
+	- Your work for today's assignment
+
+{{ end }}

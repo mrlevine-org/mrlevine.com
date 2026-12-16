@@ -2,6 +2,6 @@
 Record the Question of the Day and answer it concisely in your own words or bullet points:
 
 "{{ .Get "question" }}"
-{{ with .Get "hint" }}
-_(Hint: {{ . }})_
+{{ if .Get "hint" -}}
+    _(Hint: {{ .Get "hint" }})_
 {{ end }}
