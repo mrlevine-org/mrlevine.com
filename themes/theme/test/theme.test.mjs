@@ -39,3 +39,11 @@ test("a page's seoTitle sets its <title>, and a page without one keeps PaperMod'
   assert.match(readFileSync("public/seo/index.html", "utf8"), /<title>A search-friendly title \| Test Site<\/title>/);
   assert.match(readFileSync("public/hello/index.html", "utf8"), /<title>Hello \| [^<]+<\/title>/);
 });
+
+test("the header's logo, home link and menu links are relative, so a site's preview never sends people to its production domain (#803)", () => {
+  const header = readFileSync("public/hello/index.html", "utf8").match(/<header class="?header"?[\s\S]*?<\/header>/)?.[0] ?? "";
+  assert.match(header, /<img src="?[^" >]*logo[^" >]*/, "the header shows the logo");
+  assert.doesNotMatch(header, /https?:\/\/example\.org/, "no address in the header is on the site's baseURL");
+  assert.match(header, /<a href="?\/"? accesskey/, "the home link is relative");
+  assert.match(header, /<a href="?\/hello\/"?/, "the menu link is relative");
+});

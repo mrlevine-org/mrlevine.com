@@ -4,3 +4,13 @@ languageCode = "en-us"
 # The same two lines a real site in sites/<name> uses.
 themesDir = "../../.."
 theme = "theme"
+
+# A logo and a menu, so the test can check the header's addresses.
+[params.label]
+  icon = "images/logo.png"
+  iconHeight = 40
+
+[[menus.main]]
+  name = "Hello"
+  pageRef = "/hello"
+  weight = 10
