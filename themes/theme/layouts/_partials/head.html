@@ -8,7 +8,8 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- /* Changed from PaperMod: a page can set seoTitle in its front matter for a search-friendly title that differs from its heading. */}}
+<title>{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}

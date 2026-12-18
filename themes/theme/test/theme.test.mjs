@@ -34,3 +34,8 @@ test("the gallery shortcode shows each photo from the page's front matter, with 
   assert.match(html, /<img[^>]*srcset=[^>]*loading="?lazy"?/);
   assert.match(html, /\.webp/);
 });
+
+test("a page's seoTitle sets its <title>, and a page without one keeps PaperMod's", () => {
+  assert.match(readFileSync("public/seo/index.html", "utf8"), /<title>A search-friendly title \| Test Site<\/title>/);
+  assert.match(readFileSync("public/hello/index.html", "utf8"), /<title>Hello \| [^<]+<\/title>/);
+});

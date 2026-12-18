@@ -11,6 +11,8 @@ themesDir = "../../packages"
 theme = "theme"
 ```
 
+A page can set `seoTitle` in its front matter to give the browser tab and search results a title that differs from its heading. Without it the title is `<title> | <site title>`, as in PaperMod.
+
 ## PaperMod updates
 
 `PAPERMOD_BASE` is the PaperMod commit this theme is based on. To check for updates, list what PaperMod changed since it:
