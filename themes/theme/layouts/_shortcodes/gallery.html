@@ -1,0 +1,11 @@
+{{- /* Grid of the photos listed under "gallery" in the page's front matter, each as src (in the page's folder) and alt. */ -}}
+{{- $page := .Page -}}
+{{- /* 4 or 8 photos fill rows of 4; anything else uses rows of 3. */ -}}
+<div class="gallery" {{- if eq (mod (len $page.Params.gallery) 4) 0 }} style="--columns: 4"{{ end }}>
+  {{- range $page.Params.gallery }}
+  {{- $alt := .alt }}
+  {{- with $page.Resources.Get .src }}
+  {{- partial "photo.html" (dict "img" (.Fill "800x1000 Center") "alt" $alt "width" 800) }}
+  {{- end }}
+  {{- end }}
+</div>

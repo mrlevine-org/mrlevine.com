@@ -25,3 +25,12 @@ test("the theme records its PaperMod base commit and keeps PaperMod's license", 
   assert.match(readFileSync("LICENSE-PaperMod", "utf8"), /adityatelange/);
   assert.ok(existsSync("layouts/baseof.html"));
 });
+
+test("the gallery shortcode shows each photo from the page's front matter, with its alt text, resized and lazy-loaded", () => {
+  const html = readFileSync("public/gallery/index.html", "utf8");
+  assert.match(html, /<div class="?gallery"?/);
+  for (const alt of ["A tan square", "A blue square"]) assert.match(html, new RegExp(`<img[^>]*alt="?${alt}"?`));
+  assert.equal((html.match(/<div class="?gallery"?[\s\S]*?<\/div>/)?.[0].match(/<img/g) ?? []).length, 2);
+  assert.match(html, /<img[^>]*srcset=[^>]*loading="?lazy"?/);
+  assert.match(html, /\.webp/);
+});

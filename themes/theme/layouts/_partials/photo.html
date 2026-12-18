@@ -1,0 +1,12 @@
+{{- /* Renders a page-bundle photo as a lazy-loaded, resized WebP.
+       Usage: partial "photo.html" (dict "img" $resource "alt" "..." "width" 800 "class" "...") */ -}}
+{{- $img := .img -}}
+{{- $w := .width | default 800 -}}
+{{- $small := $img.Resize (printf "%dx webp q78" (div $w 2)) -}}
+{{- $large := $img.Resize (printf "%dx webp q78" $w) -}}
+<img src="{{ $large.RelPermalink }}"
+  srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+  sizes="(max-width: 700px) 100vw, {{ div $w 2 }}px"
+  width="{{ $large.Width }}" height="{{ $large.Height }}"
+  alt="{{ .alt }}" {{- with .class }} class="{{ . }}"{{ end }} {{- if not .eager }} loading="lazy"{{ end }}>
+{{- /**/ -}}
