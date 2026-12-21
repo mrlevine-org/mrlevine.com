@@ -112,3 +112,43 @@
 .game-live { max-width: var(--main-width); margin: 0 auto; padding: 0 16px; min-height: 1.5em; color: var(--secondary); }
 .game-screen h2:focus { outline: none; }
 .game-prompt:focus { outline: none; }
+
+/* Next Word (classroom ADR 0009): the clock as a shrinking bar, the guess, and the AI's words as bars. */
+.nw-time { height: 8px; background: var(--border); }
+.nw-timer { display: block; height: 100%; background: var(--primary); transition: width 1s linear; }
+.nw-timer.is-low { background: rgb(200, 40, 40); }
+:root[data-theme="dark"] .nw-timer.is-low { background: rgb(255, 120, 120); }
+.nw-of { color: var(--secondary); margin: 0 0 8px; }
+.nw-start { font-size: 1.5em; line-height: 1.4; margin: 0 0 16px; }
+.nw-blank { color: var(--secondary); }
+.nw-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.nw-row { display: flex; gap: 10px; }
+.nw-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.3em;
+  color: var(--primary);
+  background: var(--entry);
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+}
+.nw-row input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.nw-said { font-weight: 600; }
+.nw-bars { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; }
+.nw-bars li {
+  display: grid;
+  grid-template-columns: minmax(6em, auto) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: var(--radius);
+}
+.nw-bars li.is-mine { outline: 3px dashed var(--primary); }
+.nw-track { height: 1.1em; background: var(--border); border-radius: 4px; overflow: hidden; }
+.nw-bar { display: block; height: 100%; background: var(--secondary); }
+.is-mine .nw-bar { background: var(--primary); }
+.nw-count { font-variant-numeric: tabular-nums; color: var(--secondary); }
+.nw-word .game-tag { font-size: .85em; }
+@media (prefers-reduced-motion: reduce) { .nw-timer { transition: none; } }

@@ -5,15 +5,16 @@ Play fills the screen; the game's script does the rest. */ -}}
 {{- $page := site.GetPage (printf "/games/%s" $game) -}}
 {{- if not $page }}{{ errorf "game: no page content/games/%s.md (%s)" $game .Position }}{{ end -}}
 {{- $about := index ($page.Params.levels | default dict) $level -}}
+{{- if not $page.Params.play }}{{ errorf "game: %s has no play line in its front matter" $game }}{{ end -}}
 {{- if not $about }}{{ errorf "game: %s has no level %q in its levels (%s)" $game $level .Position }}{{ end -}}
 {{- $card := printf `<section class="game-card" data-game="%s" data-level="%s">
 <h3>%s: %s</h3>
-<p>%s 2 minutes a play; 10 right reaches 100.</p>
+<p>%s %s</p>
 <p class="game-best" aria-live="polite"></p>
 <button type="button" class="game-play" disabled>Play</button>
 <noscript><p>Playing needs JavaScript.</p></noscript>
 </section>
-<script type="module" src="%s"></script>` $game $level (cond ($page.Eq .Page) $page.Title (printf `<a href="%s">%s</a>` $page.RelPermalink $page.Title)) (humanize $level) ($about | markdownify) (printf "games/%s/game.js" $game | relURL) | safeHTML -}}
+<script type="module" src="%s"></script>` $game $level (cond ($page.Eq .Page) $page.Title (printf `<a href="%s">%s</a>` $page.RelPermalink $page.Title)) (humanize $level) ($about | markdownify) $page.Params.play (printf "games/%s/game.js" $game | relURL) | safeHTML -}}
 {{- if and .Parent (eq .Parent.Name "path") -}}
   {{- partial "step.html" (dict "page" .Page "place" "game" "time" (.Get "time" | default "~5 mins") "title" "" "body" $card) -}}
 {{- else -}}

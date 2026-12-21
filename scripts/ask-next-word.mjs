@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 
-const NEW = { little: [], lots: [] }; // e.g. little: ["My favorite animal is"]
+const NEW = { "little-context": [], "lots-of-context": [] }; // e.g. "little-context": ["My favorite animal is"]
 const FILE = new URL("../static/games/next-word/sentences.json", import.meta.url);
 const MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1214";
 

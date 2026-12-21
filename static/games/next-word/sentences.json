@@ -4,7 +4,7 @@
  "samples": 50,
  "asked": "2026-12-21",
  "levels": {
-  "little": [
+  "little-context": [
    {"start": "Yesterday I saw a", "words": [["cat", 29], ["dog", 17], ["bird", 4]]},
    {"start": "After school I like to", "words": [["play", 35], ["relax", 13], ["read", 2]]},
    {"start": "My best friend is really", "words": [["kind", 32], ["struggling", 4], ["supportive", 4], ["into", 2], ["the", 2], ["upset", 1], ["good", 1], ["stressed", 1], ["worried", 1], ["stubborn", 1], ["loyal", 1]]},
@@ -35,7 +35,7 @@
    {"start": "I always forget my", "words": [["password", 45], ["passwords", 3], ["keys", 2]]},
    {"start": "The smell of fresh", "words": [["coffee", 29], ["bread", 19], ["baked", 2]]}
   ],
-  "lots": [
+  "lots-of-context": [
    {"start": "It was raining hard, so before leaving the house I grabbed my", "words": [["umbrella", 50]]},
    {"start": "The baby was crying because it was hungry, so her dad warmed up a bottle of", "words": [["milk", 50]]},
    {"start": "We sang happy birthday, and then my sister blew out the", "words": [["candles", 50]]},
