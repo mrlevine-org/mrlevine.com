@@ -256,3 +256,17 @@ test("a step in two places shows one split badge, and each place's badge links t
   assert.match(html, /<span class=step-places><a class="step-place is-code" href=\/how-to\/code-org\/ aria-label="How to use Code.org">Code.org<\/a><a class="step-place is-journal" href=\/how-to\/unit-journal\/ aria-label="How to use Unit Journal">Unit Journal<\/a><\/span>/);
   assert.doesNotMatch(html, /step-then|class=step-how/);
 });
+
+// Next Word's sentences (classroom ADR 0009, #861).
+test("Next Word has two levels of sentences, each with the AI's words, most often first", () => {
+  const { samples, levels } = JSON.parse(readFileSync("static/games/next-word/sentences.json", "utf8"));
+  assert.deepEqual(Object.keys(levels), ["little", "lots"]);
+  for (const [level, sentences] of Object.entries(levels)) {
+    assert.ok(sentences.length >= 25, `${level}: enough that a play of 7 rarely repeats`);
+    for (const { start, words } of sentences) {
+      assert.ok(words.length >= 1 && words.length <= 20, start);
+      assert.ok(words.every(([w, n], i) => /^[a-z0-9']+$/.test(w) && n >= 1 && (i === 0 || n <= words[i - 1][1])), start);
+      assert.ok(words.reduce((sum, [, n]) => sum + n, 0) <= samples, start);
+    }
+  }
+});
