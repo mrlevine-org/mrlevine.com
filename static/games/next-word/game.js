@@ -124,10 +124,16 @@ function play(card, level) {
     live.textContent = "";
     input = el("input", { type: "text", id: "nw-guess", autocomplete: "off", spellcheck: false, maxLength: 40 });
     for (const [k, v] of Object.entries({ autocapitalize: "none", autocorrect: "off", enterkeyhint: "go" })) input.setAttribute(k, v);
+    input.setAttribute("aria-describedby", "nw-hint");
+    // One word: a space typed or pasted is dropped, so "the park" can't score as "the".
+    input.addEventListener("input", () => {
+      if (/\s/.test(input.value)) input.value = input.value.replace(/\s+/g, "");
+    });
     const form = el(
       "form",
       { className: "nw-form" },
       el("label", { htmlFor: "nw-guess" }, "The next word"),
+      el("p", { className: "nw-hint", id: "nw-hint" }, "One word, no spaces."),
       el("div", { className: "nw-row" }, input, el("button", { type: "submit", className: "game-next" }, "Guess")),
     );
     form.addEventListener("submit", (e) => {
