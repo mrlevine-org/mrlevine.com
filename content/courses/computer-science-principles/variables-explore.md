@@ -145,10 +145,10 @@ Lines 7 to 9 use `fuzz`'s own value to count up by one each time.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "String" "Expression" "Variable" "Assignment Operator" %}}
-
+{{< path >}}
+{{< new-unit-journal >}}
+{{< terms "String" "Expression" "Variable" "Assignment Operator" >}}
 _Tip: For your illustrations, sketch quick doodles, like a safe with a name tag for "Variable."_
-
-{{% instructions-code-org-update %}}
+{{< /terms >}}
+{{< code-org time="~39 mins" />}}
+{{< /path >}}

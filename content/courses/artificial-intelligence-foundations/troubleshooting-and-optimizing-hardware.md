@@ -17,7 +17,8 @@ weight: 170
 {{% define "Decomposition" %}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Decomposition" "Troubleshooting" %}}
-{{% unit-journal-question-of-the-day question="Why is it important to have a strategy for troubleshooting?" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Decomposition" "Troubleshooting" />}}
+{{< question-of-the-day question="Why is it important to have a strategy for troubleshooting?" >}}
+{{< /path >}}

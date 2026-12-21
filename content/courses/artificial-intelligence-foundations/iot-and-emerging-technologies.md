@@ -40,9 +40,8 @@ Once an IoT device collects data, it has to transmit that data somewhere else to
 Today, you'll compare a standalone device to its IoT counterpart, then design your own IoT device for a smart classroom of the future.
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Compare a Standalone Device to an IoT Device
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Compare a Standalone Device to an IoT Device" >}}
 Choose one of the following device pairs:
 
 - Basic Pedometer vs. Fitness Tracker
@@ -56,8 +55,8 @@ For **each** device in your pair, record:
 3. What privacy risks might this device introduce?
 
 Then answer: with internet connectivity, how might a device's functionality change?
-
-### Design a Smart Classroom
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Design a Smart Classroom" >}}
 With a partner, brainstorm an IoT device for a connected classroom in a futuristic smart school. Consider:
 
 - What is a problem or issue you'd like to address in your school?
@@ -77,10 +76,11 @@ Then describe:
 - **Data Collected**: what data your device collects and how it's used.
 - **Data Transmission**: how your device sends and receives that data.
 - **Privacy/Security Implications**: what privacy or security concerns your device might raise.
-
-### Give One, Get One
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Give One, Get One" >}}
 Share your smart classroom idea with a classmate, then listen to theirs. Record your classmate's name, their device, the data it collects, how it transmits that data, and any privacy or security concerns it raises.
-
-{{% unit-journal-define-terms "IoT" %}}
-{{% unit-journal-question-of-the-day question="How do IoT systems transform everyday objects into “smart” devices, and what challenges arise with their use?" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "IoT" />}}
+{{< question-of-the-day question="How do IoT systems transform everyday objects into “smart” devices, and what challenges arise with their use?" >}}
+{{< code-org />}}
+{{< /path >}}

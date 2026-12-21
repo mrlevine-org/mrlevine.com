@@ -72,9 +72,8 @@ Yes. The feedback must be checked every time any input changes. Inside `updateSc
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan the Quote Maker App (~10mins)
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Plan the Quote Maker App" >}}
 Sketch the Quote Maker App's screen and plan your `updateScreen()` function.
 
 1. Sketch the screen and label each element with its ID. Next to each input, write the event its `onEvent()` will use:
@@ -101,9 +100,8 @@ Sketch the Quote Maker App's screen and plan your `updateScreen()` function.
       setText("feedbackOutput", ____);
     }
     ```
-
-{{% instructions-code-org-update %}}
-
+{{< /step >}}
+{{< code-org >}}
 Build the app in Level 2, using your plan:
 
 1. Create your 4 variables at the top of your program and give them starting values with `=`.
@@ -129,6 +127,8 @@ Before you submit, check that:
 - [ ] Every `onEvent()` and function has a comment explaining its purpose and function.
 
 _For extra credit, add a dropdown of image names and use it to decorate your quote._
+{{< /code-org >}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all ten terms [here](/units/variables-conditionals-and-functions/) listed in alphabetical order after the lessons.

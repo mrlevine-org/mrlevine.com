@@ -84,7 +84,8 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Parameter" %}}
-{{% unit-journal-question-of-the-day question="How can you use parameters to give the computer more specific instructions?" hint="Think beyond shapes too. An alarm needs a time, and a music app needs a song title." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Parameter" />}}
+{{< question-of-the-day question="How can you use parameters to give the computer more specific instructions?" hint="Think beyond shapes too. An alarm needs a time, and a music app needs a song title." >}}
+{{< /path >}}

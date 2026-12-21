@@ -18,9 +18,8 @@ weight: 170
 {{% define "Fault Tolerant" %}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Internet Simulator
+{{< path >}}
+{{< step place="code journal" time="~20 mins" title="Internet Simulator" >}}
 Get in a group of 4-6, as you did in the previous lesson.
 
 Use the updated version of the Internet Simulator on Code.org to send a message saying hello to everyone in your group.
@@ -54,6 +53,7 @@ Look at other messages that are being sent. Are there any patterns in the paths 
 Record your answer to the following question in complete sentences:
 
 - What did you notice about the messages you sent in the router logs?
-
-{{% unit-journal-define-terms "Router" "Redundancy" "Fault Tolerant" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Router" "Redundancy" "Fault Tolerant" />}}
+{{< code-org open="true" />}}
+{{< /path >}}

@@ -19,10 +19,9 @@ weight: 40
 {{< video name="what-is-a-computer" title="What is a Computer?" >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Computer" %}}
-
-### Computer or Not a Computer
+{{< path >}}
+{{< terms "Computer" />}}
+{{< step place="journal" time="~20 mins" title="Computer or Not a Computer" >}}
 Create a two-column table to categorize items.
 
 | Computer | Not a Computer |
@@ -58,3 +57,5 @@ Use the following questions to guide you:
 - How does it use the information to solve problems?
 
 In each category, write a list of characteristics or rules that you used to define those items.
+{{< /step >}}
+{{< /path >}}

@@ -119,10 +119,9 @@ Got 2/2? You're ready for Code.org.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "List" "Element" "Index" "Data Abstraction" %}}
-
-### Build and Trade Your Own List (~15mins)
+{{< path >}}
+{{< terms "List" "Element" "Index" "Data Abstraction" />}}
+{{< step place="journal" time="~15 mins" title="Build and Trade Your Own List" >}}
 Design a list of things you care about, then trade it with a partner:
 
 1. Pick a list name and 3–4 elements, like your top songs or favorite snacks. Draw it as a row of boxes with each index underneath, and write the `var` line that creates it.
@@ -130,5 +129,6 @@ Design a list of things you care about, then trade it with a partner:
 3. Trade with a partner. Evaluate their expressions, then redraw their list after their mystery line runs. Check each other's answers, and circle any you got wrong.
 
 ✅ Done when your page has your drawn list with its indexes, your `var` line, your 3 lines, and your partner's list redrawn after their mystery line.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

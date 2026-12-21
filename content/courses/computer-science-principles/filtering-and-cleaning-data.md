@@ -64,12 +64,11 @@ Filter it. A filter shows only the rows you choose, without deleting any data.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Cleaning Data" "Data Filtering" %}}
-
+{{< path >}}
+{{< terms "Cleaning Data" "Data Filtering" >}}
 _Tip: For "Cleaning Data," sketch a messy column and its clean version. For "Data Filtering," sketch a table with only some rows circled._
-
-### Clean and Filter Data to Answer Questions (~35mins)
+{{< /terms >}}
+{{< step place="journal" time="~35 mins" title="Clean and Filter Data to Answer Questions" >}}
 Clean one dataset in Level 1 and filter two datasets in Level 2, and sketch each chart you make:
 
 1. **Student Info:** sketch your "Favorite Subject" chart before and after you clean the data, and label each messy value you fixed. Then compare your clean chart with a classmate's, and write whether they match and why.
@@ -77,5 +76,6 @@ Clean one dataset in Level 1 and filter two datasets in Level 2, and sketch each
 3. **US Women Running for Elected Office in 2020:** pick any chart type, then filter to answer each question and sketch its chart:
     - Which states had at least one woman run for Governor?
     - Which states had more than 10 women win their primary race?
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

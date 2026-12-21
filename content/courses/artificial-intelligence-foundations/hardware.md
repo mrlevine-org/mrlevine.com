@@ -22,13 +22,12 @@ weight: 160
 {{< video name="what-do-computers-do" title="What Do Computers Do?" >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Categorize the Hardware
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~5 mins" title="Categorize the Hardware" >}}
 Record at least three examples of input devices and three examples or output devices.
-
-### Storage Component Analogies
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Storage Component Analogies" >}}
 Record the completed analogies for each term:
 
 - RAM: It's like _______—it holds what you're actively working on but clears when you're done.
@@ -42,8 +41,8 @@ Word Bank:
 - A school desk
 - The back room of a shoe store
 - An online shoe store
-
-### Processing Component Analogies
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Processing Component Analogies" >}}
 Record the completed analogies for each term:
 
 - Motherboard: It's like _______—it connects everything and allows information to flow.
@@ -55,6 +54,7 @@ Word Bank:
 - A team of assistants
 - A city's road system
 - A conductor in an orchestra
-
-{{% unit-journal-define-terms "Hardware" "Input" "Output" "Processing" "Storage" "RAM" "HDD" "SSD" "Flash Storage" "Motherboard" "CPU" "GPU" %}}
-{{% unit-journal-question-of-the-day question="What components are essential for a computer to work?" %}}
+{{< /step >}}
+{{< terms "Hardware" "Input" "Output" "Processing" "Storage" "RAM" "HDD" "SSD" "Flash Storage" "Motherboard" "CPU" "GPU" />}}
+{{< question-of-the-day question="What components are essential for a computer to work?" >}}
+{{< /path >}}

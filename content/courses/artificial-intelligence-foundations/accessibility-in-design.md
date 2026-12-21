@@ -35,7 +35,7 @@ Fix one issue per prompt. Name the issue, who it affects, and the fix you want:
 | "Make my site accessible." | "The mountain photo has no alt text, so screen reader users can't tell what it shows (Perceivable). Add alt text that describes it, like 'snowy mountains at sunrise.'" |
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Accessibility" "POUR Principles" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Accessibility" "POUR Principles" />}}
+{{< /path >}}

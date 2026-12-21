@@ -89,10 +89,9 @@ Answer the check for understanding on Code.org: why is a for loop a good way to 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Traversal" %}}
-
-### Be the Traversal Machine (~15mins)
+{{< path >}}
+{{< terms "Traversal" />}}
+{{< step place="journal" time="~15 mins" title="Be the Traversal Machine" >}}
 Act like a computer and traverse a list, then test a partner:
 
 1. **Draw:** write a list of 8 numbers, hidden from your partner. Draw each index under its box.
@@ -100,5 +99,6 @@ Act like a computer and traverse a list, then test a partner:
 3. **Check:** compare their final `max` to your list. Circle any round where their table was wrong.
 
     _Hack it: change the loop's condition to `i < list.length - 1`. Which element does it skip?_
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

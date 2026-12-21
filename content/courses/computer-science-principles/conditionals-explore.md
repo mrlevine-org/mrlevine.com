@@ -147,12 +147,11 @@ You're 17 and have $39. Is this `true` or `false`?
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Boolean Value" "Comparison Operator" "Logical Operator" %}}
-
+{{< path >}}
+{{< terms "Boolean Value" "Comparison Operator" "Logical Operator" >}}
 _Tip: For your illustrations, sketch quick doodles, like a `3 < 8` arrow pointing to `true`._
-
-### Draw a Decision Flowchart (~10mins)
+{{< /terms >}}
+{{< step place="journal" time="~10 mins" title="Draw a Decision Flowchart" >}}
 Draw a flowchart that decides what to wear to an event:
 
 1. Draw boxes at the top for two variables you need to decide, like `temperature` and `chanceOfRain`.
@@ -160,5 +159,6 @@ Draw a flowchart that decides what to wear to an event:
 3. Test it with a partner's values, and circle the path it takes.
 
 _Challenge: Combine two comparisons in your diamond with `&&`, `||`, or `!`._
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

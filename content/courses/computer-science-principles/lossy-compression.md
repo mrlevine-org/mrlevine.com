@@ -24,16 +24,15 @@ weight: 100
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Lossy Compression" %}}
-
-### Removing Vowels
+{{< path >}}
+{{< terms "Lossy Compression" />}}
+{{< step place="journal" time="~10 mins" title="Removing Vowels" >}}
 Try [this widget](https://studio.code.org/projects/applab/hxXJIEGg2yza_Q7t9W04xg), type "there are three tiers of tires at the shop", and record your answers to the following questions:
 
 - How is this widget similar to the Lossless Compression Widget you used?
 - How is it different?
-
-### Guess the Image
+{{< /step >}}
+{{< step place="code journal" time="~20 mins" title="Guess the Image" >}}
 Do this three times:
 
 1. Find an image you like on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) and copy its URL.
@@ -49,5 +48,6 @@ Do this three times:
     - The correctly guessed compressed image pasted, with its:
         - Size (bytes)
         - Sample size (1-20)
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< /path >}}

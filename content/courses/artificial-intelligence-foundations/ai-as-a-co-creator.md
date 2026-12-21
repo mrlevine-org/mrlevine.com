@@ -15,10 +15,9 @@ weight: 90
 {{% define "Co-creating" %}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Co-creating" %}}
-
-### AI Essay Critique
+{{< path >}}
+{{< terms "Co-creating" />}}
+{{< step place="journal" time="~15 mins" title="AI Essay Critique" >}}
 The following personal essay was written by an LLM with only the prompt: "Write a personal essay":
 
 _Ever since I was young, I have faced many challenges that have helped shape who I am today. Life is full of ups and downs, and each experience teaches us something important. One particular moment taught me the value of hard work and determination. It was not easy, but I learned that staying positive can make a big difference. This experience showed me how to overcome obstacles and become a stronger person._
@@ -29,8 +28,8 @@ Record your answers to the following questions:
 - What is it lacking?
 - How could a human collaborating with AI improve this draft?
 - If AI struggles with originality in personal essays, how might that apply to creative fields like marketing, advertising, and branding?
-
-### Collaborate on a Product Launch
+{{< /step >}}
+{{< step place="code journal" time="~20 mins" title="Collaborate on a Product Launch" >}}
 Congratulations, you're hired!
 
 **Your mission**: Collaborate with your team of four and AI to launch a new product that will help students thrive in school.
@@ -71,6 +70,7 @@ Finally, record your team's finalized version of your:
 - Logo description
 - Commercial script
 - Catchy jingle
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="How can AI enhance creativity?" %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< question-of-the-day question="How can AI enhance creativity?" >}}
+{{< /path >}}

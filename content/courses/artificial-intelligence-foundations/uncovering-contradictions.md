@@ -30,10 +30,9 @@ You can reduce AI contradictions by refining your prompts (e.g. specifying a rel
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Context" "Contradiction" %}}
-
-### Examine AI Contradictions
+{{< path >}}
+{{< terms "Context" "Contradiction" />}}
+{{< step place="journal" time="~20 mins" title="Examine AI Contradictions" >}}
 1. Review both of the chats below between a person and an AI-powered virtual doctor:
     ![Image](/images/ai-contradictions.png)
 2. Record the following:
@@ -49,12 +48,13 @@ You can reduce AI contradictions by refining your prompts (e.g. specifying a rel
 4. Imagine you were in this situation and wanted to provide an AI-powered doctor with more context. Refine the initial prompt to include information you found during your fact-checking research and record it.
 
     For example: _I'm having chest pain and it started after baseball practice. I found that this can be caused by a muscle strain. Should I go to the doctor?_
-
-### Uncovering Contradictions with AI Chat
+{{< /step >}}
+{{< step place="code journal" time="~10 mins" title="Uncovering Contradictions with AI Chat" >}}
 As you complete Code.org Levels 3-5, answer the following reflection questions:
 - What contradictory response(s) did you notice?
 - How does the way you frame your prompt change AI’s predictions?
 - How can you refine the prompt to ensure clearer, more consistent answers?
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="Can AI contradict itself? And how do you think your response to the previous question will evolve in 10 years?" %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< question-of-the-day question="Can AI contradict itself? And how do you think your response to the previous question will evolve in 10 years?" >}}
+{{< /path >}}

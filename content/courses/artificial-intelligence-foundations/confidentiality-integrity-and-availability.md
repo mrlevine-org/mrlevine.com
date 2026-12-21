@@ -90,12 +90,11 @@ Not every failure comes from a hacker. Sometimes a regular user causes harm beca
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "CIA Triad" "Confidentiality" "Integrity" "Availability" %}}
-
+{{< path >}}
+{{< terms "CIA Triad" "Confidentiality" "Integrity" "Availability" >}}
 _Tip: For "CIA Triad," sketch the triangle. For the other three, sketch a lock, a document with a checkmark, and an "Open" sign._
-
-### Attack and Defend a System (~20mins)
+{{< /terms >}}
+{{< step place="journal" time="~20 mins" title="Attack and Defend a System" >}}
 Attack and defend three of these systems with a partner:
 
 | Scenario              | What happened                                                              |
@@ -119,5 +118,6 @@ Attack and defend three of these systems with a partner:
     | **Handle traffic** | More capacity for busy times        | More cost                     |
 
 3. Under your table, write what kind of fix worked for each goal.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

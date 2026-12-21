@@ -43,9 +43,8 @@ _[Source: Zewe, A. (2025, January 17). Explained: Generative AI’s environmenta
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Hallucination Case Studies
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Hallucination Case Studies" >}}
 - Read and record each article title and summary below.
 - Highlight or underline key terms (e.g. "AI Hallucination").
 - Annotate the article with your notes or questions about fairness, accuracy, and potential impacts.
@@ -77,6 +76,7 @@ Since radar is an important part of how self-driving cars work, these tricks rai
 _([PBS, 2025](https://www.pbs.org/newshour/show/what-to-know-about-an-ai-transcription-tool-that-hallucinates-medical-interactions))_
 
 Many hospitals and clinics use an AI tool called Whisper to write down what patients and doctors say during visits. But sometimes, the tool makes up words or sentences that no one actually said. In a medical setting, this kind of mistake—called a hallucination—can lead to wrong information in a patient’s record, incorrect diagnoses, and loss of trust. Even though experts warn not to use these tools for serious decisions, some medical centers still depend on them. This brings up worries about patient permission, keeping data private, and treating everyone fairly if the AI adds false or biased language.
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="What are some examples of AI hallucinations and what are their impacts?" hint="List 2-3 examples you heard about today and the impact for each." %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="What are some examples of AI hallucinations and what are their impacts?" hint="List 2-3 examples you heard about today and the impact for each." >}}
+{{< /path >}}

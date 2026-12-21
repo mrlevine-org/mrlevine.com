@@ -46,15 +46,15 @@ Why? You read starting at the top left, so screens start there too. And you neve
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Write Drawing Instructions (~10mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< step place="code" time="~10 mins" title="Write Drawing Instructions" >}}
 Write instructions someone could follow to recreate this picture exactly.
 
 ![Six overlapping red, green, and blue circles and squares on a white canvas](/images/plotting-shapes-warm-up.png)
 
 1. On Code.org, recreate this picture in the drawing tool.
 2. Write one line per shape, in the order you drew it: color, shape, and (x, y).
-
-{{% unit-journal-question-of-the-day question="How can you clearly communicate how to draw something on a screen?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can you clearly communicate how to draw something on a screen?" >}}
+{{< /path >}}

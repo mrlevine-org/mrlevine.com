@@ -53,13 +53,13 @@ onEvent("bigButton", "click", function() {
 ```
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Program Statement" "Program" "Sequential Programming" "Event Driven Programming" %}}
-
-{{% instructions-code-org-update %}}
-
-### Explain Your Code (~10mins)
+{{< path >}}
+{{< terms "Program Statement" "Program" "Sequential Programming" "Event Driven Programming" />}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Explain Your Code" >}}
 Find an example of either sequential or event-driven programming from today's Code.org investigation.
 
 1. Record the example code, including any variables it uses.
 2. Record your answer: What is the function of this code, and how does it work when it runs?
+{{< /step >}}
+{{< /path >}}

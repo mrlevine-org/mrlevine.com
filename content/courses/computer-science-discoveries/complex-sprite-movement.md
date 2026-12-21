@@ -102,14 +102,14 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Track a Falling Ball ~10mins
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Track a Falling Ball" >}}
 Hand-draw what happens to the ball in the gravity code above over 5 frames. It starts at `y` = 0 with a `velocityY` of 0.
 
 1. Make a table with 3 columns: "Frame," "`velocityY`," and "`y`." Fill in frames 1 to 5. Each frame, add 0.5 to `velocityY` first, then add `velocityY` to `y`.
 2. Next to the table, draw a tall rectangle as the screen, and draw a dot for the ball at each frame's `y`.
 3. Below the drawing, write what you notice about the space between the dots.
-
-{{% unit-journal-question-of-the-day question="How can previous blocks be combined in new patterns to make interesting movements?" hint="Pick one movement from today and name the blocks you combined." %}}
+{{< /step >}}
+{{< question-of-the-day question="How can previous blocks be combined in new patterns to make interesting movements?" hint="Pick one movement from today and name the blocks you combined." >}}
+{{< /path >}}

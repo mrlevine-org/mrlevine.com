@@ -127,13 +127,11 @@ An if statement can go inside another one. The inner one only runs if the outer 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-
+{{< path >}}
+{{< code-org >}}
 _Tip: Pick one app and choose that **same** app at every choice level. Each level you finish completes one milestone of your app._
-
-{{% instructions-unit-journal-update %}}
-
-### Explain a Logical Operator (~10mins)
+{{< /code-org >}}
+{{< step place="journal" time="~10 mins" title="Explain a Logical Operator" >}}
 Explain what a logical operator does in your code, like you will on the AP Create Performance Task.
 
 1. Paste a screenshot of code from today's Code.org lesson that uses `&&` or `||`.
@@ -141,10 +139,12 @@ Explain what a logical operator does in your code, like you will on the AP Creat
 3. Answer in 2–3 sentences: "How would the outcome of this code segment differ if the logical operations were reversed (AND changed to OR and vice versa)?"
 
     _(Hint: In the first trace question above, changing `&&` to `||` makes `false || true`, which is `true`, so it prints `Perfect Game!` instead of `You Win!`.)_
-
-### Log a Bug (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Log a Bug" >}}
 Pick one bug you found during today's Code.org lesson.
 
 1. Sketch what you expected the app to show next to what it actually showed. Note whether it always happened.
 2. Write what caused the bug and how you found it.
 3. Write what you changed to fix it.
+{{< /step >}}
+{{< /path >}}

@@ -141,9 +141,8 @@ In binary, each place value represents one **bit** (**b**~inary dig~**it**). You
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Make Your Flippy Do
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Make Your Flippy Do" >}}
 {{< collapse summary="Click here to see what the Flippy Do looks like." >}}
 
 | 2<sup>7</sup> | 2<sup>6</sup> | 2<sup>5</sup> | 2<sup>4</sup> | 2<sup>3</sup> | 2<sup>2</sup> | 2<sup>1</sup> | 2<sup>0</sup> |
@@ -234,8 +233,8 @@ _Steps 1-3 are repeated._
     Congrats! You have successfully converted the decimal number 25 to the binary number 11001.
 
 {{</ collapse >}}
-
-### Answer the Questions
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Answer the Questions" >}}
 Under your Flippy Do, answer the following questions.
 
 _Remember to reset your Flippy Do before each conversion._
@@ -304,7 +303,7 @@ _Remember to reset your Flippy Do before each conversion._
 8. Would two bits be enough to assign a unique binary number to each vowel in the English language? Explain.
 
 9. How many bits would you need if you wanted to count up to the decimal number 1000?
-
-{{% unit-journal-define-terms "Binary" "Bit" "Byte" "Decimal" %}}
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Binary" "Bit" "Byte" "Decimal" />}}
+{{< code-org />}}
+{{< /path >}}

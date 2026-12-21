@@ -28,9 +28,8 @@ Access to all of this, though, isn't guaranteed for everyone. Today you'll explo
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Step 1: Choose Your Dilemma (Day 1)
+{{< path >}}
+{{< step place="journal" time="~35 mins" title="Step 1: Choose Your Dilemma (Day 1)" >}}
 You are the Chief Technology Advisor for a candidate running for elected office. Your candidate wants your help understanding an important technology dilemma and coming up with a policy recommendation. Choose **one** of the following dilemmas to investigate:
 
 | Dilemma | Core Question |
@@ -42,30 +41,31 @@ You are the Chief Technology Advisor for a candidate running for elected office.
 Record which dilemma you chose and its core question.
 
 {{% define "Digital Divide" %}}
-
-### Step 2: Find and Review Your Sources (Day 1)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Step 2: Find and Review Your Sources (Day 1)" >}}
 Find at least 3 sources online about your dilemma (articles, videos, or Wikipedia pages all count). For each source, record:
 
 - The title and a link to the source
 - Instances where your dilemma's impacted groups are mentioned
 - Technical details that are explained
-
-### Step 3: Write Your Policy Report (Day 2)
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Step 3: Write Your Policy Report (Day 2)" >}}
 Add the following to your Unit Journal:
 
 - **Impacted Groups**: For each group, describe who they are and explain their interests, benefits, and harms related to the dilemma.
 - **Technical Background**: For each technical concept that applies, explain what it means in your own words and why it matters for your dilemma.
 - **Recommended Policy Solution**: State a clear policy recommendation, and list who benefits and who is harmed by it.
-
-### Step 4: Learn the Other Dilemmas (Day 2)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Step 4: Learn the Other Dilemmas (Day 2)" >}}
 Meet with classmates who chose each of the other 2 dilemmas. For each one, record a brief summary in your Unit Journal:
 
 - The core question
 - Their policy recommendation
 
 You should leave with a full picture of all 3 dilemmas, not just your own.
-
-{{% unit-journal-define-terms "Digital Divide" %}}
+{{< /step >}}
+{{< terms "Digital Divide" />}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twenty terms [here](/units/the-internet/) listed in alphabetical order after the lessons.

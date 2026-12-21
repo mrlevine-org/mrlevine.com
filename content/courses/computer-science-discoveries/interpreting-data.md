@@ -45,9 +45,8 @@ Cross tabulation is a way of counting how many people chose two things together,
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Survey Results
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Survey Results" >}}
 Twenty five people answered a survey about their favorite pet, favorite activity, and favorite sport. You'll use these results to find relationships between the three preferences.
 
 | # | Favorite Pet | Favorite Activity | Favorite Sport |
@@ -77,8 +76,8 @@ Twenty five people answered a survey about their favorite pet, favorite activity
 | 23 | Cat | Music | Swimming |
 | 24 | Cat | Music | Swimming |
 | 25 | Dog | Music | Swimming |
-
-### Finding Relationships
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Finding Relationships" >}}
 To find relationships between the preferences, cross tabulate the data: instead of only counting how many people liked each thing, count how many people liked two things together, like "dog" and "camping."
 
 Below is a cross tabulation table for favorite pet and favorite activity, tallied using only the first five results from the survey above.
@@ -93,8 +92,8 @@ Below is a cross tabulation table for favorite pet and favorite activity, tallie
 Complete the rest of this table using all 25 results, then record:
 - If someone likes cats, what activity is probably their favorite?
 - What is one more interesting relationship between favorite pet and favorite activity?
-
-### Pets and Sports
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Pets and Sports" >}}
 Create a cross tabulation table for favorite pet and favorite sport using all 25 results.
 
 | | Dog | Cat | Bird | Snake |
@@ -105,8 +104,8 @@ Create a cross tabulation table for favorite pet and favorite sport using all 25
 | Volleyball | | | | |
 
 Record two interesting relationships between favorite pet and favorite sport.
-
-### Activities and Sports
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Activities and Sports" >}}
 Create a cross tabulation table for favorite activity and favorite sport using all 25 results.
 
 | | Camping | Art | Video Games | Music |
@@ -117,9 +116,10 @@ Create a cross tabulation table for favorite activity and favorite sport using a
 | Volleyball | | | | |
 
 Record two interesting relationships between favorite activity and favorite sport.
-
-### Reflect
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflect" >}}
 - How could relationships between these types of data help you address a real-world problem?
 - What's another data problem you could think of that you could use this method to help solve? What questions would you ask, and what relationships would you look for?
-
-{{% unit-journal-question-of-the-day question="How can patterns in data help us make decisions?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can patterns in data help us make decisions?" >}}
+{{< /path >}}

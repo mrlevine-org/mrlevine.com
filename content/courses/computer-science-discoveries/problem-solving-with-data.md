@@ -36,21 +36,20 @@ You already know the four steps of the problem solving process: Define, Prepare,
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Define
+{{< path >}}
+{{< new-unit-journal >}}
+{{< step place="journal" time="~5 mins" title="Define" >}}
 What is the problem you are trying to solve?
-
-### Prepare
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Prepare" >}}
 What data do you need to solve your problem? Write down three types of data that might help you decide what the city needs most. If you're stuck, consider:
 - What libraries, fire stations, or animal shelters are already in the area?
 - Are people happy with the existing services?
 - How many people live in the city, and how large is it?
 
 With your group, find your data on the Internet and record what you find. You'll need to combine your data with data from other groups to make the best possible decision, so don't make a recommendation until you've heard from every group.
-
-### Try
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Try" >}}
 Discuss with your group what you think should be built at the location. You can use the data your whole class collected, not just your group's data.
 
 What should be built in the new location? List two reasons for your choice and the data that supports each reason.
@@ -59,9 +58,10 @@ What should be built in the new location? List two reasons for your choice and t
 |--------|------|
 |        |      |
 |        |      |
-
-### Reflect
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflect" >}}
 - What other data might help you make a better decision?
 - Where could you find that data?
-
-{{% unit-journal-question-of-the-day question="How can we use data to solve problems in our community?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can we use data to solve problems in our community?" >}}
+{{< /path >}}

@@ -93,6 +93,7 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Boolean Expression" "Condition" "Conditionals" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Boolean Expression" "Condition" "Conditionals" />}}
+{{< /path >}}

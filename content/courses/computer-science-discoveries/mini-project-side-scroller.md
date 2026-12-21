@@ -149,9 +149,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Side Scroller ~15mins
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Plan Your Side Scroller" >}}
 Hand-draw a plan for a side scroller with a player, a target, and an obstacle.
 
 1. Write 2-3 sentences describing your game: your 3 sprites, how the player moves, and what happens when sprites touch.
@@ -165,5 +164,6 @@ Hand-draw a plan for a side scroller with a player, a target, and an obstacle.
     | `frog.isTouching(mushroom)`  | `health` goes down, and the mushroom tips over.  |
 
 Idea too big? Shrink it: get the player jumping and one sprite looping first, then add more if you have time.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -42,20 +42,19 @@ Think about a problem you have faced in your life (or even today) and how you ha
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Beat the World's Hardest Game
+{{< path >}}
+{{< new-unit-journal >}}
+{{< step place="journal" time="~5 mins" title="Beat the World's Hardest Game" >}}
 Today, you will work to beat at least three levels of the World's Hardest Game, available to play on your computer's browser on a website called Poki.
 
 Each level introduces a unique problem to solve. Work with others to come up with creative solutions!
-
-### Record Your Solutions
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Record Your Solutions" >}}
 Every time you beat a level, record your solution. Your solutions will be graded based on how easily they can be followed, so be as clear and descriptive as possible.
-
-### Record Your Feedback
-
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Record Your Feedback" >}}
 Ask your classmates to test the effectiveness of each of your solutions. Record the feedback you receive and use them to improve your original solutions.
-
-{{% instructions-code-org-create %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org-account >}}
+{{< code-org />}}
+{{< /path >}}

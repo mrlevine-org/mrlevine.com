@@ -29,21 +29,20 @@ AI can raise ethical concerns, especially when it collects personal data or repl
 | Consent | Did people agree to have their data used? |
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Watch the Video (~5mins)
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Watch the Video" >}}
 Record your answers to the following questions about the video in the Lesson Overview:
 
 1. What computer system in the video might raise ethical concerns for some people?
 2. What are those concerns?
-
-{{% instructions-code-org-update %}}
-
-### Create an AI Artifact (~15mins)
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~15 mins" title="Create an AI Artifact" >}}
 Complete Level 1 on Code.org. Record the scenario you chose, a snippet of your artifact, and who deserves credit for it: you, the AI, or both.
-
-### Write an Ethical Guideline (~10mins)
+{{< /step >}}
+{{< step place="code journal" time="~10 mins" title="Write an Ethical Guideline" >}}
 Record one ethical rule that should guide the responsible use of technology, based on your scenario. Start with "AI systems should always...", "Before releasing an AI product, companies must...", or "If an AI system impacts people's lives, it should be...". Then complete Level 2 on Code.org.
-
-{{% unit-journal-define-terms "Ethics" %}}
-{{% unit-journal-question-of-the-day question="What rules or values should guide how we design and use emerging technologies?" hint="Use the six areas in the Lesson Overview table." %}}
+{{< /step >}}
+{{< terms "Ethics" />}}
+{{< question-of-the-day question="What rules or values should guide how we design and use emerging technologies?" hint="Use the six areas in the Lesson Overview table." >}}
+{{< /path >}}

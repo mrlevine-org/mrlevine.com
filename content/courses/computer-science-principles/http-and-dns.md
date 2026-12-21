@@ -76,20 +76,20 @@ Together these layers and protocols solve all the different problems necessary f
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Open a URL
+{{< path >}}
+{{< step place="journal" time="~35 mins" title="Open a URL" >}}
 Record the following in your journal:
 
 - The URL you opened today
 - A hand-drawn diagram showing _everything_ that happened behind the scenes when you opened that URL
-
-### Internet Simulator
+{{< /step >}}
+{{< step place="code" time="~45 mins" title="Internet Simulator" >}}
 Log into the new version of the Internet Simulator on Code.org with a partner.
 
 - No talking
 - Ask the DNS for your classmate's IP address
 - Use the IP address you get back to say hello to your classmate
-
-{{% unit-journal-define-terms "Domain Name System (DNS)" "HyperText Transfer Protocol (HTTP)" "World Wide Web (WWW)" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Domain Name System (DNS)" "HyperText Transfer Protocol (HTTP)" "World Wide Web (WWW)" />}}
+{{< code-org open="true" />}}
+{{< /path >}}

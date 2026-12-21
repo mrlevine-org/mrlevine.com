@@ -80,9 +80,10 @@ Using AI effectively requires learning how to prompt AI, which you will start ex
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-create %}}
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Artificial Intelligence (AI)" "Probability" "Abstraction" "Prompt" %}}
-{{% unit-journal-question-of-the-day question="How can I use AI effectively?" hint="Think about what prompting strategies you used to get the most helpful AI chatbot output." %}}
+{{< path >}}
+{{< code-org-account >}}
+{{< code-org time="~31 mins" />}}
+{{< new-unit-journal >}}
+{{< terms "Artificial Intelligence (AI)" "Probability" "Abstraction" "Prompt" />}}
+{{< question-of-the-day question="How can I use AI effectively?" hint="Think about what prompting strategies you used to get the most helpful AI chatbot output." >}}
+{{< /path >}}

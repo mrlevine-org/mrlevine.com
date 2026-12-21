@@ -68,4 +68,6 @@ Guess first, then check. Score 1 point for each one you get.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

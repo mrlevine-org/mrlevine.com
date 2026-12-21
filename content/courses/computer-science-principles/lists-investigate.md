@@ -139,9 +139,8 @@ Use `getColumn("table name", "column name")`. It returns one column of a table a
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Design Your Own List App (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Design Your Own List App" >}}
 Design an app of your own that uses one of today's list patterns:
 
 1. **Sketch:** pick Random List Access or List Scrolling, and sketch your app's screen, like a pizza topping picker or a playlist scroller. Label its list and what each button does.
@@ -149,5 +148,6 @@ Design an app of your own that uses one of today's list patterns:
 3. **Hack it:** circle the `- 1` in your code, and write what would break without it.
 
 ✅ Done when your page has your labeled sketch, your list and pattern code, and a circled `- 1` with what would break.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

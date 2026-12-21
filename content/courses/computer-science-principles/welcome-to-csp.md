@@ -34,15 +34,14 @@ Someone might create a computing innovation to solve a problem or explore an int
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Brainstorm
+{{< path >}}
+{{< new-unit-journal >}}
+{{< step place="journal" time="~5 mins" title="Brainstorm" >}}
 Think of a problem you could solve or an interest you could explore with computer science.
 
 Exchange ideas with your classmates and choose your favorite.
-
-### Prototype
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Prototype" >}}
 A prototype is a rough draft of an idea.
 
 You can have the same idea as a classmate but you must create your prototype individually.
@@ -52,6 +51,7 @@ Your prototype must include:
 - A description of your innovation
 - At least two positive effects of your innovation
 - At least two negative effects of your innovation
-
-{{% instructions-code-org-create %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org-account >}}
+{{< code-org />}}
+{{< /path >}}

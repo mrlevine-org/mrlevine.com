@@ -73,9 +73,8 @@ And so the process continues.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### The Perfect Pet (Day 1)
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="The Perfect Pet (Day 1)" >}}
 #### Overview
 A group of people are trying to decide what pet will best fit their needs and lifestyle. Try to match up the pets with the person who will work best with this pet, so that each person is matched with exactly one pet.
 
@@ -104,8 +103,8 @@ Given each person's constraints, choose one pet for each person, so that each pe
 
 #### Once You're Done
 Record how you used each step of the problem solving process to solve this problem. Give examples of what each step looked like as you were solving that problem.
-
-### Partner Race Relay (Day 1)
+{{< /step >}}
+{{< step place="journal" time="~25 mins" title="Partner Race Relay (Day 1)" >}}
 #### Overview
 Aysha, Ben, Carla, Damien, Eric, Fan, and Genaro are a team in a partner race relay. For each round of the relay, two people run to the finish line holding a baton. Then one person runs back to return the baton to the starting line. The race ends when everyone is at the finish line.
 
@@ -136,8 +135,8 @@ Decide what order the players should go in so that everyone gets to the finish l
 
 #### Once You're Done
 Record how you used each step of the problem solving process to solve this problem. Give examples of what each step looked like as you were solving that problem.
-
-### Make a Game (Day 2)
+{{< /step >}}
+{{< step place="journal" time="~30 mins" title="Make a Game (Day 2)" >}}
 #### Overview
 Field day is coming up and you and your friends will be making a new, special game for it. You’ve got an entire school day to come up with a new game and its rules. Plan the most fun and exciting game that you can!
 
@@ -166,11 +165,12 @@ Using the feedback from your teammates update your game. In the space below writ
 
 #### Once You're Done
 Record how you used each step of the problem solving process to solve this problem. Give examples of what each step looked like as you were solving that problem.
-
-### The Purpose of Each Step
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="The Purpose of Each Step" >}}
 For each step in the problem solving process, write one sentence explaining its purpose. Why is it included in the problem solving process?
-
-### Defining Problems with Questions
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Defining Problems with Questions" >}}
 Before starting to solve a problem, it’s important that you have defined it well. Record questions or strategies you can use to better define or understand a problem.
-
-{{% unit-journal-question-of-the-day "question"="How can I apply the problem solving process to many different kinds of problems?" %}}
+{{< /step >}}
+{{< question-of-the-day "question"="How can I apply the problem solving process to many different kinds of problems?" >}}
+{{< /path >}}

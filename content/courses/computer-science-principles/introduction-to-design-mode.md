@@ -24,21 +24,19 @@ You can also choose a theme for your app's screen, which controls its overall lo
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Annotate an App
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Annotate an App" >}}
 Choose a screen from an app you use often and take a screenshot or sketch of it. Paste the image into your journal, then add annotations to point out interesting input and output elements on the screen.
-
-### Create PT Practice: Improve the User Experience
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Create PT Practice: Improve the User Experience" >}}
 1. Record the following prompt:
     > How might you improve the user experience of this app by updating its input and/or output?
 2. Circle any keywords or ideas that describe what you must write about.
 3. Record a response that addresses all of the keywords you identified.
 4. Record a brief reflection on your challenges and successes.
-
-{{% instructions-code-org-update %}}
-
-### Reflect on Input and Output
+{{< /step >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Reflect on Input and Output" >}}
 Think back to the elements you added while building user interfaces in Design Mode.
 
 Record your answers to the following questions:
@@ -46,3 +44,5 @@ Record your answers to the following questions:
 - Which elements did you use to collect input?
 - Which elements did you use to display output?
 - Do you think any elements can do both? Explain.
+{{< /step >}}
+{{< /path >}}

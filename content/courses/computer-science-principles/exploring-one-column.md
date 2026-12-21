@@ -94,20 +94,20 @@ Make a **histogram**. It works like a bar chart, but first it groups numbers int
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Sort and Sketch Bar Charts (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Sort and Sketch Bar Charts" >}}
 Make a bar chart for every column in the Dogs table in Level 1, and decide which ones are useful:
 
 1. Draw a table with two columns, "Useful" and "Not Useful," and write each column name in one of them.
 2. Sketch one useful chart, and write one thing someone could learn from it.
 3. Write any pattern you notice in which charts are or aren't useful.
-
-### Sketch Histograms (~15mins)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Sketch Histograms" >}}
 Make histograms in Level 1, and pick the bucket size that makes each one easiest to read:
 
 1. Make a histogram of "Max Weight," try a few bucket sizes, then sketch the best one and write why you chose it.
 2. Label the most common and least common ranges of maximum weights on your sketch.
 3. Sketch a histogram of one other number column, then write why you chose its bucket size and one question it could help answer.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -110,7 +110,8 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Sprite" %}}
-{{% unit-journal-question-of-the-day question="How can you use sprites to help you keep track of lots of information in your programs?" hint="Draw a sprite as one labeled box holding many values, like its x, y, and animation. So far, you've changed a sprite's location and image. List what else you'd want to change about a sprite." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Sprite" />}}
+{{< question-of-the-day question="How can you use sprites to help you keep track of lots of information in your programs?" hint="Draw a sprite as one labeled box holding many values, like its x, y, and animation. So far, you've changed a sprite's location and image. List what else you'd want to change about a sprite." >}}
+{{< /path >}}

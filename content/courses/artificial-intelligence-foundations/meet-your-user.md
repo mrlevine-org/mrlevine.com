@@ -48,7 +48,7 @@ Combine your persona's frustration and goal into one sentence:
 You just did it: you broke a messy, real person down into one specific problem you can design for.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Problem Statement" "Decomposition" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Problem Statement" "Decomposition" />}}
+{{< /path >}}

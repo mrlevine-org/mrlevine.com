@@ -17,18 +17,17 @@ weight: 150
 {{% define "Computer System" %}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Computer Innovations
+{{< path >}}
+{{< new-unit-journal >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~10 mins" title="Computer Innovations" >}}
 Go to Code.org level 1 and record your answers to the following questions:
 
 1. What industry did you select?
 2. What innovation did you select?
 3. Why did you choose this innovation?
-
-### Industry Interviews
+{{< /step >}}
+{{< step place="code journal" time="~15 mins" title="Industry Interviews" >}}
 Go to the Code.org level that has your selected innovation.
 
 Interview two industry professionals who interact with it.
@@ -42,13 +41,14 @@ Record the following information about both interviews:
 - Key challenges
 - How computing supports their work
 - How your chosen innovation helps
-
-### Your Role in Innovation
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Your Role in Innovation" >}}
 Record your answers to the following questions:
 
 1. What is your assigned role?
 2. How does this role contribute to building the selected innovation?
 3. How do hardware engineers, software engineers, and product designers contribute to developing your selected innovation?
-
-{{% unit-journal-define-terms "Computer System" %}}
-{{% unit-journal-question-of-the-day question="How do computer systems solve problems and impact the world around you?" %}}
+{{< /step >}}
+{{< terms "Computer System" />}}
+{{< question-of-the-day question="How do computer systems solve problems and impact the world around you?" >}}
+{{< /path >}}

@@ -67,13 +67,12 @@ In two ways:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Cybersecurity" %}}
-
+{{< path >}}
+{{< new-unit-journal >}}
+{{< terms "Cybersecurity" >}}
 _Tip: For your illustration, sketch something you protect online, like your phone or your account._
-
-### Investigate Jordan's Day (~15mins)
+{{< /terms >}}
+{{< step place="journal" time="~15 mins" title="Investigate Jordan's Day" >}}
 Investigate two of Jordan's failures from the Lesson Overview:
 
 1. Write the cause of each: technical breakdown, user error, or poor design. Explain why in one sentence.
@@ -86,5 +85,6 @@ Investigate two of Jordan's failures from the Lesson Overview:
 | **System Administrator**   | School systems like email, learning apps, and accounts |
 | **Network Engineer**       | Wi-Fi and internet crashes or slowdowns                |
 | **Access Control Manager** | Who can see or edit which files                        |
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

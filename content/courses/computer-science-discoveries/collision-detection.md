@@ -92,7 +92,8 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Abstraction" %}}
-{{% unit-journal-question-of-the-day question="How can programming help make complicated problems more simple?" hint="Think about the math `isTouching` does so you don't have to." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Abstraction" />}}
+{{< question-of-the-day question="How can programming help make complicated problems more simple?" hint="Think about the math `isTouching` does so you don't have to." >}}
+{{< /path >}}

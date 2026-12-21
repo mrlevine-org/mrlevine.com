@@ -87,14 +87,14 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Draw the 4 Collision Types ~10mins
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Draw the 4 Collision Types" >}}
 Hand-draw what each collision block does.
 
 1. Make 4 rows, labeled `displace`, `collide`, `bounce`, and `bounceOff`.
 2. In each row, draw 2 frames: just before the sprites touch, and just after. Add arrows to show which way each sprite moves.
 3. Next to each row, write one thing in a game you'd use it for.
-
-{{% unit-journal-question-of-the-day question="How can programmers build on abstractions to create further abstractions?" hint="`displace` hides `isTouching` and velocity. What does that save you?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can programmers build on abstractions to create further abstractions?" hint="`displace` hides `isTouching` and velocity. What does that save you?" >}}
+{{< /path >}}

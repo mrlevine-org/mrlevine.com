@@ -31,11 +31,10 @@ A sensor collects one or more types of data:
 Today, you'll research real sensors, then take on a career role and use data to solve a real-world problem.
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Explore Sensors
+{{< path >}}
+{{< new-unit-journal >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~5 mins" title="Explore Sensors" >}}
 Go to Code.org level 1 and use the AI Chat to explore sensors. For as many of the following sensor types as you can, record the sensor name, its data type, what it does, and how it might be used in a computer system:
 
 - Temperature
@@ -48,8 +47,8 @@ Go to Code.org level 1 and use the AI Chat to explore sensors. For as many of th
 - GPS / Position
 - Weight
 - Chemical
-
-### Solve a Career Problem
+{{< /step >}}
+{{< step place="code journal" time="~20 mins" title="Solve a Career Problem" >}}
 Choose **one** scenario below, then record the following:
 
 1. **Empathize with the User**: your career and the challenge you're facing.
@@ -71,6 +70,7 @@ You're flying overnight from New York to London. Over the Atlantic your control 
 
 #### Grocery Store Manager
 You manage MetroMart. Energy drinks and protein bars keep vanishing from shelves that were fully stocked the night before, and security video shows nothing unusual.
-
-{{% unit-journal-define-terms "Data" "Sensor" %}}
-{{% unit-journal-question-of-the-day question="How do different types of data and sensors help solve real-world problems?" %}}
+{{< /step >}}
+{{< terms "Data" "Sensor" />}}
+{{< question-of-the-day question="How do different types of data and sensors help solve real-world problems?" >}}
+{{< /path >}}

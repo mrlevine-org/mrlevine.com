@@ -103,14 +103,14 @@ Test your page and refine your prompt until it matches what you want:
 Don't like a change? Use "Version History" to go back. You can't break anything.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Prompt Engineering" %}}
-
-### Show Your Prompt Refinement (~5mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Prompt Engineering" />}}
+{{< step place="code journal" time="~5 mins" title="Show Your Prompt Refinement" >}}
 Show how refining one of your prompts in Web Lab (Level 3) changed your page:
 
 1. Write a prompt you gave AI, then add a screenshot of the page it made (or sketch it).
 2. Write how you refined that prompt to fix or improve the page.
 3. Add a screenshot of the new page (or sketch it), and circle what changed.
+{{< /step >}}
+{{< /path >}}

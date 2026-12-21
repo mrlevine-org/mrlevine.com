@@ -101,9 +101,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Animated Scene ~15mins
+{{< path >}}
+{{< step place="code journal" time="~15 mins" title="Plan Your Animated Scene" >}}
 Hand-draw a plan for an animated scene with at least 2 shapes, 2 sprites, and 2 lines of text.
 
 1. Write 2-3 sentences describing your scene, including what moves and how.
@@ -119,5 +118,6 @@ Hand-draw a plan for an animated scene with at least 2 shapes, 2 sprites, and 2 
     | "Up, up, and away!" | Black, 20 pixels tall, at (20, 30) |
 
 Idea too big? Shrink it: get the background and 2 moving sprites working first, then add more if you have time.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< /path >}}

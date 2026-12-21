@@ -43,17 +43,15 @@ The icons are named `"icon0"` to `"icon19"`, so `i < 20` covers all of them. A s
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Lock Screen App (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Plan Your Lock Screen App" >}}
 Sketch the app and plan its code before you build it:
 
 1. **Sketch:** draw the app's screen. Label each button with its ID from Design Mode and what it does to the icons.
 2. **Choose:** write the name of your list and 3–4 items you'd put in it.
 3. **Loop:** draw a flowchart of one button's loop. Show its start, condition, and update, and what happens each round.
-
-{{% instructions-code-org-update %}}
-
+{{< /step >}}
+{{< code-org >}}
 Build the app in Level 2, using your plan:
 
 1. **Set up:** create your list at the top of your program.
@@ -70,11 +68,13 @@ Before you submit, check that:
 - [ ] **Clean code:** your code runs with no errors, and every `onEvent()` has a comment.
 
 _Done early? Check the extensions in your Code.org project, or add a button that makes every icon the same._
-
-### Write a Create PT Response (~10mins)
+{{< /code-org >}}
+{{< step place="journal" time="~10 mins" title="Write a Create PT Response" >}}
 Answer a question like the ones on the AP Create Performance Task, about your own app:
 
 1. **Show it:** paste a screenshot of one of your loops, and circle its condition.
 2. **Answer:** in 2–3 sentences, explain what your loop does and why your app needs it.
 
     _Stuck? Start with "Without the loop, I would have to..." or "The loop repeats..."_
+{{< /step >}}
+{{< /path >}}

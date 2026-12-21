@@ -56,13 +56,13 @@ Watch the iterator variable, usually `i`. If it counts wrong, the bug is in the 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plant and Squash a Loop Bug (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Plant and Squash a Loop Bug" >}}
 Write a loop with a hidden bug, then debug a partner's:
 
 1. **Plant:** write a 4–6 line for loop that updates 5 screen elements, like `"dice0"` to `"dice4"`. Hide one bug, like a wrong condition or a missing `i`. Write what the loop should do.
 2. **Trade:** swap with a partner. Draw a trace table of `i` for their loop, and circle the round where it goes wrong.
 3. **Fix:** write the corrected loop and one sentence on what was wrong. Check with your partner, and circle any you missed.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -63,11 +63,12 @@ Each iteration gets you one step closer to your goal.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### What the Problem Solving Process Looks Like
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="What the Problem Solving Process Looks Like" >}}
 Explain how you would approach each step of the problem solving process for the following problems:
 
 - The hardest level you beat in the previous lesson
 - A problem of your choice that you are good at solving
 - A problem of your choice that you want to get better at solving
+{{< /step >}}
+{{< /path >}}

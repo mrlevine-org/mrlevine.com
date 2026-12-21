@@ -40,12 +40,10 @@ onEvent("catButton", "click", function() {
 ```
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Debugging" "Documentation" "Comment" %}}
-
-{{% instructions-code-org-update %}}
-
-### Log a Bug (~10mins)
+{{< path >}}
+{{< terms "Debugging" "Documentation" "Comment" />}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Log a Bug" >}}
 Pick one bug you fixed during today's Code.org lesson.
 
 Record your answers to the following questions:
@@ -53,3 +51,5 @@ Record your answers to the following questions:
 1. What did you expect the code to do, and what did it actually do?
 2. How did you find the bug, and how did you fix it?
 3. When you felt stuck, what did you do to keep going?
+{{< /step >}}
+{{< /path >}}

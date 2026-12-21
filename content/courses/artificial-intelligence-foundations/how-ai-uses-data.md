@@ -31,26 +31,26 @@ AI models also come in two types that need different amounts of computing power.
 Today, you'll test how different processing units perform on computing tasks, investigate how a real AI model uses data, and recommend the hardware that fits it best.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Battle the Processing Units
+{{< path >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~10 mins" title="Battle the Processing Units" >}}
 Go to Code.org level 1. Test each processing unit (CPU, GPU, FPGA, and ASIC) against a variety of computing tasks and observe the performance results. Record which processing unit performed best for each task and why.
-
-### Explore an AI Model
+{{< /step >}}
+{{< step place="code journal" time="~10 mins" title="Explore an AI Model" >}}
 Go to Code.org level 2. In your group, explore your assigned AI model (Voice Assistants, Self-Driving Cars, Medical Imaging, or Translation Tools) and record:
 
 - What the AI model is doing in this scenario.
 - What type of data is being input.
 - What decision the AI system makes with that data.
 - Why this task requires speed and scale.
-
-### Determine AI Hardware
+{{< /step >}}
+{{< step place="code journal" time="~15 mins" title="Determine AI Hardware" >}}
 Go to Code.org level 3. Use AI Chat and your findings from the processing unit battle to determine the best hardware for your AI model, then record:
 
 1. Which processing unit (CPU, GPU, FPGA, or ASIC) is the best fit for your AI model, and why.
 2. How performance would change if you used a different processing unit instead.
 3. What hardware is actually used in a real-world application of your AI model.
-
-{{% unit-journal-define-terms "CPU" "GPU" "FPGA" "ASIC" %}}
-{{% unit-journal-question-of-the-day question="How can AI help you analyze data?" %}}
+{{< /step >}}
+{{< terms "CPU" "GPU" "FPGA" "ASIC" />}}
+{{< question-of-the-day question="How can AI help you analyze data?" >}}
+{{< /path >}}

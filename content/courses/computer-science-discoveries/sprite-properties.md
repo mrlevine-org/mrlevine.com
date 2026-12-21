@@ -77,7 +77,8 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Property" "Dot Notation" %}}
-{{% unit-journal-question-of-the-day question="How can you use sprite properties to change their appearance on the screen?" hint="Draw a sprite with arrows pointing to 3 of its properties, and label each arrow with the code that changes it. Then write one way properties are like variables and one way they're different." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Property" "Dot Notation" />}}
+{{< question-of-the-day question="How can you use sprite properties to change their appearance on the screen?" hint="Draw a sprite with arrows pointing to 3 of its properties, and label each arrow with the code that changes it. Then write one way properties are like variables and one way they're different." >}}
+{{< /path >}}

@@ -31,18 +31,18 @@ A **programming language** is designed to be more structured and precise than na
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Bad Instructions
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Bad Instructions" >}}
 Record one reason you'd call a set of instructions "bad."
-
-### Write Instructions
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Write Instructions" >}}
 Write step-by-step instructions, using only words, for something you know how to do, like tying a shoe or making a sandwich. Imagine a literal-minded robot has to follow your instructions exactly and doesn't know anything you didn't explicitly say.
-
-### Reflect
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Reflect" >}}
 Record your answers to the following questions:
 
 - Where could your instructions be misread or followed "wrong" even though they seemed clear to you?
 - What would need to change about language to make instructions like these impossible to misread?
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

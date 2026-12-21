@@ -41,12 +41,10 @@ UX designers create products that give users meaningful, smooth, and relevant ex
 A user profile helps you understand a user's goals, needs, and behaviors. Judge a design by "this doesn't work for my user because...", not "I personally find this confusing." An app can be easy for one user and hard for another.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Human-Centered Design" "User Experience" "User Profile" %}}
-
-### Record Your App Changes (~5mins)
+{{< path >}}
+{{< code-org />}}
+{{< terms "Human-Centered Design" "User Experience" "User Profile" />}}
+{{< step place="journal" time="~5 mins" title="Record Your App Changes" >}}
 Jot down what you changed in the Code.org pet adoption app (Level 3) to make it more usable for your user. Pick your user from these profiles:
 
 | User   | Profile |
@@ -54,3 +52,5 @@ Jot down what you changed in the Code.org pet adoption app (Level 3) to make it 
 | Jordan | Age 16. Uses a phone daily for music and podcasts. Switches quickly between playlists and dislikes hidden menus. Gets frustrated when apps are slow, cluttered, or hard to navigate. |
 | Mark   | Age 68. Uses a phone daily to read news, text family, and check photos. Increases text size and brightness because of vision changes. Struggles with small buttons, low-contrast colors, or crowded layouts. |
 | Sam    | Age 32. Uses a tablet or laptop to order school lunches for two kids. Balances work and parenting, so needs to finish tasks quickly. Struggles with tiny text, too many steps, or unclear confirmations. |
+{{< /step >}}
+{{< /path >}}

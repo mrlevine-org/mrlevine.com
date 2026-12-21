@@ -189,16 +189,16 @@ They all use Boolean expressions to decide which code to run.
 After any of them, the program continues as normal.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-
+{{< path >}}
+{{< code-org open="true" >}}
 _Tip: In Lemon Squeeze Part 4, use a fake password when you add a username and password. Never put real passwords directly in your code._
-
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Conditional Statement" %}}
-
-### Draw Lemon Squeeze Flowcharts (~15mins)
+{{< /code-org >}}
+{{< terms "Conditional Statement" />}}
+{{< step place="code journal" time="~15 mins" title="Draw Lemon Squeeze Flowcharts" >}}
 Draw flowcharts for the if-else-if statements added to Lemon Squeeze as you reach them on Code.org:
 
 1. Draw a flowchart for Part 3's if-else-if statement, chaining a new diamond onto each `false` arrow.
 2. Draw a flowchart for Part 4's if-else-if statement the same way.
 3. Under one flowchart, describe in 2–3 sentences one result or side effect of changing a condition in it.
+{{< /step >}}
+{{< /path >}}

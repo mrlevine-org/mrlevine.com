@@ -34,8 +34,9 @@ Fix one mismatch per prompt, and say exactly what you want:
 | "Fix the navigation bar." | "Place the navigation bar at the top with links in this exact order: Home, Planner, Tips from left to right." |
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Record Your Layout Fix (~5mins)
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~5 mins" title="Record Your Layout Fix" >}}
 Record one way AI's layout didn't match your wireframe and the prompt you used to fix it.
+{{< /step >}}
+{{< /path >}}

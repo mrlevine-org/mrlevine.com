@@ -48,14 +48,15 @@ Can you think of other ways to represent this information?
 {{</ collapse >}}
 
 ## Assignment
-### Build Your Own Information Sending Device
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Build Your Own Information Sending Device" >}}
 Build a device out of classroom supplies that you will use to answer a question.
 
 Rules:
 - No projectiles
 - No language
-
-### Demonstrate Your Information Sending Device
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Demonstrate Your Information Sending Device" >}}
 To successfully demonstrate your information sending device, you must pass the following challenges with a classmate:
 
 **Challenge #1**:
@@ -72,10 +73,8 @@ To successfully demonstrate your information sending device, you must pass the f
 The goal is to make a device that can communicate a _large_ amount of information.
 
 Try repeating the exercise with thirty-two, sixty-four, and even more answer choices.
-
-{{% instructions-unit-journal-update %}}
-
-### Report
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Report" >}}
 Write a detailed report of today's activity.
 
 Your report must include:
@@ -83,5 +82,6 @@ Your report must include:
 - The name of the classmate you paired with
 - The materials you used to create your information sending device
 - Details on how you represented information using your device for each challenge
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

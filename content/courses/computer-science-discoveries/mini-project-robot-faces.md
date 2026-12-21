@@ -91,9 +91,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Robot Face ~15mins
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Plan Your Robot Face" >}}
 Hand-draw a plan for a robot face that looks different every time it runs.
 
 1. Write 2-3 sentences describing your robot face, including its shapes and which features will be random.
@@ -105,7 +104,7 @@ Hand-draw a plan for a robot face that looks different every time it runs.
     | `eyeColor`    | The eye color: `randomNumber(0, 255)` for each of red, green, and blue |
 
 Idea too big? Shrink it: get the head and one random feature working first, then add more if you have time.
-
-{{% instructions-code-org-update %}}
-
-{{% unit-journal-question-of-the-day question="How can you use shapes, variables, and randomness to express your creativity?" hint="Use your robot face as an example: what you're most proud of, what was most challenging, and what you'd change next time. Then look at your classmates' robot faces, and add one especially creative way someone used the blocks." %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="How can you use shapes, variables, and randomness to express your creativity?" hint="Use your robot face as an example: what you're most proud of, what was most challenging, and what you'd change next time. Then look at your classmates' robot faces, and add one especially creative way someone used the blocks." >}}
+{{< /path >}}

@@ -12,11 +12,12 @@ weight: 140
 - Use multiple binary systems to decode information.
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Binary Systems
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Binary Systems" >}}
 Decode the binary number `01000001` using the following binary systems:
 
 - **ASCII**: Convert to an ASCII character.
 - **Pixels**: Convert to a black and white 4x2 image.
 - **Binary Number System**: Convert to a decimal number.
+{{< /step >}}
+{{< /path >}}

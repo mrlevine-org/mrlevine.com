@@ -124,15 +124,15 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Design Your Own Block ~10mins
+{{< path >}}
+{{< code-org open="true" />}}
+{{< new-unit-journal >}}
+{{< step place="code journal" time="~10 mins" title="Design Your Own Block" >}}
 Hand-draw a new block you wish Game Lab had.
 
 1. Draw the block, and write its name on it.
 2. Under it, write what it would do and the code it would hide inside.
 3. Write one way it would help you as a programmer.
-
-{{% unit-journal-question-of-the-day question="How can programming languages hide complicated patterns so that it is easier to program?" hint="Write one counter pattern line, like sprite.x = sprite.x + 2;, next to the velocity block that replaces it. Then describe one movement you made today and how you made it." %}}
+{{< /step >}}
+{{< question-of-the-day question="How can programming languages hide complicated patterns so that it is easier to program?" hint="Write one counter pattern line, like sprite.x = sprite.x + 2;, next to the velocity block that replaces it. Then describe one movement you made today and how you made it." >}}
+{{< /path >}}

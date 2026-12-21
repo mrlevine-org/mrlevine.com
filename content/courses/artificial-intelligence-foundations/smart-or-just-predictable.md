@@ -41,10 +41,9 @@ Scenarios:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Hallucination" %}}
-
-### Human vs AI Response Comparison
+{{< path >}}
+{{< terms "Hallucination" />}}
+{{< step place="journal" time="~20 mins" title="Human vs AI Response Comparison" >}}
 For each task, think about how a human would do compared to AI. Rank each on the following categories:
 
 - Speed: 1 (extremely slow) - 5 (extremely fast)
@@ -58,6 +57,7 @@ Tasks:
 1. Solving a Math Problem
 2. Answering a Creative Question
 3. Providing Historical or Technical Information
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="Where does AI excel vs struggle?" hint="Think about when and why you would use AI as a collaborator and when you wouldn't." %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="Where does AI excel vs struggle?" hint="Think about when and why you would use AI as a collaborator and when you wouldn't." >}}
+{{< /path >}}

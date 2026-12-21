@@ -85,11 +85,9 @@ Each round, `"text" + i` joins the word and the counter into the next ID: `"text
 {{</ collapse >}}
 
 ## Assignment
+{{< path >}}
 {{< game "list-tracer" "loops" >}}
-
-{{% instructions-unit-journal-update %}}
-
-### Predict Your Loop (~15mins)
+{{< step place="journal" time="~15 mins" title="Predict Your Loop" >}}
 Predict how a for loop changes screen elements, then design your own:
 
 1. **Draw:** sketch 5 text boxes in a row, labeled `"text0"` to `"text4"`. Write the loop above from the lesson.
@@ -97,5 +95,6 @@ Predict how a for loop changes screen elements, then design your own:
 3. **Design:** sketch an app feature of your own that uses a loop to update many screen elements, like a scoreboard or a row of lights. Write its element IDs and its for loop.
 
     _Hack it: circle the condition in your loop. What would happen if you changed it to `i < 6`?_
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

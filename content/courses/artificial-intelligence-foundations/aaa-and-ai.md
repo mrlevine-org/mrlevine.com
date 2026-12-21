@@ -261,9 +261,8 @@ Pick one user. Each has a profile, a week of logs, and four login scenarios for 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Investigate Your User's Logs (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Investigate Your User's Logs" >}}
 Find the suspicious activity in your user's logs from the Lesson Overview:
 
 1. Draw a timeline of your user's strangest night, and circle each event that doesn't fit their profile.
@@ -271,8 +270,8 @@ Find the suspicious activity in your user's logs from the Lesson Overview:
 3. Write one thing the AI flagged in Level 3 that you missed, or one thing you caught that it missed, and why.
 
 _Tip: Look across all three logs. A login, a location ping, and a purchase at the same time can tell different stories._
-
-### Predict the AI's Risk Levels (~15mins)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Predict the AI's Risk Levels" >}}
 Predict how adaptive authentication would handle your user's four login scenarios:
 
 1. Draw a table with columns for Scenario, Risk (Low, Medium, or High), Login (Password, Password + code, or Password + Face ID + code), and Reason. Fill in a row for each scenario.
@@ -280,5 +279,6 @@ Predict how adaptive authentication would handle your user's four login scenario
 3. Write one way the AI's risk levels or fraud rule in Level 4 differed from yours.
 
 _Tip: For example, "If the login is from a new device in a different city at night, then require Face ID and a code."_
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

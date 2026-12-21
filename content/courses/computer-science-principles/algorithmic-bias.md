@@ -36,9 +36,9 @@ Twitter's Rumman Chowdhury, who led its machine learning ethics team, explained:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Summarize the CNN Article (~5mins)
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Summarize the CNN Article" >}}
 Paste in one key takeaway from the article, or write a 10-word summary of it.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

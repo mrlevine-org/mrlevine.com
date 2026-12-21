@@ -91,7 +91,8 @@ When you get stuck:
 {{% define "Debugging" %}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Program" "Bug" "Debugging" %}}
-{{% unit-journal-question-of-the-day question="How can you communicate to a computer how to draw shapes on the screen?" %}}
+{{< path >}}
+{{< code-org time="~39 mins" />}}
+{{< terms "Program" "Bug" "Debugging" />}}
+{{< question-of-the-day question="How can you communicate to a computer how to draw shapes on the screen?" >}}
+{{< /path >}}

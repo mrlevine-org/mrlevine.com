@@ -28,9 +28,8 @@ Similarly, devices on the Internet have addresses to make them easy to locate fo
 {{< video name="the-internet-ip-addresses-and-dns" title="What is the Internet?" >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Planning Your Week
+{{< path >}}
+{{< step place="code journal" time="~20 mins" title="Planning Your Week" >}}
 Get in a group of 4-6.
 
 You’re trying to make plans to see your classmates. You need to meet with every classmate once during the week and can only meet with one person each day. Each time you complete the activity is a different week.
@@ -100,6 +99,7 @@ Record the following:
 
 - Your rules
 - Some sample messages that follow your rules
-
-{{% unit-journal-define-terms "Internet Protocol (IP)" "Protocol" "IP Address" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Internet Protocol (IP)" "Protocol" "IP Address" />}}
+{{< code-org open="true" />}}
+{{< /path >}}

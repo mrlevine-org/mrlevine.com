@@ -22,4 +22,6 @@ But first, you need to learn about the concept of information; read the lesson o
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
+{{< path >}}
+{{< new-unit-journal >}}
+{{< /path >}}

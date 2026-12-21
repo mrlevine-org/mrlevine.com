@@ -83,14 +83,14 @@ When the AI Brand Kit Helper suggests a change:
 2. Keep only the suggestions that make your design better for your user.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Brand Kit" %}}
-
-### Show Your Brand Kit (~10mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Brand Kit" />}}
+{{< step place="code journal" time="~10 mins" title="Show Your Brand Kit" >}}
 Show the brand kit you built in Code.org (Level 3) and explain your choices:
 
 1. Add a screenshot of your brand kit (or sketch it), then label each color and font with the mood it communicates.
 2. Write one reason for your colors and one for your fonts, using the sentence starters from the lesson.
 3. Write how a user from a different background might read your colors or fonts differently.
+{{< /step >}}
+{{< /path >}}

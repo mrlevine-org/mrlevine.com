@@ -50,9 +50,8 @@ To ensure everyone has the same seventh pattern, you will need to create a clear
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Create Your Own Number System
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Create Your Own Number System" >}}
 You may freely share ideas with your classmates, but you must write your report individually.
 
 **Challenge #1**: Again, using only circles and squares, list all possible three place value patterns, but with an added focus on the placement of your patterns.
@@ -66,5 +65,6 @@ Your report must include:
 - All possible three and four place value patterns listed accurately according to your own rules
 
 Congratulations! You just created your own number system, and your seventh pattern can now represent 7.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

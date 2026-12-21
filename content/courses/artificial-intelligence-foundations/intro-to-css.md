@@ -88,14 +88,14 @@ Front-end developers style pages, fix layouts, and make sure a site looks right 
 Don't like a change? Use "Version History" to go back.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Stylesheet" %}}
-
-### Show Your Stylesheet (~10mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Stylesheet" />}}
+{{< step place="code journal" time="~10 mins" title="Show Your Stylesheet" >}}
 Show how you styled your web app in Code.org (Levels 2–4) and what CSS changed:
 
 1. Write your `prompt.md` answers, then add a screenshot of your styled page (or sketch it).
 2. Sketch your page without CSS next to it, then label one thing HTML kept and one thing CSS added.
 3. Write one styling issue you fixed and the prompt you used to fix it, then circle the change on your screenshot.
+{{< /step >}}
+{{< /path >}}

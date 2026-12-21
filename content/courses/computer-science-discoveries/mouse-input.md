@@ -104,14 +104,14 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Draw One Click, Frame by Frame ~10mins
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Draw One Click, Frame by Frame" >}}
 Hand-draw what each mouse command reports during one click.
 
 1. Draw 5 boxes in a row, labeled "Frame 1" to "Frame 5." Under them, draw the mouse button: up in frame 1, down in frames 2-4, and up again in frame 5.
 2. Under each frame, write `true` or `false` for `mouseDown`, `mouseWentDown`, and `mouseWentUp`.
 3. Circle the command you'd use to count clicks, and explain why in one sentence.
-
-{{% unit-journal-question-of-the-day question="What are more ways that the computer can react to user input?" hint="Pick 3 different input commands from today, like keyDown, mouseWentDown, or mouseDidMove. For each one, give an example of when you'd use it in a program." %}}
+{{< /step >}}
+{{< question-of-the-day question="What are more ways that the computer can react to user input?" hint="Pick 3 different input commands from today, like keyDown, mouseWentDown, or mouseDidMove. For each one, give an example of when you'd use it in a program." >}}
+{{< /path >}}

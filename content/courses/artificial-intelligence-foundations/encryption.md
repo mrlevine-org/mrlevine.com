@@ -114,12 +114,11 @@ Differently at each stage, like a message on your phone:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Encryption" "Decryption" "Symmetric Encryption" "Asymmetric Encryption" %}}
-
+{{< path >}}
+{{< terms "Encryption" "Decryption" "Symmetric Encryption" "Asymmetric Encryption" >}}
 _Tip: For "Encryption" and "Decryption," encrypt and then decrypt your first name with a key of 3. For the two types, sketch their keys and locks._
-
-### Invent Your Own Encryption Method (~20mins)
+{{< /terms >}}
+{{< step place="journal" time="~20 mins" title="Invent Your Own Encryption Method" >}}
 Design a method that scrambles a message so only someone with your key can decode it:
 
 1. Pick a short message, and draw how your rule changes a letter, a number, and a symbol.
@@ -135,5 +134,6 @@ _Need ideas? Try one of these, or mix two:_
 | **Math**   | Turn each letter into a number, then do math, like adding 5.     |
 | **Order**  | Reverse the letters, words, or sentences.                        |
 | **Layers** | Stack two rules, or change the scramble based on a password, time, or place. |
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

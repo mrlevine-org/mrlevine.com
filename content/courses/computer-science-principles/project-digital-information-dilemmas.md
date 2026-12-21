@@ -28,9 +28,8 @@ You have learned:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Digital Information Dilemmas
+{{< path >}}
+{{< step place="journal" time="~45 mins" title="Digital Information Dilemmas" >}}
 Choose one of the following Wikipedia articles to read:
 
 - [Virtual actor](https://en.wikipedia.org/wiki/Virtual_actor)
@@ -43,5 +42,6 @@ Based on the article you chose, record your answers to the following questions:
 - Is someone benefiting from this situation? If so, who?
 - Is someone being harmed in this situation? If so, who?
 - Are these impacts intended or unintended? How do you know?
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

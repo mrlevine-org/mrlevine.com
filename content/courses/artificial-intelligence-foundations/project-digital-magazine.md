@@ -44,8 +44,9 @@ Use TAG:
 - **Give** a suggestion for improvement.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Record Your Iteration Log (~5mins)
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~5 mins" title="Record Your Iteration Log" >}}
 Record two times AI gave you something unexpected, and what you decided to do about each one.
+{{< /step >}}
+{{< /path >}}

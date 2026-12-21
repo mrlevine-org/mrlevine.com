@@ -113,9 +113,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Interactive Card ~20mins
+{{< path >}}
+{{< step place="code journal" time="~20 mins" title="Plan Your Interactive Card" >}}
 Hand-draw a plan for a card with at least 3 sprites, 2 types of user input, and 3 conditionals.
 
 1. Write 2-3 sentences describing your card, who it's for, and how they'll interact with it.
@@ -130,12 +129,13 @@ Hand-draw a plan for a card with at least 3 sprites, 2 types of user input, and 
     | `if`         | `balloon.y < 0`        | Move the balloon back to the bottom |
 
 Idea too big? Shrink it: get the background, 3 sprites, and 1 conditional working first, then add more if you have time.
-
-{{% instructions-code-org-update %}}
-
-### Review a Classmate's Card ~15mins
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< step place="journal" time="~15 mins" title="Review a Classmate's Card" >}}
 Give a classmate feedback on their card, then use the feedback you get to improve yours.
 
 1. Write one thing you want feedback on, then swap cards with a classmate.
 2. Check their card against each rubric row above. Then write one "I like...," one "I wish...," and one "What if..." for them.
 3. Back at your card, write the most helpful feedback you got and the changes you'll make. Then make them.
+{{< /step >}}
+{{< /path >}}

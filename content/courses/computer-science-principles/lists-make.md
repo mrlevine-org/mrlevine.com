@@ -25,4 +25,6 @@ Every input changes your list or `index`, then calls `updateScreen()`, which sho
 ![Three inputs point to updateScreen(): the Add button uses appendItem, the Left button does index - 1, and the Right button does index + 1. updateScreen() points to the screen, which shows list[index].](/images/reminders-app-flow.svg)
 
 ## Assignment
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

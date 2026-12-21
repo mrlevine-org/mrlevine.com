@@ -1,0 +1,4 @@
+{{- /* A unit's first lesson starts its Unit Journal, a step in a lesson's path: {{< new-unit-journal >}} */ -}}
+{{- $unit := index (last 1 .Page.Params.units) 0 -}}
+{{- partial "step.html" (dict "page" .Page "place" "journal" "time" (.Get "time" | default "~2 mins") "title" "Start your Unit Journal"
+  "body" (printf `<p>In Notability, create a note named <strong>%s</strong> in your <strong>%s</strong> folder, and write your first and last name at the top.</p>` $unit .Page.Parent.Title | safeHTML)) -}}

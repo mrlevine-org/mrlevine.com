@@ -59,4 +59,6 @@ Pick one app at Level 1, and finish it at every choice level. Each app is alread
 The apps: Birds of a Feather, Build a Playlist, My National Parks.
 
 ## Assignment
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

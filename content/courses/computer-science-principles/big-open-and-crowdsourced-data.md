@@ -70,12 +70,11 @@ Level 1 (Check for Understanding): match each term from today's lesson to its de
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Crowdsourcing" "Citizen Science" %}}
-
+{{< path >}}
+{{< terms "Crowdsourcing" "Citizen Science" >}}
 _Tip: For "Crowdsourcing," sketch many phones sending data to one place. For "Citizen Science," sketch a volunteer reporting what they see to a scientist._
-
-### Research One Kind of Data (~25mins)
+{{< /terms >}}
+{{< step place="journal" time="~25 mins" title="Research One Kind of Data" >}}
 Research one of these topics with a partner, then teach it to classmates who chose a different one:
 
 | Topic                  | Links                                                                                                                                                                                         | Look for these terms           |
@@ -87,5 +86,6 @@ Research one of these topics with a partner, then teach it to classmates who cho
 1. Draw the Data Analysis Process, and label each step with an example from your topic's links.
 2. Write your topic's core idea in one sentence, plus two problems or questions it's being used to solve.
 3. Explain your topic, its terms, and how it uses the Data Analysis Process to a classmate who chose a different topic, then add one note from theirs.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

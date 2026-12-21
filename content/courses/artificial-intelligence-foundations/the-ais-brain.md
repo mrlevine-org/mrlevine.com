@@ -64,10 +64,9 @@ Unlike a typical neural network which trains on a specific task, like how to rec
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Neural Network" "Large Language Model (LLM)" "Training Data" "Training" %}}
-
-### Unplugged Neural Networks (Day 1)
+{{< path >}}
+{{< terms "Neural Network" "Large Language Model (LLM)" "Training Data" "Training" />}}
+{{< step place="journal" time="~30 mins" title="Unplugged Neural Networks (Day 1)" >}}
 #### Round 1: Limited Context Prediction
 Get in a groups (up to five per group).
 
@@ -92,8 +91,8 @@ Take turns adding one word based on the full starting prompt.
 | Neuron 3        |                                                   |
 | Neuron 4        |                                                   |
 | Neuron 5        |                                                   |
-
-### Prompting Challenge (Day 2)
+{{< /step >}}
+{{< step place="code journal" time="~45 mins" title="Prompting Challenge (Day 2)" >}}
 AI responds differently based on how much detail you provide in your prompt.
 
 In today's Code.org levels, you will test three levels of prompting:
@@ -137,6 +136,7 @@ Use these sentence frames:
 - With more structure/examples, the AI’s response became  ______.
 - One new thing the AI did this time was  ______.
 - This shows that AI responds better when you  ______.
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="How do AI models learn?" hint="Reflect on what you learned about how AI learns, predicts, or responds to prompts" %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< question-of-the-day question="How do AI models learn?" hint="Reflect on what you learned about how AI learns, predicts, or responds to prompts" >}}
+{{< /path >}}

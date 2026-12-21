@@ -169,9 +169,8 @@ You can make a turtle.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Record Your System
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Record Your System" >}}
 At the beginning of class, based on [this Kahoot](https://create.kahoot.it/share/representing-text/104735bb-f7a1-423b-a071-fe34452d068a), you needed to record the following:
 
 - Your system for communicating text using only numbers (updating as needed to represent the different messages below)
@@ -180,5 +179,6 @@ At the beginning of class, based on [this Kahoot](https://create.kahoot.it/share
   - Great!
   - Free at 5?
   - Cya 2nite!
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

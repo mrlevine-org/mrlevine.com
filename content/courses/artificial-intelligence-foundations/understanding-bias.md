@@ -36,10 +36,9 @@ You can:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Bias" "Alignment" %}}
-
-### AI Audit
+{{< path >}}
+{{< terms "Bias" "Alignment" />}}
+{{< step place="journal" time="~15 mins" title="AI Audit" >}}
 As you complete Code.org, record the following.
 
 #### Level 1
@@ -62,12 +61,13 @@ As you complete Code.org, record the following.
 
 #### Level 6
 - Whether AI's selections changed when you told it which qualities to prioritize and why or why not
-
-### Reflection
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflection" >}}
 After completing Code.org, record the following:
 
 - Examples of where you saw AI bias
 - What you can do to help mitigate it
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="What is AI bias and how does it emerge?" %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="What is AI bias and how does it emerge?" >}}
+{{< /path >}}

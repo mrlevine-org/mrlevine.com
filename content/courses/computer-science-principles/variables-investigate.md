@@ -168,12 +168,13 @@ You write code for people, not just the computer.
 - A name like `x` makes readers guess.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Draw the Thermostat's Variables (~10mins)
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Draw the Thermostat's Variables" >}}
 Draw the Thermostat App's `tempF` and `tempDisplayF` variables as safes with name tags (like in Variables Explore), before and after clicks.
 
 1. Draw both safes with their starting values: `70` and `"70 F"`.
 2. Draw them again after each click: down, down, up.
 3. Under your drawing, explain in 1–2 sentences how the Counter Pattern with Event updates `tempF`.
+{{< /step >}}
+{{< /path >}}

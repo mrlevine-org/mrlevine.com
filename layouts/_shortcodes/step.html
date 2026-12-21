@@ -1,30 +1,5 @@
-{{- /* One step of a lesson's path (root ADR 0023): {{< step place="journal" time="~15 mins" title="Program a robot board" >}} markdown {{< /step >}}.
-place is game, journal or code, or two of them ("code journal": play on Code.org, then record). A Code.org step with nothing inside opens today's lesson. */ -}}
-{{- $places := dict
-  "game" (dict "name" "Game" "how" "")
-  "journal" (dict "name" "Unit Journal" "how" "how-to/unit-journal/")
-  "code" (dict "name" "Code.org" "how" "how-to/code-org/") -}}
-{{- $time := .Get "time" -}}
-{{- if not $time }}{{ errorf "step: every step has a time, like time=\"~5 mins\" (%s)" .Position }}{{ end -}}
-<li class="step">
-<div class="step-top">
-{{- range $i, $p := split (.Get "place") " " -}}
-  {{- $place := index $places $p -}}
-  {{- if not $place }}{{ errorf "step: place %q is not game, journal or code (%s)" $p $.Position }}{{ end -}}
-  {{- if $i }}<span class="step-then">then</span>{{ end -}}
-  <span class="step-place is-{{ $p }}">{{ $place.name }}</span>
-  {{- with $place.how }}<a class="step-how" href="{{ . | relURL }}" aria-label="How to use {{ $place.name }}">How to</a>{{ end -}}
-{{- end -}}
-<span class="step-time">{{ $time }}</span>
-</div>
-{{- with .Get "title" }}
-<h3>{{ . | markdownify }}</h3>
-{{- end }}
-{{- with .InnerDeindent | strings.TrimSpace }}
-{{ $.Page.RenderString (dict "display" "block") . }}
-{{- else }}
-{{- if eq (.Get "place") "code" }}
-<p>On Code.org, complete <strong>{{ .Page.Title }}</strong> in <strong>{{ index .Page.Params.units 0 }}</strong>.</p>
-{{- end }}
-{{- end }}
-</li>
+{{- /* A step of a lesson's path, inside {{< path >}}: {{< step place="journal" time="~15 mins" title="Program a robot board" >}} markdown {{< /step >}}.
+place is game, journal or code, or two ("code journal": do it on Code.org, then record it). Repeating steps have their own shortcodes:
+terms, question-of-the-day, code-org, code-org-account, new-unit-journal and game (root ADR 0023, 0024). */ -}}
+{{- partial "step.html" (dict "page" .Page "place" (.Get "place") "time" (.Get "time") "title" (.Get "title")
+  "body" (.Page.RenderString (dict "display" "block") (.InnerDeindent | strings.TrimSpace))) -}}

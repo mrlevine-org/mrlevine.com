@@ -21,8 +21,11 @@ Work in a group. Make a real attempt and share it, and your whole group gets 100
 Need ideas? Reuse code from [Mini-Project: Side Scroller]({{< relref "mini-project-side-scroller.md" >}}).
 
 ## Assignment
-### Build Your Game ~9 days
+{{< path >}}
+{{< step place="journal" time="~45 mins" title="Build Your Game ~9 days" >}}
 1. In Canvas, click "People" in the course menu, open the "Design a Game" tab, and click "Join" next to a group.
 2. Sign into Code.org through Canvas, then open [studio.code.org/projects/gamelab/new](https://studio.code.org/projects/gamelab/new).
 3. Build any game you want together.
 4. Click "Share", and submit one link for your group in Canvas to "12.7 T2 3" by Mon 12/7.
+{{< /step >}}
+{{< /path >}}

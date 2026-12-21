@@ -43,10 +43,9 @@ In 2024, the European Union's AI Act passed, requiring companies to say if copyr
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Ethics" "Copyright" "Attribution" "Transparency" %}}
-
-### Ownership and AI Stories
+{{< path >}}
+{{< terms "Ethics" "Copyright" "Attribution" "Transparency" />}}
+{{< step place="journal" time="~15 mins" title="Ownership and AI Stories" >}}
 Read each of the following real-world stories and record your answers to the questions.
 
 #### First Story
@@ -72,6 +71,7 @@ Record your answers to the following questions based on your opinion:
 
 - Should musicians have control over AI trained on their music? Why?
 - Who should be compensated when AI-generated music is sold?
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="What are the ethical considerations of AI collaboration?" %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="What are the ethical considerations of AI collaboration?" >}}
+{{< /path >}}

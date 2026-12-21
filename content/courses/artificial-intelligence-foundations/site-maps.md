@@ -35,7 +35,7 @@ List every page and what it links to:
 Then click every link to check that AI didn't leave out pages or break links.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Site Map" "User Flow" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Site Map" "User Flow" />}}
+{{< /path >}}

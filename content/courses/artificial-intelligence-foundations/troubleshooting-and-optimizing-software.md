@@ -21,7 +21,8 @@ Troubleshooting means fixing something that's not working. For example, you fix 
 Optimization means making something run better even if it's already working. For example, you change the oil in your car and tune the engine to get better mileage.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Optimization" %}}
-{{% unit-journal-question-of-the-day question="How can you keep your computer systems running and performing well?" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Optimization" />}}
+{{< question-of-the-day question="How can you keep your computer systems running and performing well?" >}}
+{{< /path >}}

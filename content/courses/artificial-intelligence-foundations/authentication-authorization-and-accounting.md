@@ -85,12 +85,11 @@ Got 3/3? You're ready for Code.org.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "AAA Tools" "Authentication" "Authorization" "Accounting" %}}
-
+{{< path >}}
+{{< terms "AAA Tools" "Authentication" "Authorization" "Accounting" >}}
 _Tip: For "AAA Tools," sketch the three boxes from the Lesson Overview._
-
-### Design the Security for Your Own App (~15mins)
+{{< /terms >}}
+{{< step place="journal" time="~15 mins" title="Design the Security for Your Own App" >}}
 Draw the login and access rules for an app you'd want to build, like a game, a playlist app, or a club site:
 
 1. **Login:** Sketch its login screen with two ways to prove it's you, and label each Know, Have, or Are.
@@ -98,5 +97,6 @@ Draw the login and access rules for an app you'd want to build, like a game, a p
 3. **Hack it:** Circle one login method AI could fake, and write how.
 
 ✅ Done when your app has 2 labeled logins, 2 labeled rules, and 1 weak spot circled.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

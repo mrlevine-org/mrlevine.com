@@ -42,16 +42,15 @@ Full credit looks like this for each step:
 | **Bias**                   | Possible problems with your analysis or potential bias are reasonable and thoughtfully addressed. |
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Make Your Chart (Day 1) (~40mins)
+{{< path >}}
+{{< step place="journal" time="~40 mins" title="Make Your Chart (Day 1)" >}}
 Choose a dataset in Level 1, and chart it:
 
 1. **Collect/Choose:** pick a dataset from the Data Library, click "More info" to read its metadata, and write its name and a short description.
 2. **Clean/Filter:** write whether you cleaned or filtered the data, and why or why not.
 3. **Visualize:** make a chart in the Data Visualizer, then sketch it with a title and a citation of the dataset.
-
-### Tell Your Data Story (Day 2) (~40mins)
+{{< /step >}}
+{{< step place="journal" time="~40 mins" title="Tell Your Data Story (Day 2)" >}}
 Write about your chart in Level 2:
 
 1. **Interpret:** write what information your chart shows.
@@ -59,5 +58,6 @@ Write about your chart in Level 2:
 3. **Bias:** write any possible problems with your analysis, including potential bias in the dataset or your interpretation.
 
 _Before you submit, check each step against the grading table above. Then finish the end-of-unit survey in Level 3._
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

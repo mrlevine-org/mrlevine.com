@@ -21,9 +21,8 @@ Hardware and software work as a team. Hardware performs the physical tasks; soft
 - **Utility software** maintains, optimizes, and secures the system (e.g. antivirus tools, disk cleanup, etc.).
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Software Scavenger Hunt
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Software Scavenger Hunt" >}}
 With a partner, search your iPad or computer to find real examples of operating systems, application software, and utility software. For each task, record your answer to the question and include a screenshot of where you found the software (make sure no personal information is visible).
 
 #### Operating Systems
@@ -43,10 +42,10 @@ With a partner, search your iPad or computer to find real examples of operating 
 #### Bonus
 9. **Software and Hardware**: Find an example of software that directly interacts with hardware. How does this software enable the hardware to function?
 10. **Comparing Software**: Find two different apps that perform similar tasks. What are the advantages of using one over the other?
-
-{{% unit-journal-question-of-the-day question="How does software shape the way you interact with technology every day?" hint="Try giving a specific example from today's activities." %}}
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< question-of-the-day question="How does software shape the way you interact with technology every day?" hint="Try giving a specific example from today's activities." >}}
+{{< code-org />}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all seventeen terms [here](/units/hardware-and-software/) listed in alphabetical order after the lessons.

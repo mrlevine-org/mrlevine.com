@@ -97,12 +97,8 @@ Got it? You're ready to build your own.
 
 ## Assignment
 {{< path >}}
-{{< step place="game" time="~2 mins" >}}
 {{< game "list-tracer" "lists" >}}
-{{< /step >}}
-{{< step place="journal" time="~3 mins" title="Define 2 terms" >}}
-{{< terms "Iteration" "Infinite Loop" >}}
-{{< /step >}}
+{{< terms "Iteration" "Infinite Loop" />}}
 {{< step place="journal" time="~15 mins" title="Program a Robot Board" >}}
 Design a robot board, then trace a loop that crosses it:
 
@@ -112,5 +108,5 @@ Design a robot board, then trace a loop that crosses it:
 
     _Hack it: delete the update line (`i++` or `steps++`) from your loop. Write one sentence on what the robot does now._
 {{< /step >}}
-{{< step place="code" time="~20 mins" title="Complete today's Code.org lesson" />}}
+{{< code-org />}}
 {{< /path >}}

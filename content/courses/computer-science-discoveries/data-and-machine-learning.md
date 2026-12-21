@@ -46,10 +46,9 @@ A model learns the opinions of whoever made its training data, so it learns thei
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Fish vs. Not Fish (~10mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~10 mins" title="Fish vs. Not Fish" >}}
 Complete the steps in order.
 
 1. Watch on YouTube: [What Is Machine Learning?](https://www.youtube.com/watch?v=OeU5m6vRyCk)
@@ -58,22 +57,23 @@ Complete the steps in order.
 4. Record your answer: How do you think it decided what to include in the ocean?
 5. Watch on YouTube: [Training Data & Bias](https://www.youtube.com/watch?v=x2mRoFNm22g)
 6. Record your answer: How do you think your training data influenced the results that A.I. produced?
-
-### Types of Fish (~10mins)
+{{< /step >}}
+{{< step place="code journal" time="~10 mins" title="Types of Fish" >}}
 Complete the steps in order. In these levels, you'll teach A.I. a word of your choosing by showing it examples of that type of fish. You might even train A.I. incorrectly on purpose to see what happens.
 
 1. On Code.org, complete Levels 4 and 5. While you work, think about this: Is it fair to use AI to judge something by looks? What unintended bias could this cause?
 2. Record your answer: How could biased data result in problems for artificial intelligence? What are ways to address this?
-
-### Bias in Algorithms (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Bias in Algorithms" >}}
 Complete the steps in order.
 
 1. Watch on YouTube: [How I'm Fighting Bias in Algorithms](https://www.youtube.com/watch?v=UG_X_7g63rY)
 2. Record your answer: What are other ways human bias could appear in machine learning?
 3. Record your answer: How can you try to avoid that bias?
 4. Watch on YouTube: [Impact on Society](https://www.youtube.com/watch?v=ng4c1g3COfs)
-
-### Reflect (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflect" >}}
 Record your answer: What is your biggest takeaway from today's lesson, either about machine learning or how bias appears in technology?
-
-{{% unit-journal-question-of-the-day question=`How can machines "learn"?` %}}
+{{< /step >}}
+{{< question-of-the-day question=`How can machines "learn"?` >}}
+{{< /path >}}

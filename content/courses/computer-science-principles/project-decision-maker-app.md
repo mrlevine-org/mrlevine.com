@@ -55,9 +55,8 @@ Try the sample app **Where Should I Eat?** in Level 1 on Code.org. Then think ab
 The **Activity Finder** sample app in Level 2 works the same way: it uses the time of day and activity level you choose to recommend an activity.
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Decision Maker App (~40mins)
+{{< path >}}
+{{< step place="journal" time="~40 mins" title="Plan Your Decision Maker App" >}}
 Complete Steps 1–6 to plan how your app will make its decision. Label each step with its number, like "Step 4", because Code.org's levels tell you to look back at them.
 
 1. Choose your app's decision:
@@ -90,9 +89,8 @@ Complete Steps 1–6 to plan how your app will make its decision. Label each ste
       ![A flowchart. A box labeled day, age, discountCode points to a diamond containing discountCode == "FREEFRIDAY" && day == "Friday". Its true arrow leads to price = 0. Its false arrow leads to a diamond containing day == "Saturday" || day == "Sunday", whose true arrow leads to price = 10. Its false arrow leads to a diamond containing age <= 18, whose true arrow leads to price = 5 and whose false arrow leads to price = 10.](/images/flowchart-museum-tickets.svg)
 
 3. **Step 6: Design User Interface.** Sketch your app's screen. Draw every button, text box, and image the user will use, and label what each one does. You can use 1 screen or more; if you use more, draw arrows showing how they connect.
-
-{{% instructions-code-org-update %}}
-
+{{< /step >}}
+{{< code-org >}}
 Complete Steps 7–11 to build, test, and submit your app:
 
 1. **Step 7: Start Building Your App (Day 2).** Build your app, using your plan and the updateScreen pattern from Functions Make. It's OK to change your design as you go.
@@ -129,8 +127,8 @@ Complete Steps 7–11 to build, test, and submit your app:
         3. Make sure the microphone button is off, then click **Start**.
         4. Use your app, then click the red **Stop** button. Your video saves automatically to your **Videos > Screen Recordings** folder.
     - Submit your app in Level 8.
-
-### Practice the Create PT Written Response (~20mins)
+{{< /code-org >}}
+{{< step place="journal" time="~20 mins" title="Practice the Create PT Written Response" >}}
 Complete Step 12 by answering these two Create PT practice questions about your app:
 
 > **Question 1:** Your program includes a conditional statement that makes a decision based on certain criteria. Explain how the program determines which block of code to execute. What are the possible outcomes of this conditional statement, and how do they affect the program? (Approx 150 words)
@@ -144,3 +142,5 @@ A procedure is another name for a function, like `updateScreen()`.
 3. Answer each question in about 150 words, writing at least one sentence for each part you circled.
 
 _No working app? Write about the Where Should I Eat? sample app in Level 1 as if you built it._
+{{< /step >}}
+{{< /path >}}

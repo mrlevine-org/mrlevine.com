@@ -118,13 +118,13 @@ function updateScreen() {
 Without `updateScreen()`, you'd copy lines 15–18 into both buttons. Then every change or bug fix would need to happen in each copy.
 
 ## Assignment
-{{% instructions-code-org-update %}}
-
+{{< path >}}
+{{< code-org time="~40 mins" >}}
 Use these tips as you work:
 
 - **Levels 1–2**: Add `singChorus();` wherever the comments say the chorus goes. Run it, and watch the code jump to the function and back.
 - **Levels 3–5**: Make all of your changes inside `updateScreen()`.
 - **Level 6**: Find the lines repeated in each `onEvent()`. Move one copy into a new `updateScreen()` function, then replace every copy with `updateScreen();`.
-
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Function" "Function Call" %}}
+{{< /code-org >}}
+{{< terms "Function" "Function Call" />}}
+{{< /path >}}

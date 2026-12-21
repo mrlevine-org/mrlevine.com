@@ -77,12 +77,10 @@ Designers share drafts early so others can catch problems they can't see themsel
 | "This looks cool." | "The high contrast makes this easy to read." |
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Mood Board" %}}
-
-### Show Your Mood Board (~5mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Mood Board" />}}
+{{< step place="code journal" time="~5 mins" title="Show Your Mood Board" >}}
 Show the mood board you built in Code.org (Level 2) and get feedback on it:
 
 1. Add a screenshot of your mood board (or sketch it), then label your 2–3 style words.
@@ -90,3 +88,5 @@ Show the mood board you built in Code.org (Level 2) and get feedback on it:
    - "One element that communicates your style well is ___."
    - "One way to strengthen your aesthetic direction might be ___."
 3. Circle the part of your mood board you'd change based on that feedback.
+{{< /step >}}
+{{< /path >}}

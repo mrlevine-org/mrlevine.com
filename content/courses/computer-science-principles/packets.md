@@ -42,9 +42,8 @@ weight: 180
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Internet Simulator
+{{< path >}}
+{{< step place="code journal" time="~20 mins" title="Internet Simulator" >}}
 Use the new Internet Simulator on Code.org.
 
 Team up with a classmate and join different routers.
@@ -74,6 +73,7 @@ Congrats! You just developed a protocol that in the real world is known as Trans
 - The sender and receiver both know when the message has been successfully received
 
 {{</ collapse >}}
-
-{{% unit-journal-define-terms "Datastream" "Packet" "Packet Metadata" "User Datagram Protocol (UDP)" "Transmission Control Protocol (TCP)" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Datastream" "Packet" "Packet Metadata" "User Datagram Protocol (UDP)" "Transmission Control Protocol (TCP)" />}}
+{{< code-org open="true" />}}
+{{< /path >}}

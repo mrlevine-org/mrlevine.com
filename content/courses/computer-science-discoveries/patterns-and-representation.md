@@ -27,8 +27,9 @@ Read the lesson overview from [this lesson](/courses/computer-science-principles
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Encode" "Decode" %}}
-
-### Create Your Own Number System
+{{< path >}}
+{{< terms "Encode" "Decode" />}}
+{{< step place="journal" time="~20 mins" title="Create Your Own Number System" >}}
 Complete the assignment described in [this lesson](/courses/computer-science-principles/circle-square-patterns/).
+{{< /step >}}
+{{< /path >}}

@@ -26,11 +26,10 @@ Computers save information to use in the future through storage.
 {{< video name="what-do-computers-do" title="What Do Computers Do?" >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Storage" %}}
-
-### Sample Apps
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Storage" />}}
+{{< step place="code journal" time="~20 mins" title="Sample Apps" >}}
 For each app on Code.org, record and fill out the respective table:
 
 #### Outfit Picker
@@ -54,10 +53,11 @@ For each app on Code.org, record and fill out the respective table:
 | What are you in the mood for?  |                      |                  |
 | Do you want an animated movie? |                      |                  |
 | Recommendation                 |                      |                  |
-
-### Guidelines
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Guidelines" >}}
 Now that you’ve seen some examples of input that should and should not be stored, brainstorm at least two guidelines about what types of information should and should not be stored. Your guidelines should follow this format:
 
 "If the information ______________________, then that information (should / should not) be stored because _____________. For example, ____________ (should / should not) be stored."
-
-{{% unit-journal-question-of-the-day question="Why is storage an important part of the computing process?" %}}
+{{< /step >}}
+{{< question-of-the-day question="Why is storage an important part of the computing process?" >}}
+{{< /path >}}

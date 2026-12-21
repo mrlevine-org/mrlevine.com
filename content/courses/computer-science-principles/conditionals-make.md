@@ -26,9 +26,8 @@ It prices each ticket by these rules:
 Try the working app in Level 1 on Code.org to see each rule in action.
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Copy the Museum Ticket Plan (~10mins)
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Copy the Museum Ticket Plan" >}}
 Copy this plan for your code into your Unit Journal.
 
 1. Copy the variables table:
@@ -44,9 +43,8 @@ Copy this plan for your code into your Unit Journal.
 2. Draw the flowchart:
 
     ![A flowchart. A box labeled day, age, discountCode points to a diamond containing discountCode == "FREEFRIDAY" && day == "Friday". Its true arrow leads to price = 0. Its false arrow leads to a diamond containing day == "Saturday" || day == "Sunday", whose true arrow leads to price = 10. Its false arrow leads to a diamond containing age <= 18, whose true arrow leads to price = 5 and whose false arrow leads to price = 10.](/images/flowchart-museum-tickets.svg)
-
-{{% instructions-code-org-update %}}
-
+{{< /step >}}
+{{< code-org >}}
 Build the app in Level 2, using your plan:
 
 1. Create your variables at the top of your program and give them starting values with `=`.
@@ -82,3 +80,5 @@ Before you submit, check that:
 - [ ] Comments explain the purpose and function of your `onEvent()` and your if-else-if statement.
 
 _For extra credit, add another discount code for a different day or age range, or make guests 65 and older always pay $5 unless they use a discount code._
+{{< /code-org >}}
+{{< /path >}}

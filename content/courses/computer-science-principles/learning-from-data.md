@@ -65,10 +65,10 @@ Data about data. It's like a label that tells you about the data.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Information" "Metadata" %}}
-
+{{< path >}}
+{{< new-unit-journal >}}
+{{< terms "Information" "Metadata" >}}
 _Tip: For "Information," sketch the fast-food graph and label one "what" and one "why." For "Metadata," sketch a photo and label its metadata._
-
-{{% instructions-code-org-update %}}
+{{< /terms >}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

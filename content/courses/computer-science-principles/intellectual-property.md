@@ -40,10 +40,9 @@ There are a few other licenses that you may have heard about that also allow acc
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Intellectual Property" "Creative Commons" %}}
-
-### Digital Copyright
+{{< path >}}
+{{< terms "Intellectual Property" "Creative Commons" />}}
+{{< step place="journal" time="~20 mins" title="Digital Copyright" >}}
 Do your own research and find an article about digital copyright.
 
 The article should:
@@ -67,8 +66,9 @@ Record:
     - Is someone benefiting from this situation? If so, who?
     - Is someone being harmed in this situation? If so, who?
     - Are these impacts intended or unintended? How do you know?
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}
 
 ## Upcoming Quiz
 Look over your Unit Journal and play [this Kahoot](https://create.kahoot.it/share/quiz-digital-information/068f30e3-1940-4fd3-878f-bdc01feb74a9) to prepare for your upcoming quiz.

@@ -29,11 +29,10 @@ No. Two people can look at the exact same data and reach different decisions, es
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Decision 1: When to Post" >}}
 You'll look at three decisions. For each one, make your own decision based on the data before discussing it with your group, then record your decision, even if it's different from what your group decides.
 
-### Decision 1: When to Post
 **Define:** You want to know when to post a picture online to get the greatest response.
 
 **Prepare:** To answer this question, you and your friends posted images to your favorite apps for a week. You kept track of likes and comments to see if there were any different patterns.
@@ -46,8 +45,8 @@ You'll look at three decisions. For each one, make your own decision based on th
 - If you want the most likes, what time should you post?
 - If you want the most comments, what time should you post?
 - What other information would you want to collect to make an even better decision?
-
-### Decision 2: Making Meals
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Decision 2: Making Meals" >}}
 **Define:** The cafeteria would like to decide how best to reduce their food waste after noticing they are throwing out food each day.
 
 **Prepare:** To answer this question, the cafeteria decided to collect information about the number of meals prepared, daily attendance, the type of meal, and the number of meals eaten vs. wasted.
@@ -66,8 +65,8 @@ You'll look at three decisions. For each one, make your own decision based on th
 - How many meals should they prepare each day?
 - Should they vary how many meals they make based on the meal served or attendance?
 - Is there more information you'd want to collect to make your decision?
-
-### Decision 3: Locker Selection
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Decision 3: Locker Selection" >}}
 **Define:** Starting next year, your school has decided to let you choose your own locker so that it's the most convenient for your schedule. You need to make a data driven decision to decide which locker you're going to request.
 
 **Prepare:** To answer this question, you and your friends collected data about how long it takes to walk from each locker to your classes by walking through the halls with a stopwatch.
@@ -85,10 +84,11 @@ You'll look at three decisions. For each one, make your own decision based on th
 - Which locker do you want?
 - Why? What data convinced you?
 - Are there other pieces of data you'd also like to see before making a decision?
-
-### Wrap Up
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Wrap Up" >}}
 Record your answers to the following questions:
 - Do two people need to make the same decision from the same data? Why or why not?
 - For the decisions you looked at today, is there different data you would have wanted to collect to make your decision?
-
-{{% unit-journal-question-of-the-day question="How can patterns in data help make a decision?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can patterns in data help make a decision?" >}}
+{{< /path >}}

@@ -96,10 +96,9 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Draw 3 Runs of a Random Program ~10mins
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Draw 3 Runs of a Random Program" >}}
 Hand-draw what this code could draw on 3 different runs:
 
 ```js {linenos=table}
@@ -112,5 +111,6 @@ ellipse(x, 200);
 1. Draw 3 squares side by side, labeled "Run 1," "Run 2," and "Run 3."
 2. In each square, pick a random `x`, write it down, and draw both circles.
 3. Below the squares, write one thing that changes every run and one that never changes.
-
-{{% unit-journal-question-of-the-day question="How can you make your programs behave differently each time they are run?" hint="Name the block that does it. Then list other things you'd like to be random in a program, besides numbers." %}}
+{{< /step >}}
+{{< question-of-the-day question="How can you make your programs behave differently each time they are run?" hint="Name the block that does it. Then list other things you'd like to be random in a program, besides numbers." >}}
+{{< /path >}}

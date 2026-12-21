@@ -88,8 +88,8 @@ As early as you can:
 Today, "after" is fine. In the next lesson's project, try "during" or "before."
 
 ## Assignment
-{{% instructions-code-org-update %}}
-
+{{< path >}}
+{{< code-org time="~40 mins" >}}
 | Levels | What you'll practice                          |
 |-------:|-----------------------------------------------|
 | 1–5    | Calling functions and replacing repeated code |
@@ -101,3 +101,5 @@ Today, "after" is fine. In the next lesson's project, try "during" or "before."
 _Tip for Level 10: In AP pseudocode, `PROCEDURE` declares a function, and `DISPLAY` works like `console.log`._
 
 _Stuck? Hover over a block to read its documentation, check the Help & Tips tab, or ask your partner or the group next to you._
+{{< /code-org >}}
+{{< /path >}}

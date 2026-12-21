@@ -85,14 +85,14 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### Caption a Scene ~10mins
+{{< path >}}
+{{< code-org />}}
+{{< step place="journal" time="~10 mins" title="Caption a Scene" >}}
 Hand-draw a scene with a speech bubble, then write the code that would fill it in.
 
 1. Draw a square for the 400 by 400 screen, with a character and an empty speech bubble.
 2. Write what your character says inside the bubble. Mark the dot where the text starts (the bottom left of the first letter) and label it with its `(x, y)`.
 3. Below the square, write the `textSize` and `text` code that would draw your words there.
-
-{{% unit-journal-question-of-the-day question="How can you use text to improve your scenes and animations?" hint="Also list two ways drawing text is like drawing shapes, and one way it's different." %}}
+{{< /step >}}
+{{< question-of-the-day question="How can you use text to improve your scenes and animations?" hint="Also list two ways drawing text is like drawing shapes, and one way it's different." >}}
+{{< /path >}}

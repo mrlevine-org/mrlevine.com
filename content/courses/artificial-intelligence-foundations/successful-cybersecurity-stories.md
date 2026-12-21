@@ -67,9 +67,8 @@ More than one layer. Every layer has gaps, so the next layer catches what the la
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Analyze a Defense (~15mins)
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Analyze a Defense" >}}
 Analyze one case from the Lesson Overview:
 
 1. Write what the attacker tried to do and what the defense protected: "Someone tried to... This defense protected..."
@@ -83,12 +82,13 @@ Analyze one case from the Lesson Overview:
 | **Network Admin**        | Sets rules for how devices and users connect to the internet  |
 | **AI Security Engineer** | Builds AI tools that detect suspicious patterns and flag risks |
 | **UX Designer**          | Designs systems that are both safe and easy to use            |
-
-### Compare Two Defenses (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Compare Two Defenses" >}}
 Compare your case with a classmate who chose a different one:
 
 1. Share your drawings, and write one question you have about their case, like "Can you explain more about...?"
 2. Write one way the two cases are similar and one way they're different.
 3. Pick the layer that mattered most in each case, and write what could have gone wrong without it.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

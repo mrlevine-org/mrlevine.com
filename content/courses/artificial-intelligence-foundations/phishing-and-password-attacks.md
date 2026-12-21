@@ -69,12 +69,11 @@ Mostly through predictable habits: weak passwords, personal info, and reusing pa
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Attack" "Phishing" %}}
-
+{{< path >}}
+{{< terms "Attack" "Phishing" >}}
 _Tip: For "Attack," sketch a lock being forced open. For "Phishing," sketch a fishing hook through an email._
-
-### Investigate Your User (~25mins)
+{{< /terms >}}
+{{< step place="journal" time="~25 mins" title="Investigate Your User" >}}
 Investigate how attackers could target the user you pick in Level 1:
 
 1. Draw a phone screen showing your user's profile, and fill it with what they posted, like their age, birthday, and favorites.
@@ -86,5 +85,6 @@ Investigate how attackers could target the user you pick in Level 1:
 | **Attack** | Which password attack happened? Which clues from the report prove it?    |
 | **Habits** | Which of your user's habits helped, like reused passwords or oversharing? |
 | **AI**     | How could AI have helped the attacker, or helped stop them?              |
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

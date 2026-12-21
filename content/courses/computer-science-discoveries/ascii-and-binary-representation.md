@@ -24,8 +24,9 @@ weight: 110
 Find the table in [this lesson](/courses/computer-science-principles/representing-text/).
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Binary" "Bit" %}}
-
-### Binary Representation of Text
+{{< path >}}
+{{< terms "Binary" "Bit" />}}
+{{< step place="journal" time="~20 mins" title="Binary Representation of Text" >}}
 Choose three 5-letter words, then record the binary representation of each of the three words you chose using ASCII.
+{{< /step >}}
+{{< /path >}}

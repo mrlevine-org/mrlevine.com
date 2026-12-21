@@ -206,7 +206,47 @@ test("Loops Explore's assignment is a path of 4 steps, each with its place and t
     assert.match(step, /class=step-time>~\d+ mins</);
   }
   assert.match(steps[1], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
-  assert.match(steps[3], /complete <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
+  assert.match(steps[3], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
   for (const page of ["how-to/unit-journal", "how-to/code-org"]) assert.ok(existsSync(`public/${page}/index.html`), page);
   assert.match(path, /href=\/how-to\/code-org\//);
+});
+
+// Every assignment is a path whose times fit its class days (root ADR 0023, 0024, #852).
+const assignment = (text) => {
+  const i = text.indexOf("\n## Assignment\n");
+  if (i < 0 || text.slice(0, i).split("<!--").length > text.slice(0, i).split("-->").length) return null;
+  const rest = text.slice(i + 15);
+  const end = rest.search(/^## /m);
+  return end < 0 ? rest : rest.slice(0, end);
+};
+const lessons = () => markdown().filter((f) => /^content\/courses\/[^/]+\/[^/_][^/]*\.md$/.test(f) && !isDraft(f));
+
+test("every lesson's assignment is a path, with no todo outside it", () => {
+  let paths = 0;
+  for (const file of lessons()) {
+    const a = assignment(readFileSync(file, "utf8"));
+    if (!a) continue;
+    assert.match(a, /^\{\{< path >\}\}$/m, file);
+    const outside = a.replace(/\{\{< step [\s\S]*?\{\{< \/step >\}\}/g, "");
+    assert.doesNotMatch(outside, /^### /m, `${file}: a todo outside a step`);
+    paths++;
+  }
+  assert.ok(paths > 150, `only ${paths} paths`);
+});
+
+// Over their class days on their own times, until Mr. Levine fits them (#855).
+const overDays = ["project-make-a-recommendation-part-1", "project-designing-an-app-part-2", "filtering-and-cleaning-data", "exploring-two-columns"];
+
+test("a lesson's step times add up to at most 50 minutes a class day", () => {
+  for (const file of lessons()) {
+    const text = readFileSync(file, "utf8");
+    if (!assignment(text)) continue;
+    const address = file.replace(/^content\//, "").replace(/\.md$/, "");
+    const html = readFileSync(`public/${address}/index.html`, "utf8");
+    const minutes = [...html.matchAll(/class=step-time>~(\d+) mins</g)].reduce((sum, m) => sum + Number(m[1]), 0);
+    const days = Number((text.match(/^days: (\d+)/m) ?? [0, 1])[1]);
+    const name = address.split("/").pop();
+    if (overDays.includes(name)) assert.ok(minutes > 50 * days, `${name} fits now: take it off overDays`);
+    else assert.ok(minutes <= 50 * days, `${address}: ${minutes} minutes in ${days} day(s)`);
+  }
 });

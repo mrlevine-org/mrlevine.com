@@ -42,10 +42,9 @@ Just remember, TaCoFoRT:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Prompt Engineering" %}}
-
-### Five Key Elements of a Prompt
+{{< path >}}
+{{< terms "Prompt Engineering" />}}
+{{< step place="journal" time="~20 mins" title="Five Key Elements of a Prompt" >}}
 Refine the following prompts using each element, then record your revised prompt and how refining it improved the AI's output.
 
 - Task: "Help me clean my room."
@@ -53,6 +52,7 @@ Refine the following prompts using each element, then record your revised prompt
 - Format: "You are a professional food critic. Generate some ideas for how to evaluate a new restaurant."
 - Reference: "You are an architect planning a building downtown. Figure out how many shops can fit on the ground floor of the new building, which is the size of a football field."
 - Tone: "You have been selected as a host for an awards ceremony. Prepare your opening speech."
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="How can you improve AI's responses?" %}}
+{{< /step >}}
+{{< code-org />}}
+{{< question-of-the-day question="How can you improve AI's responses?" >}}
+{{< /path >}}

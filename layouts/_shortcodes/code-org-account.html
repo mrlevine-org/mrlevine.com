@@ -1,0 +1,3 @@
+{{- /* A course's first Code.org day, a step in a lesson's path: {{< code-org-account >}} */ -}}
+{{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~5 mins") "title" "Create your Code.org account"
+  "body" (`<p>Launch Code.org from your course's Modules in Canvas, then follow the steps on the screen.</p>` | safeHTML)) -}}

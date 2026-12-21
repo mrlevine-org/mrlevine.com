@@ -27,13 +27,11 @@ Designers put things where you expect them, so you know how to use an app withou
 {{% define "Footer" %}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Web App" "Pattern Recognition" "Navigation Bar" "Hero Section" "Gallery Cards" "Footer" %}}
-
-### Draw a Web App (~15mins)
+{{< path >}}
+{{< code-org />}}
+{{< new-unit-journal >}}
+{{< terms "Web App" "Pattern Recognition" "Navigation Bar" "Hero Section" "Gallery Cards" "Footer" />}}
+{{< step place="journal" time="~15 mins" title="Draw a Web App" >}}
 Pick one of the following apps or come up with your own:
 
 - **Pet Adoption Hub**: find a dog to adopt
@@ -46,3 +44,5 @@ Then:
 1. Hand-draw your app with a navigation bar, hero section, gallery cards, and footer.
 2. Label each component.
 3. Next to each interactive element (e.g. buttons), write what happens when someone clicks it.
+{{< /step >}}
+{{< /path >}}

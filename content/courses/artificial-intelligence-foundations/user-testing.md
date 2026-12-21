@@ -37,7 +37,8 @@ Watch on YouTube: [Guerilla Testing with Usability Cafe](https://www.youtube.com
 **Deciding what's next:** A team can launch with no action, launch and fix, delay to test more, or cancel the project. There's no single right answer. Justify your choice and think about who it affects.
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "User Testing" %}}
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="How can user testing help make a product better? What happens when user testing is skipped?" hint="Pick your top 2 from each list in the Lesson Overview." %}}
+{{< path >}}
+{{< terms "User Testing" />}}
+{{< code-org time="~40 mins" />}}
+{{< question-of-the-day question="How can user testing help make a product better? What happens when user testing is skipped?" hint="Pick your top 2 from each list in the Lesson Overview." >}}
+{{< /path >}}

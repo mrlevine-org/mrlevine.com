@@ -35,18 +35,17 @@ There are four basic types of processing that computers can use:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Processing" %}}
-
-### Apps and Processing
+{{< path >}}
+{{< code-org open="true" />}}
+{{< terms "Processing" />}}
+{{< step place="code journal" time="~20 mins" title="Apps and Processing" >}}
 For each app on Code.org, record:
 
 - The name of the app
 - Every type of processing it uses
 - Every specific example of how it turns inputs into outputs
-
-### Your App Idea
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Your App Idea" >}}
 Think of a new app idea. Record:
 
 - The name of the app
@@ -55,3 +54,5 @@ Think of a new app idea. Record:
 - Its outputs
 - Every type of processing it uses
 - Every specific example of how it turns inputs into outputs
+{{< /step >}}
+{{< /path >}}

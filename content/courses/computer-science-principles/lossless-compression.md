@@ -66,6 +66,7 @@ Compressed text size: 33 bytes
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Lossless Compression" %}}
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< terms "Lossless Compression" />}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

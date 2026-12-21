@@ -76,6 +76,7 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-question-of-the-day question="How can your programs react to user input?" hint="Pick a program you made in an earlier lesson. Draw it, and label which keys you'd add and what each one would do. Then write the `if` statement for one of those keys." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< question-of-the-day question="How can your programs react to user input?" hint="Pick a program you made in an earlier lesson. Draw it, and label which keys you'd add and what each one would do. Then write the `if` statement for one of those keys." >}}
+{{< /path >}}

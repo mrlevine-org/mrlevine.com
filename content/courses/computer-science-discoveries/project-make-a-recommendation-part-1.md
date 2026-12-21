@@ -58,12 +58,11 @@ For example, "Recommend any movie ever made" could shrink to "Recommend one of f
 | Feedback             | You test your algorithm at least three times, consider all feedback from your users, and explain why the feedback should or should not change your algorithm.            |
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Day 1: Warm Up (~5mins)
+{{< path >}}
+{{< step place="journal" time="~5 mins" title="Day 1: Warm Up" >}}
 Record a list of as many problems from this unit as you can remember that involved making a recommendation. For example, you used survey data to decide what pizza to order.
-
-### Day 1: Look at a Sample Recommender (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 1: Look at a Sample Recommender" >}}
 In [Automating Data Decisions]({{< relref "automating-data-decisions.md" >}}), you built an algorithm that recommends a vacation spot. It asked three questions:
 
 - What is your favorite food?
@@ -75,14 +74,14 @@ Record your answers to the following questions about that recommender:
 1. What choice does it help the user make?
 2. What data does it use to make that recommendation?
 3. How do you think its creators decided on the algorithm they used to make the choice?
-
-### Day 1: Step 1 - Define Your Problem (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Day 1: Step 1 - Define Your Problem" >}}
 With your partner, decide what problem your recommender will solve. Record:
 
 1. The question your recommender will answer for the user (e.g. "Where should you go on vacation?").
 2. The four possible recommendations it will choose from.
-
-### Day 1: Step 2 - Decide What Data You Need (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 1: Step 2 - Decide What Data You Need" >}}
 The vacation recommender used data about a user's food, superpower, and animal preferences. Decide what data would help you make your recommendation, and record it in a table like this:
 
 | Type of Data (the kind of information you want to collect) | Possible Questions and Answers (what you might put in a survey) |
@@ -90,8 +89,8 @@ The vacation recommender used data about a user's food, superpower, and animal p
 |                                                            |                                                                 |
 |                                                            |                                                                 |
 |                                                            |                                                                 |
-
-### Day 1: Step 3 - Create Your Survey (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 1: Step 3 - Create Your Survey" >}}
 Use the data from Step 2 to record your survey:
 
 1. Three questions, each with four answer choices.
@@ -100,8 +99,8 @@ Use the data from Step 2 to record your survey:
 You need the preference question to figure out how the answers to your first three questions relate to what you want to recommend.
 
 Before tomorrow, you may start collecting survey data from people outside of class.
-
-### Day 2: Step 4 - Collect Your Survey Data (~20mins)
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Day 2: Step 4 - Collect Your Survey Data" >}}
 Give your survey to at least 20 different people. Record their answers in a table like this:
 
 | #   | Answer 1 | Answer 2 | Answer 3 | Preference |
@@ -110,8 +109,8 @@ Give your survey to at least 20 different people. Record their answers in a tabl
 | 2   |          |          |          |            |
 | ... |          |          |          |            |
 | 20  |          |          |          |            |
-
-### Day 2: Step 5 - Interpret Your Data (~15mins)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Day 2: Step 5 - Interpret Your Data" >}}
 Use cross tabulation to find out how the answers to each of your three questions relate to the preference you want to recommend.
 
 1. Record one cross tabulation table for each question. Put the answer choices down the side and the four recommendations across the top.
@@ -128,8 +127,8 @@ For example, a table for the vacation recommender's food question could look lik
 | Sandwiches | 2     | 0              | 0        | 3             |
 
 One relationship: most people who like salad prefer the national park.
-
-### Day 2: Step 6 - Define Your Algorithm (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 2: Step 6 - Define Your Algorithm" >}}
 Use the relationships from Step 5 to create your algorithm. For each answer choice to each question, record instructions for adding points to one or more recommendations, like this:
 
 | Question   | Answer    | Instructions                                            |
@@ -139,8 +138,8 @@ Use the relationships from Step 5 to create your algorithm. For each answer choi
 | ...        |           |                                                         |
 
 Remember: base your rules on your survey data, not on what you believe to be true.
-
-### Day 3: Step 7 - Try Out Your Algorithm (~15mins)
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Day 3: Step 7 - Try Out Your Algorithm" >}}
 Test your algorithm on three classmates who did **not** take your original survey. For each classmate:
 
 1. Record their answers to your three questions.
@@ -154,8 +153,8 @@ Then record your answers to the following questions:
 
 - Did your users agree with the recommendations you made? Explain.
 - Are there any changes you think you should make to your algorithm?
-
-### Day 3: Step 8 - Peer Review (~20mins)
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Day 3: Step 8 - Peer Review" >}}
 Trade projects with another team and review each other's work. The goal is to come up with new ideas for improving your recommendation.
 
 1. Before you trade, record one thing you want feedback on.
@@ -186,8 +185,8 @@ For a project that recommends a trip:
 - **What if** you went back to your tables to find more conclusions, then changed your rules based on what you found?
 
 {{</ collapse >}}
-
-### Day 3: Creator's Reflection (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 3: Creator's Reflection" >}}
 Look over the feedback you received and record your answers to the following questions:
 
 1. What piece of feedback was most helpful to you? Why?
@@ -195,8 +194,8 @@ Look over the feedback you received and record your answers to the following que
 3. Based on the feedback, what changes will you make to your project?
 
 Then make those changes to your project.
-
-### Day 4: Step 9 - Finalize Your Project (~40mins)
+{{< /step >}}
+{{< step place="journal" time="~40 mins" title="Day 4: Step 9 - Finalize Your Project" >}}
 1. Based on your peer feedback, make any changes you need to how you defined your problem, the data you collect, or how you analyze it.
 2. Check your project against the rubric in the Lesson Overview.
 3. Create a presentation of your project, such as slides, a poster, or a paper. You can find everything you need in your Unit Journal. Your presentation must include:
@@ -205,11 +204,11 @@ Then make those changes to your project.
     - The relationships you found when interpreting your survey data.
     - How you used those relationships to create your recommendation algorithm.
     - The results of testing your algorithm on users.
-
-### Day 5: Present Your Project (~30mins)
+{{< /step >}}
+{{< step place="journal" time="~30 mins" title="Day 5: Present Your Project" >}}
 Present your project to the class with your partner.
-
-### Day 5: Reflect on Your Growth (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Day 5: Reflect on Your Growth" >}}
 Record a table like this. For each practice, describe how you've grown and how you want to grow:
 
 | How I've Grown | Practice        | How I Want to Grow |
@@ -219,8 +218,9 @@ Record a table like this. For each practice, describe how you've grown and how y
 |                | Creativity      |                    |
 |                | Collaboration   |                    |
 |                | Communication   |                    |
-
-{{% unit-journal-question-of-the-day question="How can I use data to make my own recommendations?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can I use data to make my own recommendations?" >}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, look over your Unit Journal and make sure you can explain each of these terms:

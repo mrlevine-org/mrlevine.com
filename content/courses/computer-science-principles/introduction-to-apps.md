@@ -48,10 +48,9 @@ The output of an app is usually based on its inputs, or on the way the app was s
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### App Exploration
+{{< path >}}
+{{< new-unit-journal >}}
+{{< step place="code journal" time="~20 mins" title="App Exploration" >}}
 With a partner, explore five sample apps on Code.org:
 
 - **Water Conservation Tips**: teaches you ways to conserve water by clicking through screens and making choices, with images or sounds that play to show whether a choice is correct.
@@ -65,20 +64,20 @@ Choose one app and record the following in your journal:
 - How do you interact with the app?
 - What is the overall purpose of the app?
 - Who is the target audience?
-
-### App Investigation
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="App Investigation" >}}
 Return to the sample apps and consider their inputs and outputs. Record the following in your journal:
 
 - What input does the app collect from you?
 - What output does the app display or play?
-
-{{% unit-journal-define-terms "User Interface" "Input" "Output" %}}
-
-### Create PT Practice: Explain an App's Purpose
+{{< /step >}}
+{{< terms "User Interface" "Input" "Output" />}}
+{{< step place="journal" time="~10 mins" title="Create PT Practice: Explain an App's Purpose" >}}
 1. Record the following prompt:
     > Explain the purpose of one of the apps you explored today. Give an example of who a potential user of such an app might be.
 2. Circle any keywords or ideas that describe what you must write about.
 3. Record a response that addresses all of the keywords you identified.
 4. Record a brief reflection on your challenges and successes.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< /path >}}

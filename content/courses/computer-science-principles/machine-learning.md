@@ -81,14 +81,14 @@ To use AI for good, avoid training data that would repeat human bias.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Data Bias" %}}
-
-### Draw How Your Bias Trained A.I. (~10mins)
+{{< path >}}
+{{< terms "Data Bias" />}}
+{{< step place="journal" time="~10 mins" title="Draw How Your Bias Trained A.I." >}}
 Show how your opinions in Levels 6–7 became A.I.'s training data:
 
 1. Sketch two fish you labeled with your word, and circle the traits that made you choose them.
 2. Compare with a classmate who chose the same word, and write one way your choices differed.
 3. Write one way biased training data could cause a real problem, and one way to reduce it.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

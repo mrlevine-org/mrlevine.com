@@ -79,6 +79,7 @@ You could only represent a value close to 0.39 which could cause a round-off err
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Overflow Error" "Round-off Error" %}}
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< terms "Overflow Error" "Round-off Error" />}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

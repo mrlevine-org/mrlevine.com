@@ -96,12 +96,11 @@ Start with how many columns you're looking at:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Correlation" %}}
-
+{{< path >}}
+{{< terms "Correlation" >}}
 _Tip: For "Correlation," sketch a scatter chart whose dots rise together from left to right._
-
-### Sketch and Read Two-Column Charts (~30mins)
+{{< /terms >}}
+{{< step place="journal" time="~30 mins" title="Sketch and Read Two-Column Charts" >}}
 Make each chart in Level 1, sketch it, then answer its questions:
 
 1. **Crosstab:** use "Length" and "Part of Speech" from the Words dataset.
@@ -116,5 +115,6 @@ Make each chart in Level 1, sketch it, then answer its questions:
     - What are the ranges of incomes and of percentages in your first chart? What relationship do you see?
     - What pattern do you see in your second chart, and what might it mean?
     - How could you research what causes that pattern?
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -98,9 +98,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Captioned Scene ~15mins
+{{< path >}}
+{{< step place="code journal" time="~15 mins" title="Plan Your Captioned Scene" >}}
 Hand-draw a plan for a scene with at least 2 shapes, 2 sprites, and 2 lines of text.
 
 1. Write 2-3 sentences describing your scene, including what your text will say.
@@ -115,5 +114,6 @@ Hand-draw a plan for a scene with at least 2 shapes, 2 sprites, and 2 lines of t
     | "Two aliens explore space." | White, 20 pixels tall, at (20, 120) |
 
 Idea too big? Shrink it: get the background, 2 sprites, and 2 lines of text working first, then add more if you have time.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< /path >}}

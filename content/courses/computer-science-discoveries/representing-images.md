@@ -16,6 +16,7 @@ weight: 120
 {{% define "Pixel" %}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Pixel" %}}
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< terms "Pixel" />}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

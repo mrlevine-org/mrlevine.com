@@ -80,6 +80,7 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-question-of-the-day question="How can you control sprite movement in Game Lab?" hint="Draw a sprite moving right across 3 frames, and label the arrows with the code that moves it. Then name one movement you'd use random numbers for instead." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< question-of-the-day question="How can you control sprite movement in Game Lab?" hint="Draw a sprite moving right across 3 frames, and label the arrows with the code that moves it. Then name one movement you'd use random numbers for instead." >}}
+{{< /path >}}

@@ -95,12 +95,10 @@ Over this project, you and your partner go through a full development process: y
 | Written Response 2         | Your response fully describes an idea or recommendation from your partner or a classmate, and how it improved your app. |
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Pair Programming" "Development Process" %}}
-
-{{% instructions-code-org-update %}}
-
-### Day 3: List Your Event Handlers (~10mins)
+{{< path >}}
+{{< terms "Pair Programming" "Development Process" />}}
+{{< code-org open="true" />}}
+{{< step place="journal" time="~10 mins" title="Day 3: List Your Event Handlers" >}}
 Look at the specification you sketched in your Unit Journal. Record a table listing every event handler your app needs, like this:
 
 | Element ID    | Action    | What happens?                                                          |
@@ -117,8 +115,8 @@ onEvent("dogButton", "click", function() {
   setProperty("homeScreen", "background-color", "green");
 });
 ```
-
-### Day 3: Pair Program Your App (~25mins)
+{{< /step >}}
+{{< step place="code journal" time="~25 mins" title="Day 3: Pair Program Your App" >}}
 Complete Level 1 ("Add Code") on Code.org with your partner, using pair programming:
 
 1. The partner on the left starts as the driver. The partner on the right starts as the navigator.
@@ -126,11 +124,11 @@ Complete Level 1 ("Add Code") on Code.org with your partner, using pair programm
 3. Swap roles every 3 minutes.
 
 When something breaks, use the debugging process from the previous lesson, and record each bug you find and how you fixed it.
-
-### Day 4: Keep Pair Programming (~20mins)
+{{< /step >}}
+{{< step place="code" time="~20 mins" title="Day 4: Keep Pair Programming" >}}
 Complete Level 2 ("Add More Code") on Code.org with your partner, still swapping driver and navigator every 3 minutes.
-
-### Day 4: Test and Get Feedback (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 4: Test and Get Feedback" >}}
 Pair up with another group, called **Group B** here. It's OK if your app isn't finished yet.
 
 1. Let Group B use your app. Watch them, and record anything that could be improved.
@@ -144,25 +142,25 @@ Record your feedback in a table like this:
 |------|--------------------------------------------------------------------|-------------------------------------|
 |      |                                                                    |                                     |
 |      |                                                                    |                                     |
-
-### Day 4: Pick Improvements (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Day 4: Pick Improvements" >}}
 Return to your partner. Using the feedback you collected, record at least one improvement you plan to make to your app. A second improvement is optional.
-
-### Day 4: Create PT Practice: Development Process (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Day 4: Create PT Practice: Development Process" >}}
 1. Record the following prompt:
     > Describe the process you used to develop your program. Include any goals that you set, challenges or setbacks that you encountered, and solutions that worked for your team.
 2. Circle any keywords or ideas that describe what you must write about.
 3. Record a response that addresses all of the keywords you identified.
 4. Record a brief reflection on where you had trouble, what questions you still have, and what you did well.
-
-### Day 5: Finish and Submit Your App (~30mins)
+{{< /step >}}
+{{< step place="code" time="~30 mins" title="Day 5: Finish and Submit Your App" >}}
 Complete Level 3 ("Submit Your App") on Code.org:
 
 1. With your partner, make the improvements you picked on Day 4.
 2. Check your app against the rubric in the Lesson Overview.
 3. Click "Submit" to turn in your app.
-
-### Day 5: Create PT Practice: Written Response 1 (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Day 5: Create PT Practice: Written Response 1" >}}
 Record a response of about 150 words that describes:
 
 - The overall purpose of your program.
@@ -180,8 +178,8 @@ You may use or change any of these sentence starters:
 - It takes ___ as input and provides ___ as output.
 
 {{</ collapse >}}
-
-### Day 5: Create PT Practice: Written Response 2 (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Day 5: Create PT Practice: Written Response 2" >}}
 Your project used a development process that included your partner's ideas and your classmates' feedback. Record a response of about 150 words that describes one part of your app that was improved by input from your partner **or** a classmate. Include:
 
 - Who specifically gave the idea or recommendation.
@@ -201,6 +199,8 @@ You may use or change any of these sentence starters:
 {{</ collapse >}}
 
 For example, a classmate might recommend adding sound effects, improving navigation, or changing the design. Your change might make your app more engaging, easier to use, more interactive, or more accessible.
+{{< /step >}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twelve terms [here](/units/intro-to-app-design/) listed in alphabetical order after the lessons.

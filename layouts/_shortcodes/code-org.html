@@ -1,0 +1,9 @@
+{{- /* Today's Code.org lesson, a step in a lesson's path: {{< code-org />}}, or {{< code-org open="true" />}} when later steps play its levels.
+Words about it go inside: {{< code-org >}}| Levels | ... |{{< /code-org >}}. */ -}}
+{{- $unit := index .Page.Params.units 0 -}}
+{{- $body := printf `<p>On Code.org, open <strong>%s</strong> in <strong>%s</strong>.</p>%s` .Page.Title $unit (.Page.RenderString (dict "display" "block") (.InnerDeindent | strings.TrimSpace)) | safeHTML -}}
+{{- if .Get "open" -}}
+  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~2 mins") "title" "Open today's Code.org lesson" "body" $body) -}}
+{{- else -}}
+  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~20 mins") "title" "Complete today's Code.org lesson" "body" $body) -}}
+{{- end -}}

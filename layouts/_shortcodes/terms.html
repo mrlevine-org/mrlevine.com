@@ -1,13 +1,19 @@
-{{- /* Terms to define in the Unit Journal, each linked to its glossary page when it has one: {{< terms "Iteration" "Infinite Loop" >}} */ -}}
+{{- /* Terms to record in the Unit Journal, each linked to its glossary page: {{< terms "Iteration" "Infinite Loop" />}}, or with a tip inside,
+{{< terms "Iteration" >}}_Tip: ..._{{< /terms >}}. In a path, it's a step of its own. */ -}}
 {{- $glossary := where site.Pages "Section" "glossary" -}}
-<p>Record each term with a definition and an example or drawing:</p>
-<ul class="terms">
-{{- range .Params }}
-  {{- $term := . }}
-  {{- with index (where $glossary "Title" $term) 0 }}
-<li><a href="{{ .RelPermalink }}">{{ $term }}</a></li>
-  {{- else }}
-<li>{{ $term }}</li>
-  {{- end }}
-{{- end }}
-</ul>
+{{- $items := slice -}}
+{{- range .Params -}}
+  {{- $term := . -}}
+  {{- with index (where $glossary "Title" $term) 0 -}}
+    {{- $items = $items | append (printf `<li><a href="%s">%s</a></li>` .RelPermalink $term) -}}
+  {{- else -}}
+    {{- $items = $items | append (printf `<li>%s</li>` $term) -}}
+  {{- end -}}
+{{- end -}}
+{{- $body := printf `<p>Record each term with a definition and an example or drawing:</p><ul class="terms">%s</ul>%s` (delimit $items "") (.Page.RenderString (dict "display" "block") (.InnerDeindent | strings.TrimSpace)) | safeHTML -}}
+{{- if and .Parent (eq .Parent.Name "path") -}}
+  {{- $n := len .Params -}}
+  {{- partial "step.html" (dict "page" .Page "place" "journal" "time" (printf "~%d mins" (cond (lt $n 2) 2 $n)) "title" (printf "Define %d %s" $n (cond (eq $n 1) "term" "terms")) "body" $body) -}}
+{{- else -}}
+  {{- $body -}}
+{{- end -}}

@@ -77,12 +77,11 @@ _Tip: AI Chat refuses if you say "phishing." Describe what you want instead, lik
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Social Engineering" "Smishing" "Vishing" "Deepfake" %}}
-
+{{< path >}}
+{{< terms "Social Engineering" "Smishing" "Vishing" "Deepfake" >}}
 _Tip: For "Smishing" and "Vishing," sketch the same phone getting a fake text, then a fake call. For "Deepfake," sketch a face with a mask peeling off._
-
-### Check Your Partner's Script (~15mins)
+{{< /terms >}}
+{{< step place="journal" time="~15 mins" title="Check Your Partner's Script" >}}
 Check your partner's Level 5 script for red flags, and plan how to tell if it's real:
 
 1. Sketch a phone screen playing your partner's script, with its most convincing line written on it.
@@ -96,5 +95,6 @@ Check your partner's Level 5 script for red flags, and plan how to tell if it's 
 | **Links**    | Are there links or attachments?                                |
 | **The ask**  | Do they want personal information or money?                    |
 | **Errors**   | Are there mistakes in the message?                             |
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -111,9 +111,8 @@ Still stuck? Open the "Help & Tips" tab, or hover over a block and click "Exampl
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan Your Flyer Game ~15mins
+{{< path >}}
+{{< step place="journal" time="~15 mins" title="Plan Your Flyer Game" >}}
 Hand-draw a plan for a flyer game with at least 4 sprites: a player, 2 obstacles, and a target.
 
 1. Play the sample game in Level 1. Write 2-3 sentences on what you'll keep the same and what you'll change.
@@ -126,5 +125,6 @@ Hand-draw a plan for a flyer game with at least 4 sprites: a player, 2 obstacles
     | `coin`   | `player.isTouching(coin)`  | Move to a random spot                |
 
 Idea too big? Shrink it: get the player flying and falling first, then add the target, then the obstacles.
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

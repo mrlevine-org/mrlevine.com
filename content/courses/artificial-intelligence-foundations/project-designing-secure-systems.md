@@ -45,10 +45,9 @@ Two panels of the same app:
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Layered Defense" %}}
-
-### Draw a Before and After Comic
+{{< path >}}
+{{< terms "Layered Defense" />}}
+{{< step place="journal" time="~45 mins" title="Draw a Before and After Comic" >}}
 Draw a two-panel comic where a security feature saves an app's user:
 
 1. Pick an app and its worry from this table, or use an app you use every day:
@@ -72,3 +71,5 @@ Draw a two-panel comic where a security feature saves an app's user:
     | **Anonymization**       | Removes personal details from shared data           |
 
 ✅ Done when your comic has a Before panel with a problem and an After panel with a security character fixing it.
+{{< /step >}}
+{{< /path >}}

@@ -36,10 +36,10 @@ Fix one issue per prompt, then resize the preview again to test it:
 | "Make it work on phones." | "On small screens, stack the three menu cards in one column instead of side by side." |
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Responsiveness" %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Responsiveness" />}}
+{{< /path >}}
 
 ## Upcoming Quiz
 To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twenty-two terms [here](/units/ai-generated-design/) listed in alphabetical order after the lessons.

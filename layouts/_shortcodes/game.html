@@ -1,15 +1,21 @@
-{{- /* A game's level as a card (classroom ADR 0006): {{< game "list-tracer" "lists" >}}. Play fills the screen; the game's script does the rest. */ -}}
+{{- /* A game's level as a card (classroom ADR 0006): {{< game "list-tracer" "lists" >}}. In a lesson's path, it's a step of its own.
+Play fills the screen; the game's script does the rest. */ -}}
 {{- $game := .Get 0 -}}
 {{- $level := .Get 1 -}}
 {{- $page := site.GetPage (printf "/games/%s" $game) -}}
 {{- if not $page }}{{ errorf "game: no page content/games/%s.md (%s)" $game .Position }}{{ end -}}
 {{- $about := index ($page.Params.levels | default dict) $level -}}
 {{- if not $about }}{{ errorf "game: %s has no level %q in its levels (%s)" $game $level .Position }}{{ end -}}
-<section class="game-card" data-game="{{ $game }}" data-level="{{ $level }}">
-<h3>{{ if $page.Eq .Page }}{{ $page.Title }}{{ else }}<a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>{{ end }}: {{ humanize $level }}</h3>
-<p>{{ $about | markdownify }} 2 minutes a play; 10 right reaches 100.</p>
+{{- $card := printf `<section class="game-card" data-game="%s" data-level="%s">
+<h3>%s: %s</h3>
+<p>%s 2 minutes a play; 10 right reaches 100.</p>
 <p class="game-best" aria-live="polite"></p>
 <button type="button" class="game-play" disabled>Play</button>
 <noscript><p>Playing needs JavaScript.</p></noscript>
 </section>
-<script type="module" src="{{ printf "games/%s/game.js" $game | relURL }}"></script>
+<script type="module" src="%s"></script>` $game $level (cond ($page.Eq .Page) $page.Title (printf `<a href="%s">%s</a>` $page.RelPermalink $page.Title)) (humanize $level) ($about | markdownify) (printf "games/%s/game.js" $game | relURL) | safeHTML -}}
+{{- if and .Parent (eq .Parent.Name "path") -}}
+  {{- partial "step.html" (dict "page" .Page "place" "game" "time" (.Get "time" | default "~5 mins") "title" "" "body" $card) -}}
+{{- else -}}
+  {{- $card -}}
+{{- end -}}

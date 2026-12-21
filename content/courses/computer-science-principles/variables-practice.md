@@ -102,8 +102,8 @@ To avoid this bug, create your variables:
 3. **Outside any `function` or `onEvent()` blocks.**
 
 ## Assignment
-{{% instructions-code-org-update %}}
-
+{{< path >}}
+{{< code-org >}}
 | Levels | What you'll practice                    |
 |-------:|-----------------------------------------|
 | 1–2    | Assigning numbers and strings           |
@@ -111,10 +111,8 @@ To avoid this bug, create your variables:
 | 8–9    | Debugging scope issues                  |
 | 10     | Putting it together (pick one)          |
 | 11–12  | Check your understanding                |
-
-{{% instructions-unit-journal-update %}}
-
-### Explain a Variable's Purpose (~10mins)
+{{< /code-org >}}
+{{< step place="journal" time="~10 mins" title="Explain a Variable's Purpose" >}}
 Explain why a program uses a variable, like you will on the AP Create Performance Task.
 
 1. Paste a screenshot of code from today's Code.org lesson that uses a variable. For example:
@@ -133,5 +131,6 @@ Explain why a program uses a variable, like you will on the AP Create Performanc
 3. Answer in 1–2 sentences: "What is the purpose of using a variable in the code that you have provided here?"
 
     _(Hint: Fill in the blanks: "The variable [name] keeps track of [what], so that [why].")_
-
-{{% unit-journal-question-of-the-day question="What aspects of working with variables do you feel like clicked today? What do you still feel like you have trouble with?" %}}
+{{< /step >}}
+{{< question-of-the-day question="What aspects of working with variables do you feel like clicked today? What do you still feel like you have trouble with?" >}}
+{{< /path >}}

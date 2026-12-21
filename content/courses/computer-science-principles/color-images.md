@@ -35,4 +35,6 @@ Creating a color image with bits requires more than one bit per pixel.
 {{< video name="how-computers-work-data-and-binary" title="How Computers Work - Data and Binary" >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< /path >}}

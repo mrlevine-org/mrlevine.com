@@ -111,7 +111,8 @@ Stuck? Open the "Help & Tips" tab, or hover over a block and click "Examples." M
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Variable" %}}
-{{% unit-journal-question-of-the-day question="How can you use variables to store information in your programs?" hint="Draw a variable as a labeled box holding a value, like size holding 100. Then explain in your own words why variables are useful." %}}
+{{< path >}}
+{{< code-org time="~40 mins" />}}
+{{< terms "Variable" />}}
+{{< question-of-the-day question="How can you use variables to store information in your programs?" hint="Draw a variable as a labeled box holding a value, like size holding 100. Then explain in your own words why variables are useful." >}}
+{{< /path >}}

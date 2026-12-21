@@ -31,16 +31,15 @@ weight: 100
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Generate a Beat With AI
+{{< path >}}
+{{< step place="code journal" time="~5 mins" title="Generate a Beat With AI" >}}
 After completing Code.org level 1, record your answers to the following questions:
 
 - Does this music sound creative? Why or why not?
 - How does AI decide what beat patterns to generate?
 - Is AI creating music, or is it following patterns from existing data?
-
-### AI Remix Challenge
+{{< /step >}}
+{{< step place="code journal" time="~20 mins" title="AI Remix Challenge" >}}
 You’ve been selected as the student intern responsible for managing your school’s official social media account. Your job is to help promote events, celebrate achievements, and raise awareness about important issues in a clear, respectful, and engaging way. You’ll collaborate with an AI assistant to help plan, write, or revise social media posts.
 
 Select and record a category and one of the example options:
@@ -69,6 +68,7 @@ Then, go to Code.org level 2 to input your social media post into AI Chat and ge
 Go to level 3 and prompt AI Chat to write a social media post based on the category and example you chose. Record AI Chat's initial social media post.
 
 Follow the instructions on level 3 to prompt the AI to revise its output. Record AI’s final version of the social media post.
-
-{{% instructions-code-org-update %}}
-{{% unit-journal-question-of-the-day question="How do human strengths and AI capabilities interact?" hint="Think about what the most valuable thing YOU contributed to the AI Remix Challenge was, what AI did well, and what AI struggled with." %}}
+{{< /step >}}
+{{< code-org open="true" />}}
+{{< question-of-the-day question="How do human strengths and AI capabilities interact?" hint="Think about what the most valuable thing YOU contributed to the AI Remix Challenge was, what AI did well, and what AI struggled with." >}}
+{{< /path >}}

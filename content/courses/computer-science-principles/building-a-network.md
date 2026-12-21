@@ -30,9 +30,8 @@ _A computing network is a type of computing system._
 {{% define "Bandwidth" %}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Human Network
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Human Network" >}}
 Get in a group of 5-7.
 
 You are going to build a computer network that will let you communicate with multiple people.
@@ -52,6 +51,7 @@ Connections still cost money, and now they can be cut, which might disconnect pe
 
 #### Challenge #4
 Connections still cost money and can still be cut, but now consider that direct connections are faster than long paths with indirect connections; create a network that you feel balances all of these guidelines.
-
-{{% unit-journal-define-terms "Computing Device" "Computing System" "Computing Network" "Path" "Bandwidth" %}}
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< terms "Computing Device" "Computing System" "Computing Network" "Path" "Bandwidth" />}}
+{{< code-org />}}
+{{< /path >}}

@@ -15,7 +15,8 @@ weight: 130
 {{< video name="how-computers-work-data-and-binary" title="How Computers Work - Data and Binary" >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Answer the Questions
+{{< path >}}
+{{< step place="journal" time="~20 mins" title="Answer the Questions" >}}
 Record your answers to the questions from [this lesson's assignment](/courses/computer-science-principles/binary-numbers/#make-your-flippy-do).
+{{< /step >}}
+{{< /path >}}

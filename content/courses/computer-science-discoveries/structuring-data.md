@@ -45,15 +45,14 @@ Because a computer doesn't actually understand what the data means, people have 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-### The Pizza Party App
+{{< path >}}
+{{< code-org open="true" />}}
+{{< step place="code journal" time="~15 mins" title="The Pizza Party App" >}}
 On Code.org, open the Pizza Party app. It shows a simulated list of your class's votes and a bar chart of the data. Click "Show Chart" or "Back to List" to switch between the two views.
 
 Looking at the bar chart, are you able to easily decide which pizza topping wins the vote? Record why or why not, and what, if anything, should be done about it.
-
-### Clean the Data
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Clean the Data" >}}
 For each vote, decide whether to keep it the same, delete it because it isn't useful, or change it to fit an existing category. Try to end up with at most 7 different choices when you're done.
 
 Record:
@@ -70,11 +69,12 @@ Record:
     |         |       |
 - A bar chart from the cleaned data
 - Which pizza topping wins the vote
-
-### Reflect
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Reflect" >}}
 - What changes did you need to make to the data? Why?
 - Was there any data you decided to throw away completely? Why?
 - This was a lot of work, and it was only about twenty votes. How much time do you think it would take to clean the data for a nationwide survey?
 - Can you think of any ways to make sure you collected clean data from the beginning, to save yourself all of this work?
-
-{{% unit-journal-question-of-the-day question="How can we make it easy for computers to process data?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can we make it easy for computers to process data?" >}}
+{{< /path >}}

@@ -41,9 +41,12 @@ No single inventor. These are a few of the many people who shaped AI:
 Make a real attempt at the poster and upload it, and you get 100. This is your 3rd test grade.
 
 ## Assignment
-### Make Your AI Timeline Poster ~8 days
+{{< path >}}
+{{< step place="journal" time="~45 mins" title="Make Your AI Timeline Poster ~8 days" >}}
 Make a poster of AI's history, using any tool you like. AI tools are optional. Use the info above, your own research, or both.
 
 1. **Timeline:** show the 5 eras in order, each with its years and at least one milestone.
 2. **People:** add 3 people who shaped AI, from the table above or anyone you find, each on the right era with their contribution.
 3. **Upload:** upload a picture or PDF of your poster to Canvas, in "12.7 T2 3", by Mon 12/7.
+{{< /step >}}
+{{< /path >}}

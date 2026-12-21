@@ -89,9 +89,8 @@ onEvent("downButton", "click", function() {
 ```
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Plan the Photo Liker App (~10mins)
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Plan the Photo Liker App" >}}
 Sketch the Photo Liker App's screen and label what each part of your code will do.
 
 1. Sketch the screen and label each element with its ID:
@@ -107,9 +106,8 @@ Sketch the Photo Liker App's screen and label what each part of your code will d
 
 2. Next to each button, write what its event handler will do when clicked: which variable changes, what text updates on the screen, and which sound plays.
 3. Under your sketch, list each variable you'll need and what it stores.
-
-{{% instructions-code-org-update %}}
-
+{{< /step >}}
+{{< code-org >}}
 Build the app in Level 2, using your plan:
 
 1. Create your variables at the top of your program and give them starting values with `=`.
@@ -125,8 +123,8 @@ Before you submit, check that:
 - [ ] Every `onEvent()` has a comment explaining its purpose and function.
 
 _Done early? Clear the text box after a comment is added: `setText("newCommentInput", "");`_
-
-### Explain a User Interface Feature (~10mins)
+{{< /code-org >}}
+{{< step place="journal" time="~10 mins" title="Explain a User Interface Feature" >}}
 Explain how your app's design helps people use it, like you will on the AP Create Performance Task.
 
 1. Pick one feature of your app's user interface, like the `upButton`. (If your app isn't finished, use the working app in Level 1.)
@@ -138,3 +136,5 @@ Explain how your app's design helps people use it, like you will on the AP Creat
     - _For example, when the user interacts with \_\_\_\_\_, it \_\_\_\_\_._
     - _This makes it easier for users to \_\_\_\_\_._
     - _Additionally, the program provides feedback by \_\_\_\_\_.)_
+{{< /step >}}
+{{< /path >}}

@@ -45,11 +45,10 @@ The process is a cycle. When something doesn't work, go back to an earlier step 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Recommend a Template (~15mins)
+{{< path >}}
+{{< code-org open="true" />}}
+{{< new-unit-journal >}}
+{{< step place="code journal" time="~15 mins" title="Recommend a Template" >}}
 An animation and game design company has five templates. Recommend one template to each client below.
 
 1. On Code.org, open Level 1 and try all five templates:
@@ -69,8 +68,8 @@ An animation and game design company has five templates. Recommend one template 
 | Levi    | "I write my own short comic books (3-4 pages) and I would like to turn them into digital stories where the scene is moving while the character(s) interact with their surroundings."                                                                            |          |      |
 
 3. Record your answers: Which client was the easiest to find a match for? Which was the hardest? Why?
-
-### Design for a Client (~20mins)
+{{< /step >}}
+{{< step place="journal" time="~20 mins" title="Design for a Client" >}}
 Pick one client below. Then follow the problem solving process to design an animation or game for them.
 
 | Client  | What They Want |
@@ -88,11 +87,12 @@ Complete the steps in order.
     - Where text goes on the screen
 3. Try: Hand-draw a sketch of your design. Label the characters, text, and controls. It's a sketch, so don't try to make it perfect.
 4. Share: Trade sketches with a classmate who picked the same client. Record one similarity and one difference between your designs.
-
-### Reflect (~5mins)
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflect" >}}
 Record your answers:
 
 1. What is one thing your design does well to meet the needs of your user?
 2. What is one area you can still improve to meet the needs of your user?
-
-{{% unit-journal-question-of-the-day question="How can you design animations and games based on the needs of a user?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can you design animations and games based on the needs of a user?" >}}
+{{< /path >}}

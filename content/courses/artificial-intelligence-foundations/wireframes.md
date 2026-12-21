@@ -34,10 +34,10 @@ When you leave colors and details out of a wireframe, you keep only what matters
 Start with "I like...," "I wonder...," or "I wish...," and focus on whether a user could find their way from page to page, like "I wonder how a user gets from this page to the next."
 
 ## Assignment
-{{% instructions-code-org-update %}}
-{{% instructions-unit-journal-update %}}
-
-{{% unit-journal-define-terms "Wireframe" "Abstraction" %}}
-
-### Record Your Wireframe Feedback (~5mins)
+{{< path >}}
+{{< code-org />}}
+{{< terms "Wireframe" "Abstraction" />}}
+{{< step place="journal" time="~5 mins" title="Record Your Wireframe Feedback" >}}
 Record the feedback you received on your wireframe.
+{{< /step >}}
+{{< /path >}}

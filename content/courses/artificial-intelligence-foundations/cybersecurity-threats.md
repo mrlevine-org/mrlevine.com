@@ -71,12 +71,11 @@ It helps attackers go faster and bigger.
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Threat" "Malware" "Vulnerability" %}}
-
+{{< path >}}
+{{< terms "Threat" "Malware" "Vulnerability" >}}
 _Tip: For "Malware," sketch a worm crawling between two laptops. For "Vulnerability," sketch a house with one window left open._
-
-### Report on Cybersecurity Threats (~25mins)
+{{< /terms >}}
+{{< step place="journal" time="~25 mins" title="Report on Cybersecurity Threats" >}}
 Record each threat you explore, then report on one in depth:
 
 1. Draw a table during Levels 1–4 with a row for each threat and the columns "How it happened" and "How to prevent it." Fill in each row.
@@ -90,5 +89,6 @@ Record each threat you explore, then report on one in depth:
 | **AI makes it worse** | How could AI make it more dangerous or effective?     |
 | **AI helps**          | How could AI help detect, block, or prevent it?       |
 | **Prevention**        | What are two ways to prevent it in the future?        |
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

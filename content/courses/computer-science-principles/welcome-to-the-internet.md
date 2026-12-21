@@ -16,10 +16,9 @@ weight: 140
 {{< video name="what-is-the-internet" title="What is the Internet?" >}}
 
 ## Assignment
-{{% instructions-unit-journal-create %}}
-{{% instructions-unit-journal-update %}}
-
-### Wikipedia Speedrun
+{{< path >}}
+{{< new-unit-journal >}}
+{{< step place="journal" time="~20 mins" title="Wikipedia Speedrun" >}}
 Explore the world's largest encyclopedia with lightning speed; start from one Wikipedia page and navigate to the goal page as fast as you can!
 
 Here is the link and passcode to play:
@@ -32,5 +31,6 @@ Complete the following prompts and record your best times:
 - Packet switching → Internet
 - Digital data → Internet
 - Internet → Vint Cerf
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

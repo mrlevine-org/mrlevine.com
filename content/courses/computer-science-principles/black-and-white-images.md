@@ -27,12 +27,12 @@ To represent an analog image digitally, you would have to decide how to sample t
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Analog Data" "Digital Data" "Sampling" %}}
-
-### Record the Image
+{{< path >}}
+{{< terms "Analog Data" "Digital Data" "Sampling" />}}
+{{< step place="journal" time="~20 mins" title="Record the Image" >}}
 Record an analog and digital representation of the following image:
 
 ![Image](/images/black-white-pixel-image.png)
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< code-org />}}
+{{< /path >}}

@@ -1,0 +1,22 @@
+{{- /* One step of a lesson's path (root ADR 0023, 0024): dict "page" "place" ("game", "journal", "code", or two) "time" "title" "body" (HTML). */ -}}
+{{- $places := dict
+  "game" (dict "name" "Game" "how" "")
+  "journal" (dict "name" "Unit Journal" "how" "how-to/unit-journal/")
+  "code" (dict "name" "Code.org" "how" "how-to/code-org/") -}}
+{{- if not .time }}{{ errorf "step: every step has a time, like time=\"~5 mins\" (%s)" .page.File.Path }}{{ end -}}
+<li class="step">
+<div class="step-top">
+{{- range $i, $p := split .place " " -}}
+  {{- $place := index $places $p -}}
+  {{- if not $place }}{{ errorf "step: place %q is not game, journal or code (%s)" $p $.page.File.Path }}{{ end -}}
+  {{- if $i }}<span class="step-then">then</span>{{ end -}}
+  <span class="step-place is-{{ $p }}">{{ $place.name }}</span>
+  {{- with $place.how }}<a class="step-how" href="{{ . | relURL }}" aria-label="How to use {{ $place.name }}">How to</a>{{ end -}}
+{{- end -}}
+<span class="step-time">{{ .time }}</span>
+</div>
+{{- with .title }}
+<h3>{{ . | markdownify }}</h3>
+{{- end }}
+{{ .body }}
+</li>

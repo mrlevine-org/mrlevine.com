@@ -36,11 +36,10 @@ The most important thing to realize is that you aren't always aware when you're 
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Web Pix" >}}
 Your ideas don't need to match what the real company does, but they should be relevant to the problem and possible to collect.
 
-### Web Pix (~10mins)
 Read the scenario below, then complete the steps in order.
 
 > Web Pix is a website where users can watch television and movies on demand. It has thousands of movies and shows and is always adding new ones.
@@ -51,8 +50,8 @@ Read the scenario below, then complete the steps in order.
 2. Record your answer: How could you get this information?
 3. Watch on YouTube: [Netflix and Data](https://www.youtube.com/watch?v=hqFHAnkSP2U)
 4. Record your answer: How does Netflix solve this problem?
-
-### Routz (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Routz" >}}
 Read the scenario below, then complete the steps in order.
 
 > Routz is a company that helps people navigate traffic. It has maps of locations all around the world and knows real-time information about traffic conditions. When you type in a destination you want to go, it will give you the best route it can find.
@@ -63,8 +62,8 @@ Read the scenario below, then complete the steps in order.
 2. Record your answer: Where could it get that data?
 3. Watch on YouTube: [Waze and Data](https://www.youtube.com/watch?v=Uu-uTo_ma9c)
 4. Record your answer: How does Waze solve this problem?
-
-### Nyle (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Nyle" >}}
 Read the scenario below, then complete the steps in order.
 
 > Nyle is a company that sells all kinds of products online. Users on the site can search for and order products that are interesting to them.
@@ -75,8 +74,8 @@ Read the scenario below, then complete the steps in order.
 2. Record your answer: How might it collect this information?
 3. Watch on YouTube: [Amazon and Data](https://youtu.be/S4RL6prqtGQ)
 4. Record your answer: How does Amazon solve this problem?
-
-### Reflect (~10mins)
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Reflect" >}}
 Complete the steps in order. You've already finished all three companies, so use your answers for Web Pix, Routz, and Nyle as your examples.
 
 1. Fill in the table below with at least two examples in each column. For example, rating a Netflix video goes in the first column. If you need a reminder of what each column means, check the Lesson Overview above.
@@ -89,5 +88,6 @@ Complete the steps in order. You've already finished all three companies, so use
 2. Sometimes people do not realize that they are providing data when they use technology. Record your answer: What's one example of data from your table that a user may not want to share?
 3. Record your answer: Why might a user want to keep this data private?
 4. Think of another website, app, or company you use or know about (like social media, a media website, or a useful app you or your family use). Record your answer: What data is it collecting, and how is it using that data to solve a problem?
-
-{{% unit-journal-question-of-the-day question="How is our data collected and why is it useful?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How is our data collected and why is it useful?" >}}
+{{< /path >}}

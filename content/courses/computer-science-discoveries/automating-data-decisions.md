@@ -35,9 +35,8 @@ That's what makes today's work an algorithm: you're writing the exact steps that
 {{</ collapse >}}
 
 ## Assignment
-{{% instructions-unit-journal-update %}}
-
-### Survey Results
+{{< path >}}
+{{< step place="journal" time="~10 mins" title="Survey Results" >}}
 Someone gave a survey and put the results in the cross tabulation tables below. Use this information to decide what rules you want for your algorithm. A dash means nobody chose that combination.
 
 **Vacation and Food**
@@ -66,8 +65,8 @@ Someone gave a survey and put the results in the cross tabulation tables below. 
 | Whale | 2 | - | - | 2 |
 | Mouse | - | 3 | 2 | - |
 | Dog | 4 | - | 2 | 4 |
-
-### Your Algorithm
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Your Algorithm" >}}
 Your algorithm will use the answers that a user gives to assign points to different types of vacation. For each possible answer to a question, you decide how many points each location gets. The location with the most points after all three questions is where your user should go on vacation.
 
 The first rule has been written for you:
@@ -110,8 +109,8 @@ Record your completed rules:
 | Whale | |
 | Mouse | |
 | Dog | |
-
-### Test Your Algorithm
+{{< /step >}}
+{{< step place="journal" time="~10 mins" title="Test Your Algorithm" >}}
 Ask two of your classmates the three questions from the survey and record their answers. Then use your rules to add up their points and find the vacation spot your algorithm recommends.
 
 **Classmate 1**
@@ -139,13 +138,14 @@ Recommended spot:
 Recommended spot:
 
 If two locations tie, record the tie instead of picking a winner yourself. A tie is a real result of your algorithm, and it tells you something about your rules.
-
-### Reflect
+{{< /step >}}
+{{< step place="journal" time="~5 mins" title="Reflect" >}}
 Record your answers to the following questions:
 - Did you agree with the suggestions that your algorithm made? Why or why not?
 - How could you improve this algorithm so that it could make better recommendations?
 - What is a disadvantage of a computer making a decision automatically?
 - What's a type of decision that you would not want a computer to make automatically? Why?
 - What's a type of decision you would want a computer to make automatically? Why?
-
-{{% unit-journal-question-of-the-day question="How can computers help us make decisions about data?" %}}
+{{< /step >}}
+{{< question-of-the-day question="How can computers help us make decisions about data?" >}}
+{{< /path >}}
