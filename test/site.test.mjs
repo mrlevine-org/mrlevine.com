@@ -180,6 +180,7 @@ test("/games/ lists List Tracer, whose page has the lists level's card and its s
   assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
   assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
+  assert.ok(existsSync("public/games/classroom.js"), "the games' classroom code");
   assert.match(readFileSync("public/index.html", "utf8"), /href=\S*\/games\/[^>]*>(<span>)?Games/, "the menu has Games");
 });
 
