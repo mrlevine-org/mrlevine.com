@@ -176,6 +176,7 @@ test("/games/ lists List Tracer, whose page has the lists level's card and its s
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/list-tracer\//);
   const html = readFileSync("public/games/list-tracer/index.html", "utf8");
   assert.match(html, /class=game-card data-game=list-tracer data-level=lists/);
+  assert.match(html, /class=game-card data-game=list-tracer data-level=loops/);
   assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
   assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
@@ -186,4 +187,10 @@ test("Loops Explore has the lists card, and List Tracer's page lists it on a car
   assert.match(readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=lists/);
   const html = readFileSync("public/games/list-tracer/index.html", "utf8");
   assert.match(html, /<h2>Lessons<\/h2>[\s\S]*Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4/);
+});
+
+test("Loops Investigate has the loops card, and List Tracer's page lists both lessons by their days (#846)", () => {
+  assert.match(readFileSync("public/courses/computer-science-principles/loops-investigate/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=loops/);
+  const html = readFileSync("public/games/list-tracer/index.html", "utf8");
+  assert.match(html, /Loops Explore<\/h3>[\s\S]*Loops Investigate<\/h3>/);
 });

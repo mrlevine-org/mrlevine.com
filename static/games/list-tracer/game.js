@@ -1,7 +1,7 @@
 // List Tracer's play (classroom ADR 0006): Play fills the screen for 2 minutes, then the card shows the result.
 // Every card on the page with data-game="list-tracer" gets one. A signed-in player's plays save to classroom at
 // /api/plays (classroom ADR 0007); a site without /api, such as a remix, keeps the best play on the device only.
-import { LEVELS, show } from "./questions.js";
+import { item, LEVELS, show } from "./questions.js";
 
 const SECONDS = 120;
 const TARGET = 10;
@@ -116,7 +116,7 @@ const renderAll = () => cards().forEach(render);
 
 // A list as App Lab prints it, with the words that weren't there before marked.
 const listView = (list, before = list) =>
-  el("code", { className: "game-list" }, "[", ...list.flatMap((w, i) => [i ? ", " : "", before.includes(w) ? `"${w}"` : el("mark", {}, `"${w}"`)]), "]");
+  el("code", { className: "game-list" }, "[", ...list.flatMap((w, i) => [i ? ", " : "", before.includes(w) ? item(w) : el("mark", {}, item(w))]), "]");
 
 function play(card, level) {
   const { title, question } = LEVELS[level];
@@ -153,7 +153,7 @@ function play(card, level) {
       b.addEventListener("click", () => answer(n));
       return b;
     });
-    const prompt = el("p", { className: "game-prompt", tabIndex: -1, textContent: "What is pets now?" });
+    const prompt = el("p", { className: "game-prompt", tabIndex: -1, textContent: q.prompt ?? "What is pets now?" });
     body.replaceChildren(el("pre", {}, el("code", { textContent: q.code })), prompt, el("div", { className: "game-choices" }, ...choices));
     prompt.focus();
   };
@@ -176,7 +176,7 @@ function play(card, level) {
     });
     const next = el("button", { type: "button", className: "game-next", textContent: "Next" });
     next.addEventListener("click", ask);
-    body.append(el("div", { className: "game-fix" }, el("p", {}, "Not quite. pets is now ", listView(q.answer, q.before)), el("p", {}, q.why), next));
+    body.append(el("div", { className: "game-fix" }, el("p", {}, `Not quite. ${q.name} is `, listView(q.answer, q.before), "."), el("p", {}, q.why), next));
     live.textContent = "Not quite. The right list is marked.";
     next.focus();
   };

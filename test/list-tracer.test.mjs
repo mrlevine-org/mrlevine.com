@@ -17,28 +17,41 @@ const trace = (code) => {
     if (i < 0 || i >= l.length) throw new Error(`removeItem index ${i}`);
     l.splice(i, 1);
   };
-  return new Function("appendItem", "insertItem", "removeItem", `${code}\nreturn pets;`)(appendItem, insertItem, removeItem);
+  return new Function("appendItem", "insertItem", "removeItem", `${code}\nreturn typeof pets === "undefined" ? nums : pets;`)(appendItem, insertItem, removeItem);
 };
 
-test("every lists question's marked answer is what its code does, among 4 different lists", () => {
+for (const level of ["lists", "loops"]) test(`every ${level} question's marked answer is what its code does, among 4 different lists`, () => {
   const rand = seeded(42);
   let twoLines = 0;
   for (let n = 0; n < 2000; n++) {
-    const q = LEVELS.lists.question(rand);
+    const q = LEVELS[level].question(rand);
     assert.deepEqual(q.choices[q.correct], trace(q.code), q.code);
     assert.equal(q.choices.length, 4, q.code);
     assert.equal(new Set(q.choices.map(show)).size, 4, `${q.code}: 4 different lists`);
     assert.ok(q.why.length > 10, q.code);
     if (q.code.split("\n").length === 3) twoLines++;
   }
-  assert.ok(twoLines > 300, `some questions have two lines (${twoLines})`);
+  if (level === "lists") assert.ok(twoLines > 300, `some questions have two lines (${twoLines})`);
 });
 
-test("the answer lands on each of the 4 places about as often", () => {
+for (const level of ["lists", "loops"]) test(`the ${level} answer lands on each of the 4 places about as often`, () => {
   const rand = seeded(7);
   const places = [0, 0, 0, 0];
-  for (let n = 0; n < 4000; n++) places[LEVELS.lists.question(rand).correct]++;
+  for (let n = 0; n < 4000; n++) places[LEVELS[level].question(rand).correct]++;
   for (const count of places) assert.ok(count > 850 && count < 1150, places.join(", "));
+});
+
+test("the loops level uses the slips the lesson teaches: < for <=, a start off by one", () => {
+  const rand = seeded(3);
+  let edge = 0;
+  for (let n = 0; n < 500; n++) {
+    const q = LEVELS.loops.question(rand);
+    if (/<=|>=/.test(q.code)) edge++;
+    assert.match(q.code, /^var nums = \[\];\nfor \(var i = \d+; i (<|<=|>|>=) \d+; i(\+\+|--| [+-]= \d)\) \{\n {2}appendItem\(nums, i\);\n\}$/);
+    assert.ok(q.answer.length >= 2 && q.answer.length <= 7, q.code);
+    assert.ok(q.choices.every((c) => c.length >= 2 && c.length <= 8 && c.every(Number.isInteger)), q.code);
+  }
+  assert.ok(edge > 150 && edge < 350, `about half the loops include their last value (${edge})`);
 });
 
 test("an index App Lab wouldn't take is never a choice", () => {

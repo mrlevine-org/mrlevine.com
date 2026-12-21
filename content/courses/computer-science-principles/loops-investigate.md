@@ -85,6 +85,8 @@ Each round, `"text" + i` joins the word and the counter into the next ID: `"text
 {{</ collapse >}}
 
 ## Assignment
+{{< game "list-tracer" "loops" >}}
+
 {{% instructions-unit-journal-update %}}
 
 ### Predict Your Loop (~15mins)
