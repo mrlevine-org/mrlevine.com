@@ -96,12 +96,14 @@ Got it? You're ready to build your own.
 {{</ collapse >}}
 
 ## Assignment
+{{< path >}}
+{{< step place="game" time="~2 mins" >}}
 {{< game "list-tracer" "lists" >}}
-
-{{% instructions-unit-journal-update %}}
-{{% unit-journal-define-terms "Iteration" "Infinite Loop" %}}
-
-### Program a Robot Board (~15mins)
+{{< /step >}}
+{{< step place="journal" time="~3 mins" title="Define 2 terms" >}}
+{{< terms "Iteration" "Infinite Loop" >}}
+{{< /step >}}
+{{< step place="journal" time="~15 mins" title="Program a Robot Board" >}}
 Design a robot board, then trace a loop that crosses it:
 
 1. **Draw:** sketch a 5×5 grid. Mark a start square, an end square, and 3 barriers.
@@ -109,5 +111,6 @@ Design a robot board, then trace a loop that crosses it:
 3. **Trade:** swap boards and code with a partner, and predict where their robot ends. Check each other's answers.
 
     _Hack it: delete the update line (`i++` or `steps++`) from your loop. Write one sentence on what the robot does now._
-
-{{% instructions-code-org-update %}}
+{{< /step >}}
+{{< step place="code" time="~20 mins" title="Complete today's Code.org lesson" />}}
+{{< /path >}}

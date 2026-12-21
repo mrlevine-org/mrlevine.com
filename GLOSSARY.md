@@ -9,3 +9,6 @@ mrlevine's nouns. Use them the same way in code and in chat.
 | **Unit** | A named group of a course's lessons, such as Lists, Loops, and Traversals. A lesson names its units in front matter. |
 | **Concept** | One glossary page: a term, its definition, and the lessons that mention it. |
 | **Unit Journal** | A student's own notes for a unit, kept in Notability. It is what the assignments ask them to write in. Never kept in this repo. |
+| **Assignment** | A lesson's numbered path of at most 5 steps, in the order students do them (root ADR 0023). Not "todos". |
+| **Step** | One thing to do in an assignment, with its place and its time, like `~15 mins`. |
+| **Place** | Where a step happens: Game, Unit Journal or Code.org. Each but Game has a how-to page; a step can use two. |

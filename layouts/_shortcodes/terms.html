@@ -1,0 +1,13 @@
+{{- /* Terms to define in the Unit Journal, each linked to its glossary page when it has one: {{< terms "Iteration" "Infinite Loop" >}} */ -}}
+{{- $glossary := where site.Pages "Section" "glossary" -}}
+<p>Record each term with a definition and an example or drawing:</p>
+<ul class="terms">
+{{- range .Params }}
+  {{- $term := . }}
+  {{- with index (where $glossary "Title" $term) 0 }}
+<li><a href="{{ .RelPermalink }}">{{ $term }}</a></li>
+  {{- else }}
+<li>{{ $term }}</li>
+  {{- end }}
+{{- end }}
+</ul>

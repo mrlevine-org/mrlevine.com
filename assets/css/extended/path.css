@@ -1,0 +1,61 @@
+/* A lesson's assignment as a numbered path of steps (root ADR 0023). */
+:root { --place-game: #2449b8; --place-journal: #9a4a07; --place-code: #006b74; }
+:root[data-theme="dark"] { --place-game: #9db8ff; --place-journal: #f5b46b; --place-code: #6ad6de; }
+
+.post-content ol.path { list-style: none; counter-reset: step; margin: var(--content-gap) 0; padding: 0; }
+.post-content .path > li.step {
+  counter-increment: step;
+  position: relative;
+  margin: 0 0 16px 44px;
+  padding: 12px 16px;
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  background: var(--entry);
+}
+.path > li.step::before {
+  content: counter(step);
+  position: absolute;
+  left: -44px;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--primary);
+  color: var(--theme);
+}
+.path > li.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 46px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--tertiary);
+}
+.step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.step-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  padding: 0 10px 0 8px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+.step-place::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.step-place.is-game { color: var(--place-game); }
+.step-place.is-journal { color: var(--place-journal); }
+.step-place.is-code { color: var(--place-code); }
+.post-content .step-how { font-size: 14px; color: var(--secondary); box-shadow: none; text-decoration: underline; }
+.step-then { font-size: 14px; color: var(--secondary); }
+.step-time { margin-left: auto; font-size: 14px; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.post-content .step h3 { margin: 6px 0 8px; font-size: 20px; }
+.post-content .step > p:last-child, .post-content .step > ol:last-child, .post-content .step > ul:last-child { margin-bottom: 0; }
+.post-content .step .game-card { border: 0; background: none; padding: 0; margin: 4px 0 0; }
+.post-content ul.terms { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 0; }
+.post-content ul.terms li { margin: 0; padding: 0 8px; border: 1px solid var(--tertiary); border-radius: 6px; font-weight: 600; }

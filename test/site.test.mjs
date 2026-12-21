@@ -194,3 +194,19 @@ test("Loops Investigate has the loops card, and List Tracer's page lists both le
   const html = readFileSync("public/games/list-tracer/index.html", "utf8");
   assert.match(html, /Loops Explore<\/h3>[\s\S]*Loops Investigate<\/h3>/);
 });
+
+// A lesson's assignment as a path (root ADR 0023, #850).
+test("Loops Explore's assignment is a path of 4 steps, each with its place and time, and the places' how-to pages exist", () => {
+  const html = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
+  const path = html.slice(html.indexOf("<ol class=path>"), html.indexOf("</ol></div>", html.indexOf("<ol class=path>")));
+  const steps = path.split("<li class=step>").slice(1);
+  assert.equal(steps.length, 4);
+  for (const step of steps) {
+    assert.match(step, /class="step-place is-(game|journal|code)"/);
+    assert.match(step, /class=step-time>~\d+ mins</);
+  }
+  assert.match(steps[1], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
+  assert.match(steps[3], /complete <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
+  for (const page of ["how-to/unit-journal", "how-to/code-org"]) assert.ok(existsSync(`public/${page}/index.html`), page);
+  assert.match(path, /href=\/how-to\/code-org\//);
+});
