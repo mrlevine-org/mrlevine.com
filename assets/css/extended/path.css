@@ -36,6 +36,7 @@
   background: var(--tertiary);
 }
 .step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.step-places { display: inline-flex; flex-wrap: nowrap; }
 .step-place {
   display: inline-flex;
   align-items: center;
@@ -47,12 +48,15 @@
   border: 2px solid currentColor;
   border-radius: 12px;
 }
+.step-places > .step-place:not(:only-child):first-child { border-radius: 12px 0 0 12px; }
+.step-places > .step-place:not(:only-child):last-child { border-radius: 0 12px 12px 0; border-left: 0; }
 .step-place::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.post-content a.step-place { box-shadow: none; text-decoration: none; }
+a.step-place::after { content: "\203A"; font-size: 16px; line-height: 1; margin-left: 2px; }
+a.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .step-place.is-game { color: var(--place-game); }
 .step-place.is-journal { color: var(--place-journal); }
 .step-place.is-code { color: var(--place-code); }
-.post-content .step-how { font-size: 14px; color: var(--secondary); box-shadow: none; text-decoration: underline; }
-.step-then { font-size: 14px; color: var(--secondary); }
 .step-time { margin-left: auto; font-size: 14px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .post-content .step h3 { margin: 6px 0 8px; font-size: 20px; }
 .post-content .step > p:last-child, .post-content .step > ol:last-child, .post-content .step > ul:last-child { margin-bottom: 0; }

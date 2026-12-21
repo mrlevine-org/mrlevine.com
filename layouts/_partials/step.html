@@ -6,13 +6,17 @@
 {{- if not .time }}{{ errorf "step: every step has a time, like time=\"~5 mins\" (%s)" .page.File.Path }}{{ end -}}
 <li class="step">
 <div class="step-top">
-{{- range $i, $p := split .place " " -}}
-  {{- $place := index $places $p -}}
-  {{- if not $place }}{{ errorf "step: place %q is not game, journal or code (%s)" $p $.page.File.Path }}{{ end -}}
-  {{- if $i }}<span class="step-then">then</span>{{ end -}}
-  <span class="step-place is-{{ $p }}">{{ $place.name }}</span>
-  {{- with $place.how }}<a class="step-how" href="{{ . | relURL }}" aria-label="How to use {{ $place.name }}">How to</a>{{ end -}}
+<span class="step-places">
+{{- range split .place " " -}}
+  {{- $place := index $places . -}}
+  {{- if not $place }}{{ errorf "step: place %q is not game, journal or code (%s)" . $.page.File.Path }}{{ end -}}
+  {{- if $place.how -}}
+  <a class="step-place is-{{ . }}" href="{{ $place.how | relURL }}" aria-label="How to use {{ $place.name }}">{{ $place.name }}</a>
+  {{- else -}}
+  <span class="step-place is-{{ . }}">{{ $place.name }}</span>
+  {{- end -}}
 {{- end -}}
+</span>
 <span class="step-time">{{ .time }}</span>
 </div>
 {{- with .title }}

@@ -250,3 +250,9 @@ test("a lesson's step times add up to at most 50 minutes a class day", () => {
     else assert.ok(minutes <= 50 * days, `${address}: ${minutes} minutes in ${days} day(s)`);
   }
 });
+
+test("a step in two places shows one split badge, and each place's badge links to its how-to page (#857)", () => {
+  const html = readFileSync("public/courses/artificial-intelligence-foundations/how-ai-uses-data/index.html", "utf8");
+  assert.match(html, /<span class=step-places><a class="step-place is-code" href=\/how-to\/code-org\/ aria-label="How to use Code.org">Code.org<\/a><a class="step-place is-journal" href=\/how-to\/unit-journal\/ aria-label="How to use Unit Journal">Unit Journal<\/a><\/span>/);
+  assert.doesNotMatch(html, /step-then|class=step-how/);
+});
