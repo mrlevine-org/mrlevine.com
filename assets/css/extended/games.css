@@ -9,6 +9,27 @@
 .game-card h3 { margin: 0 0 8px; }
 .game-card p { margin: 0 0 8px; }
 .game-best { color: var(--secondary); }
+.game-who:empty { display: none; }
+.game-sign-in {
+  font: inherit;
+  color: var(--primary);
+  background: var(--theme);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.game-link {
+  font: inherit;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 24px;
+}
 
 .game-play, .game-next, .game-quit, .game-choice {
   font: inherit;
@@ -22,7 +43,7 @@
 }
 .game-play, .game-next { background: var(--primary); color: var(--theme); font-weight: 600; }
 .game-play:disabled { opacity: .5; cursor: default; }
-.game-card button:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:focus-visible {
+.game-card button:focus-visible, .game-screen .game-sign-in:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
