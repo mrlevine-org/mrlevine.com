@@ -181,3 +181,9 @@ test("/games/ lists List Tracer, whose page has the lists level's card and its s
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
   assert.match(readFileSync("public/index.html", "utf8"), /href=\S*\/games\/[^>]*>(<span>)?Games/, "the menu has Games");
 });
+
+test("Loops Explore has the lists card, and List Tracer's page lists it on a card with its day (#844)", () => {
+  assert.match(readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=lists/);
+  const html = readFileSync("public/games/list-tracer/index.html", "utf8");
+  assert.match(html, /<h2>Lessons<\/h2>[\s\S]*Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4/);
+});

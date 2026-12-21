@@ -96,6 +96,8 @@ Got it? You're ready to build your own.
 {{</ collapse >}}
 
 ## Assignment
+{{< game "list-tracer" "lists" >}}
+
 {{% instructions-unit-journal-update %}}
 {{% unit-journal-define-terms "Iteration" "Infinite Loop" %}}
 
