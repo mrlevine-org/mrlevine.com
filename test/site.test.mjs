@@ -170,3 +170,14 @@ test("a remix (another title) credits mrlevine.com in its footer and lessons; hi
   assert.match(readFileSync(join(out, lesson), "utf8"), /<a href=https:\/\/www\.mrlevine\.com\/>mrlevine\.com's lessons<\/a>/);
   assert.match(footerText(readFileSync(join(out, lesson), "utf8")), /Remix of mrlevine\.com/);
 });
+
+// Games (classroom ADR 0006, #834).
+test("/games/ lists List Tracer, whose page has the lists level's card and its script", () => {
+  assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/list-tracer\//);
+  const html = readFileSync("public/games/list-tracer/index.html", "utf8");
+  assert.match(html, /class=game-card data-game=list-tracer data-level=lists/);
+  assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
+  assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
+  for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
+  assert.match(readFileSync("public/index.html", "utf8"), /href=\S*\/games\/[^>]*>(<span>)?Games/, "the menu has Games");
+});

@@ -1,0 +1,93 @@
+/* A game's card and its play screen (classroom ADR 0006). */
+.game-card {
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  background: var(--entry);
+  padding: 16px 20px;
+  margin: var(--content-gap) 0;
+}
+.game-card h3 { margin: 0 0 8px; }
+.game-card p { margin: 0 0 8px; }
+.game-best { color: var(--secondary); }
+
+.game-play, .game-next, .game-quit, .game-choice {
+  font: inherit;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--theme);
+  padding: 8px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.game-play, .game-next { background: var(--primary); color: var(--theme); font-weight: 600; }
+.game-play:disabled { opacity: .5; cursor: default; }
+.game-card button:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.game-screen {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--theme);
+  color: var(--primary);
+}
+.game-screen::backdrop { background: var(--theme); }
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--tertiary);
+}
+.game-bar .game-quit { margin-left: auto; padding: 4px 12px; }
+.game-clock, .game-score { font-variant-numeric: tabular-nums; }
+.game-body { max-width: var(--main-width); margin: 0 auto; padding: 16px; }
+.game-body pre {
+  background: var(--code-block-bg);
+  color: rgb(230, 230, 230);
+  border-radius: var(--radius);
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+.game-prompt { font-weight: 600; margin: 0 0 12px; }
+.game-choices { display: grid; gap: 10px; }
+.game-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  text-align: left;
+  background: var(--entry);
+}
+.game-choice:disabled { cursor: default; opacity: .6; }
+.game-choice.is-right, .game-choice.is-wrong { opacity: 1; border-width: 4px; }
+.game-choice.is-wrong { border-style: dashed; }
+.game-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  border: 1px solid var(--secondary);
+  font-size: .85em;
+}
+.game-tag { flex-basis: 100%; font-weight: 700; font-size: .9em; }
+.game-list { background: none; padding: 0; overflow-wrap: anywhere; }
+.game-list mark { background: rgb(255, 230, 120); color: rgb(20, 20, 20); border-radius: 3px; padding: 0 2px; }
+.game-fix { margin-top: 14px; }
+.game-fix p { margin: 0 0 10px; }
+.game-result { font-size: 1.4em; font-weight: 700; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.game-live { max-width: var(--main-width); margin: 0 auto; padding: 0 16px; min-height: 1.5em; color: var(--secondary); }
+.game-screen h2:focus { outline: none; }
+.game-prompt:focus { outline: none; }

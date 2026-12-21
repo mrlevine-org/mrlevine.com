@@ -1,6 +1,9 @@
-{{- /* On a glossary page: the lessons whose rendered page links to it (in a define, or in another term's definition), as the old site's mentioned-in listed them, by date. */ -}}
-{{- if eq .Section "glossary" -}}
-  {{- $href := printf `href="%s"` .RelPermalink -}}
+{{- /* On a glossary page: the lessons whose rendered page links to it (in a define, or in another term's definition), as the old site's mentioned-in listed them, by date.
+On a game's page: the lessons with one of its cards (classroom ADR 0006). */ -}}
+{{- $href := "" -}}
+{{- if eq .Section "glossary" }}{{ $href = printf `href="%s"` .RelPermalink }}{{ end -}}
+{{- if and (eq .Section "games") .IsPage }}{{ $href = printf `data-game="%s"` .File.ContentBaseName }}{{ end -}}
+{{- if $href -}}
   {{- $items := slice -}}
   {{- range (where site.RegularPages "Section" "courses") }}
     {{- if strings.Contains (string .Content) $href }}
