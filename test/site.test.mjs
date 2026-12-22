@@ -116,7 +116,7 @@ test("a lesson's header has its class day, unit, QR button and the unit's dots; 
   assert.match(lesson, /<a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a>/);
   assert.match(lesson, /<a href=\/units\/lists-loops-and-traversals\/ title="View Unit">Lists, Loops, and Traversals<\/a>/);
   assert.match(lesson, /class=post-qr-button/);
-  assert.equal((lesson.match(/<a class="?unit-progress-dot/g) ?? []).length, 19, "one dot per class day in the unit");
+  assert.equal((lesson.match(/<a class="?unit-progress-dot/g) ?? []).length, 20, "one dot per class day in the unit");
   assert.match(lesson, /class="?unit-progress-dot is-here"? href=\/courses\/computer-science-principles\/loops-explore\//);
   const nav = lesson.slice(lesson.indexOf("paginav"));
   assert.match(nav, /class=prev href=\S*\/courses\/computer-science-principles\/lists-make\//);

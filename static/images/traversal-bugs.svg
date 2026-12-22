@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <text x="70" y="113" font-family="monospace" font-size="18">temps</text>
+  <rect x="130" y="80" width="100" height="50" rx="4" fill="#f4a582" stroke="#333"/>
+  <text x="180" y="113" font-family="monospace" font-size="20">81</text>
+  <text x="180" y="152" font-size="20" font-weight="bold">0</text>
+  <rect x="250" y="80" width="100" height="50" rx="4" fill="#92c5de" stroke="#333"/>
+  <text x="300" y="113" font-family="monospace" font-size="20">78</text>
+  <text x="300" y="152" font-size="20" font-weight="bold">1</text>
+  <rect x="370" y="80" width="100" height="50" rx="4" fill="#92c5de" stroke="#333"/>
+  <text x="420" y="113" font-family="monospace" font-size="20">74</text>
+  <text x="420" y="152" font-size="20" font-weight="bold">2</text>
+  <rect x="490" y="80" width="120" height="50" rx="4" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="550" y="112" font-family="monospace" font-size="17">undefined</text>
+  <text x="550" y="152" font-size="20" font-weight="bold">3</text>
+  <line x1="300" y1="48" x2="300" y2="74" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="20" font-family="monospace" font-weight="bold">i = 1</text>
+  <text x="300" y="40">starts here, so it skips 81</text>
+  <line x1="550" y1="188" x2="550" y2="162" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="510" y="207" font-family="monospace" font-weight="bold">i &lt;= temps.length</text>
+  <text x="510" y="226">goes one too far</text>
+</svg>
