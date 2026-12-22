@@ -1,15 +1,19 @@
 ---
 title: Next Word
-summary: Guess the word an AI thinks comes next. For AI in the World's The AI's Brain.
-play: 7 sentences, 15 seconds each; 600 points reaches the goal.
+summary: Pick the word an AI thinks comes next.
+chips: ["7 × 15 s", "Goal: 600"]
 levels:
-  little-context: Short sentence starts, where the AI isn't sure what comes next.
-  lots-of-context: Longer sentences, where the AI is almost certain.
+  little-context: Short sentences, where the AI isn't sure.
+  lots-of-context: Longer sentences, where it's almost certain.
 ---
 
-Read the start of a sentence, then pick which of 4 words an AI thinks comes next. The AI gives every word odds, like 75% for "ball": its favorite of the 4 scores 100, its second 75, its third 50, and a word it almost never says 25. After each pick you'll see the AI's real odds as bars, yours marked.
+For AI in the World's The AI's Brain: you and an AI both predict the next word from patterns you've seen.
 
-Like you, the AI has read lots of sentences, so it predicts the words that usually come next. With more of a sentence to go on, its guesses get surer, and so do yours.
+## How it works
+
+- An AI model, DeepSeek V4.1 Flash, read every sentence ahead of time.
+- For each of the 4 words, we read the odds it calculated: the same numbers it uses to pick its next word. It never writes them, so it can't make them up.
+- Its favorite scores 100, its second 75 and its third 50; a word it almost never says scores 25.
 
 ## Levels
 

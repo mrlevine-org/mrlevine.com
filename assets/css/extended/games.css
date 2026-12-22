@@ -6,7 +6,13 @@
   padding: 16px 20px;
   margin: var(--content-gap) 0;
 }
-.game-card h3 { margin: 0 0 8px; }
+.game-card h3 { margin: 0 0 6px; }
+.game-label { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+.post-content .game-label a { color: var(--place-game); box-shadow: none; text-decoration: none; }
+.game-label a::after { content: "\203A"; margin-left: 4px; }
+.game-label a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.post-content ul.game-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 10px; }
+.post-content ul.game-chips li { margin: 0; padding: 0 8px; font-size: 14px; border: 1px solid var(--tertiary); border-radius: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .game-card p { margin: 0 0 8px; }
 .game-best { color: var(--secondary); }
 .game-who:empty { display: none; }

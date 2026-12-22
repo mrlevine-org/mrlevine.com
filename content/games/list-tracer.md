@@ -1,7 +1,7 @@
 ---
 title: List Tracer
-summary: Read a line or two of App Lab code and pick the list it ends as. For AP CSP's Lists, Loops, and Traversals.
-play: 2 minutes a play; 10 right reaches 100.
+summary: Read a line or two of App Lab code and pick the list it ends as.
+chips: ["2 min", "10 right = 100"]
 levels:
   lists: Trace `appendItem`, `insertItem`, `removeItem` and `pets[i] = "x"`.
   loops: Trace a `for` loop's start, condition and update as it builds a list.
