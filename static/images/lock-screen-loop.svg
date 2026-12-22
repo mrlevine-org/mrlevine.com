@@ -5,9 +5,9 @@
   <line x1="150" y1="115" x2="200" y2="115" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="200" y="60" width="200" height="110" rx="4" fill="#f4a582" stroke="#333"/>
   <text x="300" y="88" font-weight="bold">Loop: i from 0 to 19</text>
-  <text x="300" y="115" font-family="monospace">pick an item from</text>
-  <text x="300" y="137" font-family="monospace">the list</text>
-  <text x="300" y="159" font-family="monospace">show it in "icon" + i</text>
+  <text x="300" y="115" font-family="monospace" font-size="14">pick an item from</text>
+  <text x="300" y="137" font-family="monospace" font-size="14">the list</text>
+  <text x="300" y="159" font-family="monospace" font-size="14">show it in "icon" + i</text>
   <line x1="400" y1="115" x2="450" y2="115" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="455" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
   <rect x="489" y="60" width="28" height="24" rx="4" fill="#92c5de" stroke="#333"/>
