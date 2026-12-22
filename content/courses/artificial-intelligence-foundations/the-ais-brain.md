@@ -92,6 +92,7 @@ Take turns adding one word based on the full starting prompt.
 | Neuron 4        |                                                   |
 | Neuron 5        |                                                   |
 {{< /step >}}
+{{< game "next-word" "little-context" >}}
 {{< step place="code journal" time="~45 mins" title="Prompting Challenge (Day 2)" >}}
 AI responds differently based on how much detail you provide in your prompt.
 
@@ -137,6 +138,7 @@ Use these sentence frames:
 - One new thing the AI did this time was  ______.
 - This shows that AI responds better when you  ______.
 {{< /step >}}
+{{< game "next-word" "lots-of-context" >}}
 {{< code-org open="true" />}}
 {{< question-of-the-day question="How do AI models learn?" hint="Reflect on what you learned about how AI learns, predicts, or responds to prompts" >}}
 {{< /path >}}

@@ -281,3 +281,10 @@ test("Next Word's sentences each have 4 different choices, likeliest first, thei
     }
   }
 });
+
+// Next Word in the AI course (classroom ADR 0009, #864).
+test("The AI's Brain holds Next Word's two levels, little context first", () => {
+  const html = readFileSync("public/courses/artificial-intelligence-foundations/the-ais-brain/index.html", "utf8");
+  const cards = [...html.matchAll(/class=game-card data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
+  assert.deepEqual(cards, ["little-context", "lots-of-context"]);
+});
