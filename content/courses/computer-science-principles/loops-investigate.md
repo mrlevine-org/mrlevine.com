@@ -45,9 +45,8 @@ for (var i = 0; i < 5; i++) {
 {{< step place="journal" time="~10 mins" title="Trace a Changed Condition" >}}
 Use the loop above that sets 5 text boxes, `"text0"` to `"text4"`:
 
-1. **Trace:** change its condition to `i < 4`, then `i < 3`, then `i <= 4`. For each one, list every value of `i`.
-2. **Draw:** sketch the 5 text boxes for each condition, and shade the ones that change.
-3. **Check:** try all 3 conditions in the Font Tester App, Level 3 on Code.org. Fix any you missed.
+1. **Trace:** change its condition to `i < 4`, then `i < 3`, then `i <= 4`. For each one, list every value of `i` and the text boxes that change.
+2. **Check:** try all 3 conditions in the Font Tester App, Level 3 on Code.org. Fix any you missed.
 {{< /step >}}
-{{< code-org time="~30 mins" />}}
+{{< code-org time="~20 mins" />}}
 {{< /path >}}

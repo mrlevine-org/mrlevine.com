@@ -58,7 +58,9 @@ Watch `i`. If it counts wrong, check the start, condition, or update.
 
 ## Assignment
 {{< path >}}
-{{< code-org time="~35 mins" />}}
+{{< code-org time="~25 mins" >}}
+Levels 1, 2, and 4 are optional.
+{{< /code-org >}}
 {{< step place="journal" time="~10 mins" title="Debug a Loop" >}}
 Pick one bug from today's levels:
 

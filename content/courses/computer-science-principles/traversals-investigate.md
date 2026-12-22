@@ -69,8 +69,8 @@ for (var i = 0; i < times.length; i++) {
 
 ## Assignment
 {{< path >}}
-{{< code-org time="~30 mins" />}}
-{{< step place="journal" time="~15 mins" title="Explain a Traversal" >}}
+{{< code-org time="~25 mins" />}}
+{{< step place="journal" time="~10 mins" title="Explain a Traversal" >}}
 Pick one function with a traversal from today's Code.org apps:
 
 1. **Show:** paste a screenshot of the function, and label its pattern.

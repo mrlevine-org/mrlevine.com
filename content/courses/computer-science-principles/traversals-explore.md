@@ -48,12 +48,12 @@ for (var i = 0; i < temps.length; i++) {
 ## Assignment
 {{< path >}}
 {{< terms "Traversal" />}}
-{{< step place="journal" time="~30 mins" title="Be the Traversal Machine" >}}
+{{< step place="journal" time="~25 mins" title="Be the Traversal Machine" >}}
 Act like a computer and traverse a list with a partner:
 
 1. **Hide:** write a list of 8 numbers where your partner can't see it, with each index under its box.
 2. **Trace:** your partner finds the largest number by asking for one index at a time. They make a table of `i`, `element`, and `max` for each round.
-3. **Check:** compare their last `max` to your list, then switch.
+3. **Check:** compare their last `max` to your list.
 {{< /step >}}
 {{< code-org time="~5 mins" />}}
 {{< /path >}}

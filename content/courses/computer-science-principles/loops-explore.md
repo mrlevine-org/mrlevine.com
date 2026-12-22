@@ -56,12 +56,12 @@ for (var i = 0; i < 4; i++) {
 {{< path >}}
 {{< game "list-tracer" "lists" >}}
 {{< terms "Iteration" "Infinite Loop" />}}
-{{< step place="journal" time="~25 mins" title="Trace a Robot Board" >}}
+{{< step place="journal" time="~20 mins" title="Trace a Robot Board" >}}
 Use `moveForward()`, `turnLeft()`, and `turnRight()`. Each turn is 90 degrees.
 
-1. **Draw:** sketch a 5×5 board with a start square, the way the robot faces, and 3 barriers.
-2. **Code:** write a for loop that moves the robot around your barriers. Mark where it ends.
+1. **Draw:** sketch a 5×5 board with a start square, the way the robot faces, and 1 barrier.
+2. **Code:** write a for loop that moves the robot around your barrier. Mark where it ends.
 3. **Trace:** swap boards with a partner, but hide where yours ends. Make a trace table for their loop, and mark where their robot ends. Check each other's answers.
 {{< /step >}}
-{{< code-org time="~10 mins" />}}
+{{< code-org time="~5 mins" />}}
 {{< /path >}}

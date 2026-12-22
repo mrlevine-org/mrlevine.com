@@ -238,7 +238,10 @@ test("every lesson's assignment is a path, with no todo outside it", () => {
 // Over their class days on their own times, until Mr. Levine fits them (#855).
 const overDays = ["project-make-a-recommendation-part-1", "project-designing-an-app-part-2", "filtering-and-cleaning-data", "exploring-two-columns"];
 
-test("a lesson's step times add up to at most 50 minutes a class day", () => {
+// Lessons trimmed to leave time to teach (root ADR 0025), by course and weight; the rest join as they're trimmed.
+const trimmed = { "computer-science-principles": (weight) => weight >= 560 };
+
+test("a lesson's step times add up to at most 40 minutes a class day once trimmed, or 50 before", () => {
   for (const file of lessons()) {
     const text = readFileSync(file, "utf8");
     if (!assignment(text)) continue;
@@ -246,9 +249,10 @@ test("a lesson's step times add up to at most 50 minutes a class day", () => {
     const html = readFileSync(`public/${address}/index.html`, "utf8");
     const minutes = [...html.matchAll(/class=step-time>~(\d+) mins</g)].reduce((sum, m) => sum + Number(m[1]), 0);
     const days = Number((text.match(/^days: (\d+)/m) ?? [0, 1])[1]);
-    const name = address.split("/").pop();
+    const [, course, name] = address.split("/");
+    const limit = trimmed[course]?.(Number(text.match(/^weight: (\d+)/m)?.[1])) ? 40 : 50;
     if (overDays.includes(name)) assert.ok(minutes > 50 * days, `${name} fits now: take it off overDays`);
-    else assert.ok(minutes <= 50 * days, `${address}: ${minutes} minutes in ${days} day(s)`);
+    else assert.ok(minutes <= limit * days, `${address}: ${minutes} minutes in ${days} day(s)`);
   }
 });
 

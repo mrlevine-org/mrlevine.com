@@ -24,12 +24,11 @@ Each button runs a loop that updates every icon, `"icon0"` to `"icon19"`.
 
 ## Assignment
 {{< path >}}
-{{< step place="journal" time="~10 mins" title="Plan Your Lock Screen App" >}}
+{{< step place="journal" time="~5 mins" title="Plan Your Lock Screen App" >}}
 Try the working app in Level 1 on Code.org, then plan yours:
 
-1. **Sketch:** draw the screen, and label each button with what it does to the icons.
-2. **List:** write your list's name and the items in it.
-3. **Loop:** for one button, write the loop's start, condition, and update.
+1. **List:** write your list's name and the items in it.
+2. **Loop:** for one button, write the loop's start, condition, and update.
 {{< /step >}}
 {{< code-org time="~30 mins" >}}
 Build the app in Level 2 with your plan. Before you submit, check that:
