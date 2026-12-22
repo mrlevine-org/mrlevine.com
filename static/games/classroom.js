@@ -63,7 +63,7 @@ export function classroom(game) {
   // The card's grade, and who is signed in.
   function render(card) {
     const mine = levelGrade(card.dataset.level);
-    card.querySelector(".game-best").textContent = mine ? `Your grade${account.player ? "" : " on this device"}: ${mine.grade}. ${why(mine)}` : "No grade yet.";
+    card.querySelector(".game-best").textContent = mine ? `Your grade${account.player ? "" : " on this device"}: ${mine.grade}%. ${why(mine)}` : "No grade yet.";
     const who = card.querySelector(".game-who");
     if (!account.available) return who.replaceChildren();
     if (account.player) {
@@ -98,7 +98,7 @@ export function classroom(game) {
     saving.setAttribute("aria-live", "polite");
     const show = () => {
       const now = levelGrade(play.level);
-      mine.textContent = now ? `Your grade for ${title}: ${now.grade}. ${why(now)}` : "";
+      mine.textContent = now ? `Your grade for ${title}: ${now.grade}%. ${why(now)}` : "";
     };
     if (account.player) {
       saving.textContent = "Saving…";

@@ -262,7 +262,7 @@ test("/games/ lists Next Word, whose page has a card for each level and its scri
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/next-word\//);
   const html = readFileSync("public/games/next-word/index.html", "utf8");
   for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-card data-game=next-word data-level=${level}`));
-  assert.match(html, /<ul class=game-chips><li>7 × 15 s<\/li><li>600 points = 100<\/li><\/ul>/);
+  assert.match(html, /<ul class=game-chips><li>7 × 15 s<\/li><li>600 points = 100%<\/li><\/ul>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });

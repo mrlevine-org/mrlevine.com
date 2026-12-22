@@ -146,7 +146,7 @@ function play(card, level) {
       heading,
       ...(answered
         ? [
-            el("p", { className: "game-result" }, `This play: ${grade}`),
+            el("p", { className: "game-result" }, `This play: ${grade}%`),
             el("p", {}, `${total} points, with the AI's favorite ${right} of ${answered} times. ${good ? "A good play!" : `A good play is ${SENTENCES} sentences with at least 4 favorites.`}`),
             ...games.finish({ level, score: total, answers: answered, grade, good }, title),
           ]

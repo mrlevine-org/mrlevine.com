@@ -23,4 +23,4 @@ export const level = ({ top, topGood, goods }) => {
   return { top, extra, grade: Math.min(100, top + extra * PER_EXTRA) };
 };
 
-export const why = ({ top, extra }) => `Best play ${top}${extra ? `, plus ${extra * PER_EXTRA} for ${extra} other good ${extra === 1 ? "play" : "plays"}` : ""}.`;
+export const why = ({ top, extra }) => `Best play ${top}%${extra ? `, plus ${extra * PER_EXTRA}% for ${extra} other good ${extra === 1 ? "play" : "plays"}` : ""}.`;

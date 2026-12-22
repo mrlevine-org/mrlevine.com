@@ -89,7 +89,7 @@ function play(card, level) {
       heading,
       ...(tries
         ? [
-            el("p", { className: "game-result" }, `This play: ${grade}`),
+            el("p", { className: "game-result" }, `This play: ${grade}%`),
             el("p", {}, `${right} right of ${tries}. ${good ? "A good play!" : "A good play is at least half right, to the end."}`),
             ...games.finish({ level, score: right, answers: tries, grade, good }, title),
           ]
