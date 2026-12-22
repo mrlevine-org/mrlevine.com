@@ -187,7 +187,87 @@ export function loopsQuestion(rand = Math.random) {
   };
 }
 
+// The traversals level: a loop visits a list's items, and changes some in place or appends some to a new list.
+// Returns the list it ends with. Starting at 0 and stopping at nums.length visits every item.
+export function runTraversal({ nums, start, short, op, bound, kind, change }) {
+  const out = kind === "filter" ? [] : [...nums];
+  for (let i = start; i < nums.length - short; i++) {
+    if (!{ ">": nums[i] > bound, ">=": nums[i] >= bound, "<": nums[i] < bound, "<=": nums[i] <= bound }[op]) continue;
+    if (kind === "filter") out.push(nums[i]);
+    else out[i] = change === "+" ? nums[i] + 10 : nums[i] * 10;
+  }
+  return out;
+}
+
+const traversalCode = ({ nums, start, short, op, bound, kind, change }) =>
+  [
+    `var nums = ${show(nums)};`,
+    ...(kind === "filter" ? ["var picked = [];"] : []),
+    `for (var i = ${start}; i < nums.length${short ? " - 1" : ""}; i++) {`,
+    `  if (nums[i] ${op} ${bound}) {`,
+    kind === "filter" ? "    appendItem(picked, nums[i]);" : `    nums[i] = nums[i] ${change} 10;`,
+    "  }",
+    "}",
+  ].join("\n");
+
+// The usual slips: > for >=, a first or last item skipped or not, the comparison backwards, the if ignored.
+const traversalSlips = (spec) => [
+  { ...spec, op: { ">": ">=", ">=": ">", "<": "<=", "<=": "<" }[spec.op] },
+  { ...spec, start: 1 - spec.start },
+  { ...spec, short: 1 - spec.short },
+  { ...spec, op: { ">": "<", ">=": "<=", "<": ">", "<=": ">=" }[spec.op] },
+  { ...spec, op: ">=", bound: 0 },
+];
+
+export function traversalsQuestion(rand = Math.random) {
+  const nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9], rand).slice(0, 4 + int(2, rand));
+  const spec = {
+    nums,
+    start: rand() < 0.2 ? 1 : 0,
+    short: rand() < 0.2 ? 1 : 0,
+    op: pick([">", ">=", "<", "<="], rand),
+    bound: pick(nums, rand), // a value in the list, so > and >= differ
+    kind: pick(["filter", "change"], rand),
+    change: pick(["+", "*"], rand),
+  };
+  const answer = runTraversal(spec);
+  const name = spec.kind === "filter" ? "picked" : "nums";
+  if (!answer.length || key(answer) === key(nums)) return traversalsQuestion(rand);
+
+  const seen = new Set([key(answer)]);
+  const wrong = [];
+  const add = (list) => {
+    if (list.length && !seen.has(key(list))) seen.add(key(list)), wrong.push(list);
+  };
+  for (const slip of traversalSlips(spec)) add(runTraversal(slip));
+  const choices3 = shuffle(wrong, rand).slice(0, 3);
+  for (let tries = 0; choices3.length < 3 && tries < 50; tries++) {
+    // Picked items must come from nums, so a miss takes one in or out; a changed list has one item off by one.
+    let miss = [...answer];
+    if (spec.kind === "filter") {
+      const x = pick(nums, rand);
+      miss = nums.filter((v) => answer.includes(v) !== (v === x));
+    } else miss[int(miss.length, rand)] += pick([-1, 1], rand);
+    add(miss);
+    if (wrong.includes(miss) && !choices3.includes(miss)) choices3.push(miss);
+  }
+
+  const choices = shuffle([answer, ...choices3], rand);
+  const last = nums.length - 1 - spec.short;
+  return {
+    code: traversalCode(spec),
+    name,
+    prompt: `What is ${name} when the loop ends?`,
+    before: spec.kind === "filter" ? answer : nums, // marks the items the loop changed
+    answer,
+    choices,
+    correct: choices.indexOf(answer),
+    why: `The loop visits index ${spec.start} to ${last}. Each item there that is ${spec.op} ${spec.bound} ${spec.kind === "filter" ? "is appended to picked" : `becomes itself ${spec.change} 10`}, so ${name} is ${show(answer)}.`,
+  };
+}
+
 export const LEVELS = {
   lists: { title: "Lists", question: listsQuestion },
   loops: { title: "Loops", question: loopsQuestion },
+  traversals: { title: "Traversals", question: traversalsQuestion },
 };

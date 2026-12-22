@@ -91,6 +91,7 @@ Answer the check for understanding on Code.org: why is a for loop a good way to 
 ## Assignment
 {{< path >}}
 {{< terms "Traversal" />}}
+{{< game "list-tracer" "traversals" >}}
 {{< step place="journal" time="~15 mins" title="Be the Traversal Machine" >}}
 Act like a computer and traverse a list, then test a partner:
 
