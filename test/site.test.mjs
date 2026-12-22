@@ -48,7 +48,7 @@ test("every page has a language, one h1, a skip link, and every image an alt att
 test("no lesson shows an unrendered shortcode, and the custom ones work", () => {
   for (const path of pages()) assert.doesNotMatch(readFileSync(`public/${path}`, "utf8"), /\{\{[<%]/, path);
   const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
-  assert.match(lesson, /<details style=/, "the old site's collapse, with its dotted line");
+  assert.match(readFileSync("public/courses/computer-science-principles/binary-numbers/index.html", "utf8"), /<details style=/, "the old site's collapse, with its dotted line");
   assert.match(lesson, /Iteration<\/strong>|Iteration<\/a><\/strong>/);
   assert.match(lesson, /CC BY-NC-SA 4\.0/);
 });
