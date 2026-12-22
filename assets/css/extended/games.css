@@ -43,7 +43,7 @@
 }
 .game-play, .game-next { background: var(--primary); color: var(--theme); font-weight: 600; }
 .game-play:disabled { opacity: .5; cursor: default; }
-.game-card button:focus-visible, .game-screen .game-sign-in:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:focus-visible {
+.game-card button:focus-visible, .game-screen .game-sign-in:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
