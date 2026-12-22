@@ -1,31 +1,20 @@
-// Next Word's play (classroom ADR 0009): 7 sentence starts, 25 seconds each. The player types the word they think
-// comes next, then sees the AI's odds on its top words (sentences.json) as bars, theirs marked. The AI's top word scores
-// 100, another of its top words scores its odds against the top word's, and anything else 0.
+// Next Word's play (classroom ADR 0010): 7 sentence starts, 15 seconds each. The player picks which of 4 words comes
+// next; the AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then
+// the AI's real odds on the 4 (choices.json) show as bars, the player's marked.
 // Every card on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el } from "../classroom.js";
 
 const SENTENCES = 7;
-const SECONDS = 25;
-const TARGET = 350; // points in a play that reach 100
-const BARS = 6; // the AI's words shown, plus the player's if it's further down
+const SECONDS = 15;
+const GOAL = 600; // points in a play
+const POINTS = [100, 75, 50, 25];
+const RARE = 1; // percent: a choice the AI gives less is "almost never", and scores the least
 
-const { levels } = await fetch(new URL("sentences.json", import.meta.url)).then((r) => r.json());
+const { levels } = await fetch(new URL("choices.json", import.meta.url)).then((r) => r.json());
 
-// The word as typed, the way the AI's words are written: lowercase, its first word, no punctuation around it.
-const clean = (typed) =>
-  typed
-    .toLowerCase()
-    .replace(/[‘’]/g, "'")
-    .trim()
-    .split(/\s+/)[0]
-    .replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
-
-const points = (word, words) => {
-  const found = words.find(([w]) => w === word);
-  return found ? Math.round((found[1] / words[0][1]) * 100) : 0;
-};
-
-const progress = (score) => Math.round((Math.min(score, TARGET) / TARGET) * 100);
+// A choice's points: by the AI's rank among the 4, all of the rarest alike.
+const points = (choices, i) => (choices[i][1] < RARE ? POINTS[3] : POINTS[i]);
+const percent = (p) => (p < RARE ? "almost never" : `${Math.round(p)}%`);
 
 // The best play, kept on this device.
 const store = (level) => `game:next-word:${level}`;
@@ -43,50 +32,47 @@ const keep = (level, score) => {
   } catch {}
 };
 
+const goal = (score) => (score >= GOAL ? "goal reached!" : `goal ${GOAL}`);
 const bestText = (level, account) => {
   if (account.player) {
     const mine = account.levels[level];
     if (!mine) return "No play saved yet.";
-    return `Your best: ${mine.best ?? 0} points, ${progress(mine.best ?? 0)} of 100. ${mine.plays} ${mine.plays === 1 ? "play" : "plays"}.`;
+    return `Your best: ${mine.best ?? 0} points (${goal(mine.best ?? 0)}). ${mine.plays} ${mine.plays === 1 ? "play" : "plays"}.`;
   }
   const b = best(level);
   if (!b) return "No play yet.";
-  return `Your best on this device: ${b.score} points, ${progress(b.score)} of 100.`;
+  return `Your best on this device: ${b.score} points (${goal(b.score)}).`;
 };
 
 const games = classroom("next-word", bestText);
 const { cards, render } = games;
 
-// 7 different sentences of the level, in a random order.
-const pick = (level) => {
-  const all = [...levels[level]];
+const shuffle = (list) => {
+  const all = [...list];
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [all[i], all[j]] = [all[j], all[i]];
   }
-  return all.slice(0, SENTENCES);
+  return all;
 };
 
-// The AI's words as bars, longest first, with the player's marked.
-function bars(words, word) {
-  const mine = words.findIndex(([w]) => w === word);
-  const shown = words.filter((_, i) => i < BARS || i === mine);
-  return el(
+// The AI's odds on the 4 as bars, likeliest first, with the player's pick marked.
+const bars = (choices, mine) =>
+  el(
     "ol",
     { className: "nw-bars" },
-    ...shown.map(([w, n]) => {
+    ...choices.map(([w, p], i) => {
       const bar = el("span", { className: "nw-bar" });
-      bar.style.width = `${n}%`;
+      bar.style.width = `${Math.max(p, 0.5)}%`;
       return el(
         "li",
-        { className: w === word ? "is-mine" : "" },
-        el("span", { className: "nw-word" }, w, w === word ? el("span", { className: "game-tag" }, " Your word") : null),
+        { className: i === mine ? "is-mine" : "" },
+        el("span", { className: "nw-word" }, w, i === mine ? el("span", { className: "game-tag" }, " Your pick") : null),
         el("span", { className: "nw-track" }, bar),
-        el("span", { className: "nw-count" }, `${n}%`),
+        el("span", { className: "nw-count" }, percent(p)),
       );
     }),
   );
-}
 
 function play(card, level) {
   const title = card.querySelector("h3").textContent.replace(/^Next Word: /, "");
@@ -104,77 +90,69 @@ function play(card, level) {
 
   let sentences = [];
   let at = 0; // the sentence being asked
+  let order = []; // the 4 choices' places on screen, as indexes into the AI's order
   let total = 0;
   let answered = 0;
   let left = SECONDS;
   let ticking = null;
-  let input = null;
 
   const tick = () => {
     clock.textContent = `0:${String(left).padStart(2, "0")}`;
     timer.style.width = `${(left / SECONDS) * 100}%`;
     timer.classList.toggle("is-low", left <= 5);
     score.textContent = `${total} points`;
-    if (left === 10) live.textContent = "10 seconds left.";
+    if (left === 5) live.textContent = "5 seconds left.";
   };
 
   const ask = () => {
-    const { start } = sentences[at];
+    const { start, choices } = sentences[at];
     left = SECONDS;
     live.textContent = "";
-    input = el("input", { type: "text", id: "nw-guess", autocomplete: "off", spellcheck: false, maxLength: 40 });
-    for (const [k, v] of Object.entries({ autocapitalize: "none", autocorrect: "off", enterkeyhint: "go" })) input.setAttribute(k, v);
-    input.setAttribute("aria-describedby", "nw-hint");
-    // One word: a space typed or pasted is dropped, so "the park" can't score as "the".
-    input.addEventListener("input", () => {
-      if (/\s/.test(input.value)) input.value = input.value.replace(/\s+/g, "");
+    order = shuffle([0, 1, 2, 3]);
+    const buttons = order.map((i, n) => {
+      const b = el("button", { type: "button", className: "game-choice" }, el("span", { className: "game-key", textContent: n + 1 }), choices[i][0]);
+      b.setAttribute("aria-label", `${n + 1}: ${choices[i][0]}`);
+      b.addEventListener("click", () => answer(i));
+      return b;
     });
-    const form = el(
-      "form",
-      { className: "nw-form" },
-      el("label", { htmlFor: "nw-guess" }, "The next word"),
-      el("p", { className: "nw-hint", id: "nw-hint" }, "One word, no spaces."),
-      el("div", { className: "nw-row" }, input, el("button", { type: "submit", className: "game-next" }, "Guess")),
-    );
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      answer();
-    });
-    body.replaceChildren(el("p", { className: "nw-of" }, `Sentence ${at + 1} of ${SENTENCES}`), el("p", { className: "nw-start" }, `${start} `, el("span", { className: "nw-blank" }, "…")), form);
+    const prompt = el("p", { className: "nw-start", tabIndex: -1 }, `${start} `, el("span", { className: "nw-blank" }, "…"));
+    body.replaceChildren(el("p", { className: "nw-of" }, `Sentence ${at + 1} of ${SENTENCES}: which word does the AI think comes next?`), prompt, el("div", { className: "game-choices" }, ...buttons));
     tick();
-    input.focus();
+    prompt.focus();
     ticking = setInterval(() => {
       left--;
       tick();
-      if (left <= 0) answer();
+      if (left <= 0) answer(null);
     }, 1000);
   };
 
-  const answer = () => {
+  // i: the picked choice's place in the AI's order, or null when time ran out.
+  const answer = (i) => {
     if (!ticking) return;
     clearInterval(ticking);
     ticking = null;
-    const { start, words } = sentences[at];
-    const word = clean(input.value);
-    const got = word ? points(word, words) : 0;
+    const { start, choices } = sentences[at];
+    const got = i == null ? 0 : points(choices, i);
     total += got;
     answered++;
     at++;
     tick();
-    const said = !word
-      ? left <= 0 ? "Time! No word." : "No word."
-      : got === 100
-        ? `“${word}” is the AI's top word: 100 points!`
-        : got > 0
-          ? `The AI gave “${word}” ${words.find(([w]) => w === word)[1]}% odds: ${got} points.`
-          : `“${word}” isn't among the AI's top words: 0 points.`;
+    const [fav, odds] = choices[0];
+    const said =
+      i == null
+        ? `Time! No pick: 0 points. The AI's favorite: “${fav}” (${percent(odds)}).`
+        : i === 0
+          ? `“${fav}” is the AI's favorite too: 100 points!`
+          : choices[i][1] < RARE
+            ? `The AI almost never says “${choices[i][0]}” here: 25 points. Its favorite: “${fav}” (${percent(odds)}).`
+            : `“${choices[i][0]}” is the AI's #${i + 1} pick: ${got} points. Its favorite: “${fav}” (${percent(odds)}).`;
     const next = el("button", { type: "button", className: "game-next", textContent: at < SENTENCES ? "Next sentence" : "See your score" });
     next.addEventListener("click", () => (at < SENTENCES ? ask() : finish()));
     body.replaceChildren(
-      el("p", { className: "nw-start" }, `${start} `, el("strong", {}, words[0][0])),
+      el("p", { className: "nw-start" }, `${start} `, el("strong", {}, fav)),
       el("p", { className: "nw-said" }, said),
-      el("p", {}, "The AI's odds for the next word:"),
-      bars(words, word),
+      el("p", {}, "The AI's odds on these 4 words:"),
+      bars(choices, i),
       el("div", { className: "game-actions" }, next),
     );
     live.textContent = said;
@@ -193,8 +171,8 @@ function play(card, level) {
     const heading = el("h2", { tabIndex: -1, textContent: answered === SENTENCES ? "Done!" : "Play over" });
     body.replaceChildren(
       heading,
-      el("p", { className: "game-result" }, `${total} of ${answered * 100} points.`),
-      el("p", {}, !answered ? "No answers, so this play doesn't count." : total >= TARGET ? "100! You reached the target." : `${progress(total)} of 100. ${TARGET} points reaches 100.`),
+      el("p", { className: "game-result" }, `${total} points.`),
+      el("p", {}, !answered ? "No answers, so this play doesn't count." : total >= GOAL ? "Goal reached: you think like the AI!" : `Goal: ${GOAL}. Pick the word the AI thinks is likeliest.`),
       saving,
       el("div", { className: "game-actions" }, again, done),
     );
@@ -204,7 +182,7 @@ function play(card, level) {
   };
 
   function start() {
-    sentences = pick(level);
+    sentences = shuffle(levels[level]).slice(0, SENTENCES);
     at = 0;
     total = 0;
     answered = 0;
@@ -214,6 +192,10 @@ function play(card, level) {
   quit.addEventListener("click", () => (body.querySelector(".game-result") ? dialog.close() : finish()));
   dialog.addEventListener("cancel", (e) => {
     if (!body.querySelector(".game-result")) e.preventDefault(), finish();
+  });
+  dialog.addEventListener("keydown", (e) => {
+    const n = Number(e.key);
+    if (ticking && n >= 1 && n <= 4 && !e.altKey && !e.ctrlKey && !e.metaKey) e.preventDefault(), answer(order[n - 1]);
   });
   dialog.addEventListener("close", () => {
     clearInterval(ticking);
