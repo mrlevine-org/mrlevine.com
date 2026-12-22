@@ -280,3 +280,18 @@ test("Next Word has two levels of sentences, each with the AI's top words, likel
     }
   }
 });
+
+// Next Word's multiple choice (classroom ADR 0010, #876).
+test("Next Word's sentences each have 4 different choices, likeliest first, their odds among the 4 adding to 100%", () => {
+  const { levels } = JSON.parse(readFileSync("static/games/next-word/choices.json", "utf8"));
+  assert.deepEqual(Object.keys(levels), ["little-context", "lots-of-context"]);
+  for (const [level, sentences] of Object.entries(levels)) {
+    assert.ok(sentences.length >= 25, `${level}: enough that a play of 7 rarely repeats`);
+    for (const { start, choices } of sentences) {
+      assert.equal(choices.length, 4, start);
+      assert.equal(new Set(choices.map(([w]) => w)).size, 4, start);
+      assert.ok(choices.every(([w, p, raw], i) => /^[a-z]+$/.test(w) && p >= 0 && raw >= 0 && (i === 0 || p <= choices[i - 1][1])), start);
+      assert.ok(Math.abs(choices.reduce((s, [, p]) => s + p, 0) - 100) < 1, start);
+    }
+  }
+});

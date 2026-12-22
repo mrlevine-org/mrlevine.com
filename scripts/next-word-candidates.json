@@ -1,0 +1,443 @@
+{
+ "about": "Next Word's sentences and, for each, 4 or 5 words of the same kind that could come next. scripts/ask-next-word.mjs reads the model's odds for each and keeps the 4 with the clearest spread.",
+ "levels": {
+  "little-context": {
+   "Yesterday I saw a": [
+    "cat",
+    "dog",
+    "bird",
+    "movie",
+    "rainbow",
+    "man",
+    "squirrel"
+   ],
+   "After school I like to": [
+    "play",
+    "read",
+    "relax",
+    "sleep",
+    "draw",
+    "go",
+    "hang"
+   ],
+   "My best friend is really": [
+    "kind",
+    "funny",
+    "nice",
+    "cool",
+    "smart",
+    "supportive",
+    "annoying"
+   ],
+   "The weather today is": [
+    "sunny",
+    "nice",
+    "cold",
+    "rainy",
+    "mild",
+    "beautiful",
+    "pleasant"
+   ],
+   "On the weekend we went to the": [
+    "beach",
+    "park",
+    "mall",
+    "zoo",
+    "movies",
+    "lake",
+    "museum"
+   ],
+   "Last night I dreamed about a": [
+    "house",
+    "dragon",
+    "cat",
+    "tree",
+    "river",
+    "door",
+    "monster"
+   ],
+   "My little brother always": [
+    "wants",
+    "says",
+    "asks",
+    "eats",
+    "cries",
+    "gets",
+    "wins"
+   ],
+   "We need to buy more": [
+    "milk",
+    "coffee",
+    "eggs",
+    "bread",
+    "snacks",
+    "paper",
+    "food"
+   ],
+   "I left my backpack in the": [
+    "car",
+    "hallway",
+    "library",
+    "classroom",
+    "bus",
+    "cafeteria",
+    "gym"
+   ],
+   "The robot picked up the": [
+    "ball",
+    "box",
+    "block",
+    "book",
+    "garbage",
+    "wrench",
+    "toy"
+   ],
+   "The computer suddenly": [
+    "crashed",
+    "stopped",
+    "froze",
+    "beeped",
+    "exploded",
+    "restarted",
+    "died"
+   ],
+   "The music in the hallway was": [
+    "soft",
+    "loud",
+    "quiet",
+    "catchy",
+    "annoying",
+    "faint",
+    "beautiful"
+   ],
+   "My favorite season is": [
+    "summer",
+    "autumn",
+    "spring",
+    "winter"
+   ],
+   "I found a strange": [
+    "object",
+    "rock",
+    "box",
+    "book",
+    "bug",
+    "artifact",
+    "noise"
+   ],
+   "When I grow up I want to be a": [
+    "doctor",
+    "firefighter",
+    "pilot",
+    "teacher",
+    "chef",
+    "scientist",
+    "vet"
+   ],
+   "Our science project is about": [
+    "volcanoes",
+    "photosynthesis",
+    "plants",
+    "space",
+    "magnets",
+    "recycling",
+    "weather"
+   ],
+   "My grandmother makes the best": [
+    "cookies",
+    "pie",
+    "soup",
+    "pancakes",
+    "lasagna",
+    "biscuits",
+    "cake"
+   ],
+   "On my birthday I got a": [
+    "pony",
+    "cake",
+    "dog",
+    "bike",
+    "puppy",
+    "card",
+    "phone"
+   ],
+   "The puzzle was too": [
+    "hard",
+    "difficult",
+    "easy",
+    "long",
+    "big",
+    "complicated",
+    "simple"
+   ],
+   "The password should be": [
+    "strong",
+    "secure",
+    "long",
+    "simple",
+    "secret",
+    "complex",
+    "unique"
+   ],
+   "Tomorrow we are going to": [
+    "meet",
+    "visit",
+    "travel",
+    "sleep",
+    "shop",
+    "leave",
+    "celebrate"
+   ],
+   "My mom drove us to the": [
+    "store",
+    "park",
+    "mall",
+    "beach",
+    "airport",
+    "doctor",
+    "school"
+   ],
+   "The best pet is a": [
+    "dog",
+    "cat",
+    "fish",
+    "hamster",
+    "rabbit",
+    "bird",
+    "turtle"
+   ],
+   "Our class pet is a": [
+    "hamster",
+    "fish",
+    "turtle",
+    "rabbit",
+    "snake",
+    "lizard"
+   ],
+   "Before school I put on my": [
+    "shoes",
+    "jacket",
+    "coat",
+    "glasses",
+    "headphones",
+    "hat",
+    "backpack"
+   ]
+  },
+  "lots-of-context": {
+   "It was raining hard, so before leaving the house I grabbed my": [
+    "umbrella",
+    "jacket",
+    "raincoat",
+    "hat",
+    "phone"
+   ],
+   "The baby was crying because it was hungry, so her dad warmed up a bottle of": [
+    "milk",
+    "formula",
+    "water",
+    "juice",
+    "soda"
+   ],
+   "We sang happy birthday, and then my sister blew out the": [
+    "candles",
+    "match",
+    "fire",
+    "balloons"
+   ],
+   "The traffic light turned red, so the driver stopped the": [
+    "car",
+    "bus",
+    "truck",
+    "bike"
+   ],
+   "It was so cold outside that the pond had turned to": [
+    "ice",
+    "snow",
+    "glass",
+    "stone"
+   ],
+   "My phone was at 1 percent, so I plugged it into the": [
+    "charger",
+    "wall",
+    "outlet",
+    "computer"
+   ],
+   "The fire alarm went off, and everyone walked calmly out of the": [
+    "building",
+    "school",
+    "room",
+    "door"
+   ],
+   "At the beach we built a castle out of": [
+    "sand",
+    "mud",
+    "rocks",
+    "shells"
+   ],
+   "He brushed his teeth, put on his pajamas, and climbed into": [
+    "bed",
+    "blankets",
+    "sheets",
+    "hammock"
+   ],
+   "To unlock the phone, she pressed her thumb on the screen so it could scan her": [
+    "fingerprint",
+    "thumbprint",
+    "thumb",
+    "finger"
+   ],
+   "The chef cracked three eggs into a bowl and started to": [
+    "whisk",
+    "beat",
+    "stir",
+    "mix"
+   ],
+   "The soccer player kicked the ball past the goalie and into the": [
+    "net",
+    "goal",
+    "corner",
+    "air"
+   ],
+   "The teacher wrote the answer on the board with a piece of": [
+    "chalk",
+    "paper",
+    "tape",
+    "string"
+   ],
+   "The plant on my windowsill was dying because I forgot to": [
+    "water",
+    "feed",
+    "move",
+    "trim"
+   ],
+   "After running five miles in the sun, she was thirsty and drank a whole bottle of": [
+    "water",
+    "juice",
+    "soda",
+    "milk"
+   ],
+   "The cat knocked the glass off the table, and it shattered all over the": [
+    "floor",
+    "kitchen",
+    "carpet",
+    "rug"
+   ],
+   "My computer was running slowly, so I closed some apps and then decided to": [
+    "restart",
+    "reboot",
+    "wait",
+    "unplug"
+   ],
+   "In the morning the rooster crowed as the sun began to": [
+    "rise",
+    "set",
+    "shine",
+    "glow"
+   ],
+   "The astronaut floated inside the space station and looked down at the planet": [
+    "earth",
+    "mars",
+    "venus",
+    "jupiter"
+   ],
+   "I accidentally typed the wrong password three times, so the website locked my": [
+    "account",
+    "password",
+    "profile",
+    "screen"
+   ],
+   "Every Thanksgiving, my family gathers around the table to eat": [
+    "turkey",
+    "pie",
+    "ham",
+    "chicken"
+   ],
+   "The scientist looked through the microscope and saw tiny": [
+    "cells",
+    "bacteria",
+    "organisms",
+    "bugs"
+   ],
+   "We heard thunder and saw a flash of": [
+    "lightning",
+    "light",
+    "fire",
+    "sparks"
+   ],
+   "When the doorbell rang, the dog started to": [
+    "bark",
+    "growl",
+    "howl",
+    "jump"
+   ],
+   "The ice cream was melting in the hot sun, so I ate it": [
+    "quickly",
+    "slowly",
+    "fast",
+    "happily"
+   ],
+   "To bake the cookies, preheat the oven to 350": [
+    "degrees",
+    "fahrenheit",
+    "minutes",
+    "celsius"
+   ],
+   "He was so tired after the long day that he fell asleep on the": [
+    "couch",
+    "sofa",
+    "bus",
+    "floor"
+   ],
+   "The voice assistant didn't understand my question, so I asked it": [
+    "again",
+    "louder",
+    "slowly",
+    "twice"
+   ],
+   "The bus driver opened the doors, and the students got": [
+    "off",
+    "on",
+    "out",
+    "up"
+   ],
+   "The farmer woke up early to milk the": [
+    "cows",
+    "goats",
+    "sheep",
+    "cat"
+   ],
+   "Our class planted seeds in small cups and placed them near the sunny": [
+    "window",
+    "windowsill",
+    "light",
+    "door"
+   ],
+   "The museum guard reminded us not to touch the": [
+    "exhibits",
+    "artifacts",
+    "paintings",
+    "statues",
+    "glass"
+   ],
+   "When the power went out, we lit candles and looked for a": [
+    "flashlight",
+    "lighter",
+    "candle",
+    "match"
+   ],
+   "The spelling bee champion carefully spelled each": [
+    "word",
+    "letter",
+    "name",
+    "sentence"
+   ],
+   "After the long hike up the mountain, we finally reached the": [
+    "summit",
+    "top",
+    "peak",
+    "end"
+   ]
+  }
+ }
+}
