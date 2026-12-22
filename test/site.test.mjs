@@ -180,7 +180,7 @@ test("/games/ lists List Tracer, whose page has the lists level's card and its s
   assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
   assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
-  assert.ok(existsSync("public/games/classroom.js"), "the games' classroom code");
+  for (const file of ["classroom.js", "grades.js"]) assert.ok(existsSync(`public/games/${file}`), file);
   assert.match(readFileSync("public/index.html", "utf8"), /href=\S*\/games\/[^>]*>(<span>)?Games/, "the menu has Games");
 });
 
@@ -262,7 +262,7 @@ test("/games/ lists Next Word, whose page has a card for each level and its scri
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/next-word\//);
   const html = readFileSync("public/games/next-word/index.html", "utf8");
   for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-card data-game=next-word data-level=${level}`));
-  assert.match(html, /<ul class=game-chips><li>7 × 15 s<\/li><li>Goal: 600<\/li><\/ul>/);
+  assert.match(html, /<ul class=game-chips><li>7 × 15 s<\/li><li>600 points = 100<\/li><\/ul>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });

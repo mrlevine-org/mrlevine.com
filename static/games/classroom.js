@@ -1,6 +1,8 @@
 // A game's link to classroom (classroom ADR 0007): who is signed in, their levels, and saving plays at /api/plays.
 // A site without /api, such as a remix, has no classroom: plays stay on the device.
 
+import { add, level as levelOf, why } from "./grades.js";
+
 export const el = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...kids.filter((k) => k != null));
@@ -12,11 +14,27 @@ async function api(path, body) {
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 
-// game: its slug. bestText(level): the card's line about the best play. Cards are the page's [data-game] sections.
-export function classroom(game, bestText) {
+// game: its slug. Cards are the page's [data-game] sections.
+export function classroom(game) {
   let account = { available: false, player: null, levels: {} };
   const PENDING = `game:${game}:pending`; // a play finished signed out, saved once its player signs in
   const cards = () => document.querySelectorAll(`[data-game="${game}"]`);
+
+  // Signed out, a level's plays are kept on this device.
+  const store = (level) => `game:${game}:${level}:plays`;
+  const kept = (level) => {
+    try {
+      return JSON.parse(localStorage.getItem(store(level)));
+    } catch {
+      return null;
+    }
+  };
+  // The level's grade: classroom's when signed in, else this device's. Null before a graded play.
+  const levelGrade = (level) => {
+    if (account.player) return account.levels[level]?.grade == null ? null : account.levels[level];
+    const mine = kept(level);
+    return mine && levelOf(mine);
+  };
 
   async function signIn(button) {
     button.disabled = true;
@@ -42,9 +60,10 @@ export function classroom(game, bestText) {
     return b;
   };
 
-  // The card's best play, and who is signed in.
+  // The card's grade, and who is signed in.
   function render(card) {
-    card.querySelector(".game-best").textContent = bestText(card.dataset.level, account);
+    const mine = levelGrade(card.dataset.level);
+    card.querySelector(".game-best").textContent = mine ? `Your grade${account.player ? "" : " on this device"}: ${mine.grade}. ${why(mine)}` : "No grade yet.";
     const who = card.querySelector(".game-who");
     if (!account.available) return who.replaceChildren();
     if (account.player) {
@@ -71,21 +90,31 @@ export function classroom(game, bestText) {
     }
   }
 
-  // A finished play's saving line: saves it, or offers to sign in and save it after.
-  function saving(play) {
-    const line = el("p", { className: "game-saving" });
-    line.setAttribute("aria-live", "polite");
-    if (!play.answers) return line;
+  // A finished play's last lines: the level's grade, and saving the play or offering to sign in and save it after.
+  // play: { level, score, answers, grade, good }. title: the level's name.
+  function finish(play, title) {
+    const mine = el("p", { className: "game-level" });
+    const saving = el("p", { className: "game-saving" });
+    saving.setAttribute("aria-live", "polite");
+    const show = () => {
+      const now = levelGrade(play.level);
+      mine.textContent = now ? `Your grade for ${title}: ${now.grade}. ${why(now)}` : "";
+    };
     if (account.player) {
-      line.textContent = "Saving…";
-      save(play).then((said) => (line.textContent = said));
-    } else if (account.available) {
+      saving.textContent = "Saving…";
+      save({ game, ...play }).then((said) => {
+        saving.textContent = said;
+        show();
+      });
+    } else {
       try {
-        sessionStorage.setItem(PENDING, JSON.stringify({ ...play, at: Date.now() }));
+        localStorage.setItem(store(play.level), JSON.stringify(add(kept(play.level), play)));
+        sessionStorage.setItem(PENDING, JSON.stringify({ game, ...play, at: Date.now() }));
       } catch {}
-      line.append(signInButton("Sign in with Google to save this play"));
+      show();
+      if (account.available) saving.append(signInButton("Sign in with Google to save this play"));
     }
-    return line;
+    return [mine, saving];
   }
 
   // Adds each card's who line, asks classroom who is signed in, then saves a play finished before signing in.
@@ -110,5 +139,5 @@ export function classroom(game, bestText) {
     card?.querySelector(".game-who").append(el("span", {}, ` Your play from before signing in: ${said}`));
   }
 
-  return { cards, render, saving, start };
+  return { cards, render, finish, start };
 }

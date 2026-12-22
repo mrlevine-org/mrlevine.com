@@ -1,44 +1,12 @@
 // List Tracer's play (classroom ADR 0006): Play fills the screen for 2 minutes, then the card shows the result.
 // Every card on the page with data-game="list-tracer" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el } from "../classroom.js";
+import { listTracer } from "../grades.js";
 import { item, LEVELS, show } from "./questions.js";
 
 const SECONDS = 120;
-const TARGET = 10;
 
-// The best play that counted, kept on this device.
-const store = (level) => `game:list-tracer:${level}`;
-const best = (level) => {
-  try {
-    return JSON.parse(localStorage.getItem(store(level))) ?? null;
-  } catch {
-    return null;
-  }
-};
-const keep = (level, play) => {
-  const old = best(level);
-  const plays = (old?.plays ?? 0) + 1;
-  const top = !old || play.right > old.right ? play : old;
-  try {
-    localStorage.setItem(store(level), JSON.stringify({ right: top.right, tries: top.tries, plays }));
-  } catch {}
-};
-
-const progress = (right) => Math.round((Math.min(right, TARGET) / TARGET) * 100);
-
-const bestText = (level, account) => {
-  if (account.player) {
-    const mine = account.levels[level];
-    if (!mine) return "No play saved yet.";
-    if (mine.best == null) return `${mine.plays} ${mine.plays === 1 ? "play" : "plays"}; none counted yet. Get at least half right.`;
-    return `Your best: ${mine.best} right, ${progress(mine.best)} of 100. ${mine.plays} ${mine.plays === 1 ? "play" : "plays"}.`;
-  }
-  const b = best(level);
-  if (!b) return "No play yet.";
-  return `Your best on this device: ${b.right} right, ${progress(b.right)} of 100.`;
-};
-
-const games = classroom("list-tracer", bestText);
+const games = classroom("list-tracer");
 const { cards, render } = games;
 
 // A list as App Lab prints it, with the words that weren't there before marked.
@@ -111,9 +79,7 @@ function play(card, level) {
   const finish = () => {
     clearInterval(timer);
     timer = null;
-    const counts = tries > 0 && right * 2 >= tries;
-    if (counts) keep(level, { right, tries });
-    const saving = games.saving({ game: "list-tracer", level, score: right, answers: tries });
+    const { grade, good } = listTracer(right, tries, left <= 0);
     const again = el("button", { type: "button", className: "game-next", textContent: "Play again" });
     const done = el("button", { type: "button", className: "game-quit", textContent: "Done" });
     again.addEventListener("click", start);
@@ -121,19 +87,13 @@ function play(card, level) {
     const heading = el("h2", { tabIndex: -1, textContent: left <= 0 ? "Time!" : "Play over" });
     body.replaceChildren(
       heading,
-      el("p", { className: "game-result" }, `${right} right of ${tries}${tries ? ` (${Math.round((right / tries) * 100)}%)` : ""}.`),
-      el(
-        "p",
-        {},
-        !tries
-          ? "No answers, so this play doesn't count."
-          : !counts
-            ? "This play doesn't count: fewer than half were right. Take a moment to trace each line."
-            : right >= TARGET
-              ? "100! You reached the target."
-              : `This play counts: ${progress(right)} of 100. ${TARGET} right reaches 100.`,
-      ),
-      saving,
+      ...(tries
+        ? [
+            el("p", { className: "game-result" }, `This play: ${grade}`),
+            el("p", {}, `${right} right of ${tries}. ${good ? "A good play!" : "A good play is at least half right, to the end."}`),
+            ...games.finish({ level, score: right, answers: tries, grade, good }, title),
+          ]
+        : [el("p", { className: "game-result" }, "No answers, so no grade.")]),
       el("div", { className: "game-actions" }, again, done),
     );
     live.textContent = "";

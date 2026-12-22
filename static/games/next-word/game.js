@@ -3,10 +3,10 @@
 // the AI's real odds on the 4 (choices.json) show as bars, the player's marked.
 // Every card on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el } from "../classroom.js";
+import { nextWord } from "../grades.js";
 
 const SENTENCES = 7;
 const SECONDS = 15;
-const GOAL = 600; // points in a play
 const POINTS = [100, 75, 50, 25];
 const RARE = 1; // percent: a choice the AI gives less is "almost never", and scores the least
 
@@ -16,35 +16,7 @@ const { levels } = await fetch(new URL("choices.json", import.meta.url)).then((r
 const points = (choices, i) => (choices[i][1] < RARE ? POINTS[3] : POINTS[i]);
 const percent = (p) => (p < RARE ? "almost never" : `${Math.round(p)}%`);
 
-// The best play, kept on this device.
-const store = (level) => `game:next-word:${level}`;
-const best = (level) => {
-  try {
-    return JSON.parse(localStorage.getItem(store(level))) ?? null;
-  } catch {
-    return null;
-  }
-};
-const keep = (level, score) => {
-  const old = best(level);
-  try {
-    localStorage.setItem(store(level), JSON.stringify({ score: Math.max(score, old?.score ?? 0), plays: (old?.plays ?? 0) + 1 }));
-  } catch {}
-};
-
-const goal = (score) => (score >= GOAL ? "goal reached!" : `goal ${GOAL}`);
-const bestText = (level, account) => {
-  if (account.player) {
-    const mine = account.levels[level];
-    if (!mine) return "No play saved yet.";
-    return `Your best: ${mine.best ?? 0} points (${goal(mine.best ?? 0)}). ${mine.plays} ${mine.plays === 1 ? "play" : "plays"}.`;
-  }
-  const b = best(level);
-  if (!b) return "No play yet.";
-  return `Your best on this device: ${b.score} points (${goal(b.score)}).`;
-};
-
-const games = classroom("next-word", bestText);
+const games = classroom("next-word");
 const { cards, render } = games;
 
 const shuffle = (list) => {
@@ -93,6 +65,7 @@ function play(card, level) {
   let order = []; // the 4 choices' places on screen, as indexes into the AI's order
   let total = 0;
   let answered = 0;
+  let right = 0; // picks that were the AI's favorite
   let left = SECONDS;
   let ticking = null;
 
@@ -134,6 +107,7 @@ function play(card, level) {
     const { start, choices } = sentences[at];
     const got = i == null ? 0 : points(choices, i);
     total += got;
+    if (i === 0) right++;
     answered++;
     at++;
     tick();
@@ -162,8 +136,7 @@ function play(card, level) {
   const finish = () => {
     clearInterval(ticking);
     ticking = null;
-    if (answered) keep(level, total);
-    const saving = games.saving({ game: "next-word", level, score: total, answers: answered });
+    const { grade, good } = nextWord(total, right, answered === SENTENCES);
     const again = el("button", { type: "button", className: "game-next", textContent: "Play again" });
     const done = el("button", { type: "button", className: "game-quit", textContent: "Done" });
     again.addEventListener("click", start);
@@ -171,9 +144,13 @@ function play(card, level) {
     const heading = el("h2", { tabIndex: -1, textContent: answered === SENTENCES ? "Done!" : "Play over" });
     body.replaceChildren(
       heading,
-      el("p", { className: "game-result" }, `${total} points.`),
-      el("p", {}, !answered ? "No answers, so this play doesn't count." : total >= GOAL ? "Goal reached: you think like the AI!" : `Goal: ${GOAL}. Pick the word the AI thinks is likeliest.`),
-      saving,
+      ...(answered
+        ? [
+            el("p", { className: "game-result" }, `This play: ${grade}`),
+            el("p", {}, `${total} points, with the AI's favorite ${right} of ${answered} times. ${good ? "A good play!" : `A good play is ${SENTENCES} sentences with at least 4 favorites.`}`),
+            ...games.finish({ level, score: total, answers: answered, grade, good }, title),
+          ]
+        : [el("p", { className: "game-result" }, "No answers, so no grade.")]),
       el("div", { className: "game-actions" }, again, done),
     );
     live.textContent = "";
@@ -186,6 +163,7 @@ function play(card, level) {
     at = 0;
     total = 0;
     answered = 0;
+    right = 0;
     ask();
   }
 

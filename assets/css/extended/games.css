@@ -114,6 +114,9 @@
 .game-fix { margin-top: 14px; }
 .game-fix p { margin: 0 0 10px; }
 .game-result { font-size: 1.4em; font-weight: 700; }
+.game-body h2 ~ p { margin: 0 0 12px; }
+.game-level { padding: 10px 14px; border: 2px solid var(--primary); border-radius: var(--radius); font-weight: 600; }
+.game-level:empty { display: none; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .game-live { max-width: var(--main-width); margin: 0 auto; padding: 0 16px; min-height: 1.5em; color: var(--secondary); }
 .game-screen h2:focus { outline: none; }

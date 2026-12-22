@@ -7,7 +7,9 @@ levels:
   loops: Trace a `for` loop's start, condition and update as it builds a list.
 ---
 
-Read the code, then tap the list `pets` ends as. Indexes start at 0, as in App Lab. A wrong answer only costs time: you'll see the right list, then go on. A play counts when at least half your answers are right.
+Read the code, then tap the list `pets` ends as. Indexes start at 0, as in App Lab. A wrong answer only costs time: you'll see the right list, then go on.
+
+Every play gets a grade: 10 right is 100. Your grade is your best play, plus 10 for each other good play, up to 100. A good play lasts the full 2 minutes with at least half your answers right.
 
 ## Levels
 
