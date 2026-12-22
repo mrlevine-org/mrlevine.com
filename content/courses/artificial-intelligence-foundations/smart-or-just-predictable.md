@@ -43,14 +43,14 @@ Scenarios:
 ## Assignment
 {{< path >}}
 {{< terms "Hallucination" />}}
-{{< step place="journal" time="~20 mins" title="Human vs AI Response Comparison" >}}
+{{< step place="journal" time="~10 mins" title="Human vs AI Response Comparison" >}}
 For each task, think about how a human would do compared to AI. Rank each on the following categories:
 
 - Speed: 1 (extremely slow) - 5 (extremely fast)
 - Accuracy: 1 (extremely inaccurate) - 5 (extremely accurate)
 - Creativity: 1 (not at all creative) - 5 (extremely creative)
 
-After completing Code.org, rank how AI did on the task, then explain whether or not you would recommend using AI for a similar task in the future.
+As you do each level on Code.org, rank how AI did on the task, then explain whether or not you would recommend using AI for a similar task in the future.
 
 Tasks:
 

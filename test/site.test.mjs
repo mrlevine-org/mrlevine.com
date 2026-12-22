@@ -239,7 +239,10 @@ test("every lesson's assignment is a path, with no todo outside it", () => {
 const overDays = ["project-make-a-recommendation-part-1", "project-designing-an-app-part-2", "filtering-and-cleaning-data", "exploring-two-columns"];
 
 // Lessons trimmed to leave time to teach (root ADR 0025), by course and weight; the rest join as they're trimmed.
-const trimmed = { "computer-science-principles": (weight) => weight >= 560 };
+const trimmed = {
+  "computer-science-principles": (weight) => weight >= 560,
+  "artificial-intelligence-foundations": (weight) => weight <= 40,
+};
 
 test("a lesson's step times add up to at most 40 minutes a class day once trimmed, or 50 before", () => {
   for (const file of lessons()) {

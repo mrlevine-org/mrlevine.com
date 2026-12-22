@@ -66,7 +66,7 @@ Unlike a typical neural network which trains on a specific task, like how to rec
 ## Assignment
 {{< path >}}
 {{< terms "Neural Network" "Large Language Model (LLM)" "Training Data" "Training" />}}
-{{< step place="journal" time="~30 mins" title="Unplugged Neural Networks (Day 1)" >}}
+{{< step place="journal" time="~20 mins" title="Unplugged Neural Networks (Day 1)" >}}
 #### Round 1: Limited Context Prediction
 Get in a groups (up to five per group).
 
@@ -93,7 +93,7 @@ Take turns adding one word based on the full starting prompt.
 | Neuron 5        |                                                   |
 {{< /step >}}
 {{< game "next-word" "little-context" >}}
-{{< step place="code journal" time="~45 mins" title="Prompting Challenge (Day 2)" >}}
+{{< step place="code journal" time="~25 mins" title="Prompting Challenge (Day 2)" >}}
 AI responds differently based on how much detail you provide in your prompt.
 
 In today's Code.org levels, you will test three levels of prompting:
@@ -118,7 +118,6 @@ Use these sentence frames:
 
 - The AI’s response was mostly about  ______.
 - I noticed the response felt  ______ (e.g., vague, specific, repetitive, creative).
-- I think the AI made assumptions like  ______.
 
 #### Level 2: Providing a Single Example
 Question: _How does adding one example change the AI’s response?_
@@ -127,7 +126,6 @@ Use these sentence frames:
 
 - Compared to before, the AI’s response was more  ______ because  ______.
 - The example I included helped the AI  ______ (e.g., change tone, add detail, focus the topic).
-- Adding one example made the result feel  ______.
 
 #### Level 3: Providing Multiple Examples for Refinement
 Question: _How does more structure or multiple examples improve the AI’s response?_
@@ -135,7 +133,6 @@ Question: _How does more structure or multiple examples improve the AI’s respo
 Use these sentence frames:
 
 - With more structure/examples, the AI’s response became  ______.
-- One new thing the AI did this time was  ______.
 - This shows that AI responds better when you  ______.
 {{< /step >}}
 {{< game "next-word" "lots-of-context" >}}

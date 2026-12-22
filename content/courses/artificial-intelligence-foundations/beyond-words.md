@@ -52,7 +52,7 @@ Can you think of any other industries changed by multimodal AI?
 ## Assignment
 {{< path >}}
 {{< terms "Multimodal Model" />}}
-{{< step place="code journal" time="~20 mins" title="What's in an Image?" >}}
+{{< step place="code journal" time="~10 mins" title="What's in an Image?" >}}
 Before completing Code.org, list _everything_ you see in this image:
 
 ![Image](/images/whats-in-an-image.jpg)
@@ -63,13 +63,14 @@ After completing Level 2 on Code.org, record the following table, and compare an
 |-----------------------|--------------------------------|------------------------|
 | _                     | _                              | _                      |
 {{< /step >}}
-{{< step place="journal" time="~15 mins" title="Privacy and Ethical Concerns" >}}
-After completing Code.org, answer the following questions:
+{{< step place="journal" time="~5 mins" title="Privacy and Ethical Concerns" >}}
+After Level 2, answer the following questions:
 
 - What unexpected details did AI pull from the image description?
-- Could someone's location, identity, or background information be inferred?
-- How does this relate to privacy risks in AI applications?
+- Could someone's location, identity, or background be inferred? Why is that a privacy risk?
 {{< /step >}}
+{{< code-org time="~15 mins" >}}
+Finish Levels 3 and 4.
+{{< /code-org >}}
 {{< question-of-the-day question="What is the effect of using multimodal inputs with AI?" hint="Reflect on any observations you made using multimodal AI" >}}
-{{< code-org open="true" />}}
 {{< /path >}}
