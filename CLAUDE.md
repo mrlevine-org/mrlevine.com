@@ -22,6 +22,7 @@ This is my remix of [mrlevine.com](https://www.mrlevine.com), forked from mrlevi
 - **Ask before anything goes live:** pushing (my site rebuilds from GitHub, so a push goes online), Cloudflare, my domain, and GitHub settings.
 - **I never have to type:** end every message that needs anything from me, a decision, a yes or no or what's next, with a multiple-choice question, never a question in plain text: 2 to 4 choices, your recommendation first, and a one-line trade-off for each.
 - **When something new isn't clear, ask me questions first,** one at a time, before building it.
+- **Motivate from the inside:** make the activity itself worth doing, through creativity, curiosity and other people. Grades stay a quiet floor: easy to reach, never a threat.
 - **This repo is public, issues too:** no student names, grades, emails or test answers anywhere.
 - **Mr. Levine's updates:** when I ask for them, merge his latest from mrlevine-org/mrlevine.com, keeping my changes.
 - `npm test` checks the site. Some tests are about Mr. Levine's courses and dates: change them when we change those.
