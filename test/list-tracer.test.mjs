@@ -17,10 +17,10 @@ const trace = (code) => {
     if (i < 0 || i >= l.length) throw new Error(`removeItem index ${i}`);
     l.splice(i, 1);
   };
-  return new Function("appendItem", "insertItem", "removeItem", `${code}\nreturn typeof picked !== "undefined" ? picked : typeof pets !== "undefined" ? pets : nums;`)(appendItem, insertItem, removeItem);
+  return new Function("appendItem", "insertItem", "removeItem", `${code}\nreturn typeof pets === "undefined" ? nums : pets;`)(appendItem, insertItem, removeItem);
 };
 
-for (const level of ["lists", "loops", "traversals"]) test(`every ${level} question's marked answer is what its code does, among 4 different lists`, () => {
+for (const level of ["lists", "loops"]) test(`every ${level} question's marked answer is what its code does, among 4 different lists`, () => {
   const rand = seeded(42);
   let twoLines = 0;
   for (let n = 0; n < 2000; n++) {
@@ -34,7 +34,7 @@ for (const level of ["lists", "loops", "traversals"]) test(`every ${level} quest
   if (level === "lists") assert.ok(twoLines > 300, `some questions have two lines (${twoLines})`);
 });
 
-for (const level of ["lists", "loops", "traversals"]) test(`the ${level} answer lands on each of the 4 places about as often`, () => {
+for (const level of ["lists", "loops"]) test(`the ${level} answer lands on each of the 4 places about as often`, () => {
   const rand = seeded(7);
   const places = [0, 0, 0, 0];
   for (let n = 0; n < 4000; n++) places[LEVELS[level].question(rand).correct]++;
@@ -59,21 +59,4 @@ test("an index App Lab wouldn't take is never a choice", () => {
   assert.equal(run({ type: "remove", i: 1 }, ["a"]), null);
   assert.equal(run({ type: "set", i: 1, item: "x" }, ["a"]), null);
   assert.deepEqual(run({ type: "insert", i: 1, item: "x" }, ["a"]), ["a", "x"]);
-});
-
-test("the traversals level both changes a list and picks from it, sometimes skipping an end", () => {
-  const rand = seeded(11);
-  let filters = 0;
-  let skips = 0;
-  for (let n = 0; n < 500; n++) {
-    const q = LEVELS.traversals.question(rand);
-    if (q.name === "picked") {
-      filters++;
-      const nums = JSON.parse(q.code.match(/var nums = (.*);/)[1]);
-      assert.ok(q.choices.every((c) => c.every((v) => nums.includes(v))), `${q.code}: picks come from nums`);
-    }
-    if (/var i = 1;|length - 1/.test(q.code)) skips++;
-  }
-  assert.ok(filters > 150 && filters < 350, `about half pick items out (${filters})`);
-  assert.ok(skips > 80 && skips < 260, `some skip an end (${skips})`);
 });

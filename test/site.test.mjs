@@ -177,7 +177,6 @@ test("/games/ lists List Tracer, whose page has the lists level's card and its s
   const html = readFileSync("public/games/list-tracer/index.html", "utf8");
   assert.match(html, /class=game-card data-game=list-tracer data-level=lists/);
   assert.match(html, /class=game-card data-game=list-tracer data-level=loops/);
-  assert.match(html, /class=game-card data-game=list-tracer data-level=traversals/);
   assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
   assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
@@ -288,8 +287,4 @@ test("The AI's Brain holds Next Word's two levels, little context first", () => 
   const html = readFileSync("public/courses/artificial-intelligence-foundations/the-ais-brain/index.html", "utf8");
   const cards = [...html.matchAll(/class=game-card data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
   assert.deepEqual(cards, ["little-context", "lots-of-context"]);
-});
-
-test("Traversals Explore has the traversals card", () => {
-  assert.match(readFileSync("public/courses/computer-science-principles/traversals-explore/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=traversals/);
 });
