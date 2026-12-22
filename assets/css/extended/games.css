@@ -47,7 +47,7 @@
   min-height: 44px;
   cursor: pointer;
 }
-.game-play, .game-next { background: var(--primary); color: var(--theme); font-weight: 600; }
+.game-play, .game-next { background: var(--place-game); border-color: var(--place-game); color: var(--theme); font-weight: 600; }
 .game-play:disabled { opacity: .5; cursor: default; }
 .game-card button:focus-visible, .game-screen .game-sign-in:focus-visible, .game-screen button:focus-visible, .game-screen [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 3px solid var(--primary);
@@ -68,13 +68,15 @@
 .game-screen::backdrop { background: var(--theme); }
 .game-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 6px 14px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--tertiary);
 }
-.game-bar .game-quit { margin-left: auto; padding: 4px 12px; }
+.game-bar > * { flex: none; }
+.game-bar strong { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-screen.is-over .game-bar, .game-screen.is-over .nw-time { display: none; }
+.game-bar .game-quit { margin-left: auto; padding: 4px 12px; border-width: 1px; white-space: nowrap; }
 .game-clock, .game-score { font-variant-numeric: tabular-nums; }
 .game-body { max-width: var(--main-width); margin: 0 auto; padding: 16px; }
 .game-body pre {
@@ -113,11 +115,23 @@
 .game-list mark { background: rgb(255, 230, 120); color: rgb(20, 20, 20); border-radius: 3px; padding: 0 2px; }
 .game-fix { margin-top: 14px; }
 .game-fix p { margin: 0 0 10px; }
-.game-result { font-size: 1.4em; font-weight: 700; }
-.game-body h2 ~ p { margin: 0 0 12px; }
-.game-level { padding: 10px 14px; border: 2px solid var(--primary); border-radius: var(--radius); font-weight: 600; }
+.game-body h2 { font-size: 1.1em; margin: 8px 0 0; text-align: center; color: var(--secondary); }
+.game-body h2 ~ p { margin: 0 0 12px; text-align: center; }
+.game-result strong { display: block; font-size: 4em; line-height: 1.1; color: var(--place-game); font-variant-numeric: tabular-nums; }
+.game-body .game-good { width: fit-content; margin: 0 auto 12px; padding: 2px 14px; border: 2px solid var(--place-game); border-radius: 99px; color: var(--place-game); font-weight: 700; }
+.game-good::before { content: "\2713" / ""; margin-right: 8px; }
+.game-tip { color: var(--secondary); }
+.game-level { margin: 20px 0; padding: 14px 16px; border-radius: var(--radius); background: var(--entry); border: 1px solid var(--tertiary); }
 .game-level:empty { display: none; }
+.game-level p { margin: 0; color: var(--secondary); }
+.game-level .game-level-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--primary); font-weight: 600; }
+.game-level-top strong { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+.game-level-bar { display: flex; height: 14px; margin: 8px 0; border-radius: 7px; overflow: hidden; background: var(--tertiary); }
+.game-level-bar span { background: var(--place-game); }
+.game-level-bar .is-extra { background: repeating-linear-gradient(-45deg, var(--place-game) 0 4px, var(--entry) 4px 7px); }
 .game-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.game-actions > button { flex: 1; max-width: 20em; }
+.game-level ~ .game-actions { justify-content: center; }
 /* For screen readers: the screen already shows what it says. */
 .game-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .game-screen h2:focus { outline: none; }
@@ -125,29 +139,23 @@
 
 /* Next Word (classroom ADR 0009): the clock as a shrinking bar, the guess, and the AI's words as bars. */
 .nw-time { height: 8px; background: var(--border); }
-.nw-timer { display: block; height: 100%; background: var(--primary); transition: width 1s linear; }
+.nw-timer { display: block; height: 100%; background: var(--place-game); transition: width 1s linear; }
 .nw-timer.is-low { background: rgb(200, 40, 40); }
 :root[data-theme="dark"] .nw-timer.is-low { background: rgb(255, 120, 120); }
 .nw-of { color: var(--secondary); margin: 0 0 8px; }
 .nw-start { font-size: 1.5em; line-height: 1.4; margin: 0 0 16px; }
 .nw-blank { color: var(--secondary); }
 .nw-start:focus { outline: none; }
-.nw-said { font-weight: 600; }
-.nw-bars { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; }
-.nw-bars li {
-  display: grid;
-  grid-template-columns: 6.5em 1fr 6em;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 6px;
-  border-radius: var(--radius);
-}
-.nw-bars li.is-mine { outline: 3px dashed var(--primary); }
-.nw-track { height: 1.1em; background: var(--border); border-radius: 4px; overflow: hidden; }
-.nw-bar { display: block; height: 100%; background: var(--secondary); }
-.is-mine .nw-bar { background: var(--primary); }
-.nw-count { font-variant-numeric: tabular-nums; color: var(--secondary); }
-.nw-word { overflow-wrap: anywhere; }
-.nw-word .game-tag { display: block; font-size: .85em; }
-.nw-count { text-align: right; }
+.nw-start strong { color: var(--place-game); }
+.nw-said { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-weight: 600; }
+.nw-points { flex: none; padding: 4px 14px; border-radius: 99px; background: var(--place-game); color: var(--theme); font-size: 1.2em; font-variant-numeric: tabular-nums; }
+.nw-bars { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 4px; }
+.nw-bars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 12px; border: 2px solid transparent; border-radius: var(--radius); }
+.nw-bars li.is-mine { border-color: var(--place-game); background: var(--entry); }
+.nw-word { font-weight: 600; overflow-wrap: anywhere; }
+.nw-mine { margin-left: 10px; font-size: .8em; color: var(--place-game); }
+.nw-count { font-variant-numeric: tabular-nums; }
+.nw-track { grid-column: 1 / -1; height: 12px; background: var(--tertiary); border-radius: 6px; overflow: hidden; }
+.nw-bar { display: block; height: 100%; border-radius: 6px; background: var(--secondary); }
+li:first-child .nw-bar, .is-mine .nw-bar { background: var(--place-game); }
 @media (prefers-reduced-motion: reduce) { .nw-timer { transition: none; } }

@@ -2,7 +2,7 @@
 // next; the AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then
 // the AI's real odds on the 4 (choices.json) show as bars, the player's marked.
 // Every card on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
-import { classroom, el } from "../classroom.js";
+import { classroom, el, result } from "../classroom.js";
 import { nextWord } from "../grades.js";
 
 const SENTENCES = 7;
@@ -39,9 +39,9 @@ const bars = (choices, mine) =>
       return el(
         "li",
         { className: i === mine ? "is-mine" : "" },
-        el("span", { className: "nw-word" }, w, i === mine ? el("span", { className: "game-tag" }, " Your pick") : null),
-        el("span", { className: "nw-track" }, bar),
+        el("span", { className: "nw-word" }, w, i === mine ? el("span", { className: "nw-mine" }, "Your pick") : null),
         el("span", { className: "nw-count" }, percent(p)),
+        el("span", { className: "nw-track" }, bar),
       );
     }),
   );
@@ -120,12 +120,14 @@ function play(card, level) {
           : choices[i][1] < RARE
             ? `The AI almost never says “${choices[i][0]}” here: 25 points. Its favorite: “${fav}” (${percent(odds)}).`
             : `“${choices[i][0]}” is the AI's #${i + 1} pick: ${got} points. Its favorite: “${fav}” (${percent(odds)}).`;
+    // On screen, shorter: the sentence and the bars already show the favorite and its odds.
+    const short = i == null ? "Time ran out" : i === 0 ? "You and the AI agree!" : choices[i][1] < RARE ? "The AI almost never says that here" : `The AI's #${i + 1} pick`;
     const next = el("button", { type: "button", className: "game-next", textContent: at < SENTENCES ? "Next sentence" : "See your score" });
     next.addEventListener("click", () => (at < SENTENCES ? ask() : finish()));
     body.replaceChildren(
       el("p", { className: "nw-start" }, `${start} `, el("strong", {}, fav)),
-      el("p", { className: "nw-said" }, said),
-      el("p", {}, "The AI's odds on these 4 words:"),
+      el("p", { className: "nw-said" }, el("span", { className: "nw-points" }, `+${got}`), short),
+      el("p", { className: "nw-of" }, "The AI's odds"),
       bars(choices, i),
       el("div", { className: "game-actions" }, next),
     );
@@ -136,6 +138,7 @@ function play(card, level) {
   const finish = () => {
     clearInterval(ticking);
     ticking = null;
+    dialog.classList.add("is-over");
     const { grade, good } = nextWord(total, right, answered === SENTENCES);
     const again = el("button", { type: "button", className: "game-next", textContent: "Play again" });
     const done = el("button", { type: "button", className: "game-quit", textContent: "Done" });
@@ -146,8 +149,8 @@ function play(card, level) {
       heading,
       ...(answered
         ? [
-            el("p", { className: "game-result" }, `This play: ${grade}%`),
-            el("p", {}, `${total} points, with the AI's favorite ${right} of ${answered} times. ${good ? "A good play!" : `A good play is ${SENTENCES} sentences with at least 4 favorites.`}`),
+            ...result(grade, good, `A good play is ${SENTENCES} sentences with at least 4 of the AI's favorites.`),
+            el("p", {}, `${total} points. You picked the AI's favorite ${right} of ${answered} times.`),
             ...games.finish({ level, score: total, answers: answered, grade, good }, title),
           ]
         : [el("p", { className: "game-result" }, "No answers, so no grade.")]),
@@ -159,6 +162,7 @@ function play(card, level) {
   };
 
   function start() {
+    dialog.classList.remove("is-over");
     sentences = shuffle(levels[level]).slice(0, SENTENCES);
     at = 0;
     total = 0;

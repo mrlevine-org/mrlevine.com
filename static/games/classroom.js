@@ -9,6 +9,12 @@ export const el = (tag, props = {}, ...kids) => {
   return node;
 };
 
+// The end screen's grade for the play: big, with whether it was a good play.
+export const result = (grade, good, tip) => [
+  el("p", { className: "game-result" }, el("strong", {}, `${grade}%`), " this play"),
+  el("p", { className: good ? "game-good" : "game-tip" }, good ? "Good play" : tip),
+];
+
 async function api(path, body) {
   const res = await fetch(`/api/${path}`, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
   return { status: res.status, body: await res.json().catch(() => null) };
@@ -91,14 +97,19 @@ export function classroom(game) {
   }
 
   // A finished play's last lines: the level's grade, and saving the play or offering to sign in and save it after.
+  // The grade as a bar: the best play solid, the other good plays' part striped.
   // play: { level, score, answers, grade, good }. title: the level's name.
   function finish(play, title) {
-    const mine = el("p", { className: "game-level" });
+    const mine = el("div", { className: "game-level" });
     const saving = el("p", { className: "game-saving" });
     saving.setAttribute("aria-live", "polite");
     const show = () => {
       const now = levelGrade(play.level);
-      mine.textContent = now ? `Your grade for ${title}: ${now.grade}%. ${why(now)}` : "";
+      if (!now) return;
+      const [top, plus] = [el("span", {}), el("span", { className: "is-extra" })];
+      top.style.width = `${now.top}%`;
+      plus.style.width = `${now.grade - now.top}%`;
+      mine.replaceChildren(el("p", { className: "game-level-top" }, el("span", {}, `Your grade for ${title}`), el("strong", {}, `${now.grade}%`)), el("div", { className: "game-level-bar" }, top, plus), el("p", {}, why(now)));
     };
     if (account.player) {
       saving.textContent = "Saving…";

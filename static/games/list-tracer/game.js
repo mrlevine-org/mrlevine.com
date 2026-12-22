@@ -1,6 +1,6 @@
 // List Tracer's play (classroom ADR 0006): Play fills the screen for 2 minutes, then the card shows the result.
 // Every card on the page with data-game="list-tracer" gets one. Signed-in players' plays save to classroom (../classroom.js).
-import { classroom, el } from "../classroom.js";
+import { classroom, el, result } from "../classroom.js";
 import { listTracer } from "../grades.js";
 import { item, LEVELS, show } from "./questions.js";
 
@@ -79,6 +79,7 @@ function play(card, level) {
   const finish = () => {
     clearInterval(timer);
     timer = null;
+    dialog.classList.add("is-over");
     const { grade, good } = listTracer(right, tries, left <= 0);
     const again = el("button", { type: "button", className: "game-next", textContent: "Play again" });
     const done = el("button", { type: "button", className: "game-quit", textContent: "Done" });
@@ -89,8 +90,8 @@ function play(card, level) {
       heading,
       ...(tries
         ? [
-            el("p", { className: "game-result" }, `This play: ${grade}%`),
-            el("p", {}, `${right} right of ${tries}. ${good ? "A good play!" : "A good play is at least half right, to the end."}`),
+            ...result(grade, good, "A good play is at least half right, to the end."),
+            el("p", {}, `${right} right of ${tries}.`),
             ...games.finish({ level, score: right, answers: tries, grade, good }, title),
           ]
         : [el("p", { className: "game-result" }, "No answers, so no grade.")]),
@@ -103,6 +104,7 @@ function play(card, level) {
 
   function start() {
     right = 0;
+    dialog.classList.remove("is-over");
     tries = 0;
     left = SECONDS;
     live.textContent = "";
