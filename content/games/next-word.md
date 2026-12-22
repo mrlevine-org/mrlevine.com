@@ -7,7 +7,7 @@ levels:
   lots-of-context: Longer sentences, where the AI is almost certain.
 ---
 
-Read the start of a sentence, then type the word you think an AI would put next. An AI asked each sentence 50 times, and the words it gave are the ones that score: its top word scores 100, a word it gave less often scores less, and any other word scores 0. After each guess you'll see the AI's words as bars, yours marked.
+Read the start of a sentence, then type the word you think an AI would put next. An AI gives each word odds, like 62% for beach: its top word scores 100, a word with lower odds scores less, and a word outside its top 20 scores 0. After each guess you'll see the AI's odds as bars, yours marked.
 
 Like you, the AI has read lots of sentences, so it predicts the words that usually come next. With more of a sentence to go on, its guesses get surer, and so do yours.
 

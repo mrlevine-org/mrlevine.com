@@ -1,6 +1,6 @@
 // Next Word's play (classroom ADR 0009): 7 sentence starts, 25 seconds each. The player types the word they think
-// comes next, then sees the words the AI gave (sentences.json) as bars, theirs marked. The AI's top word scores 100,
-// another word it gave scores by how often it gave it against the top word, and anything else 0.
+// comes next, then sees the AI's odds on its top words (sentences.json) as bars, theirs marked. The AI's top word scores
+// 100, another of its top words scores its odds against the top word's, and anything else 0.
 // Every card on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el } from "../classroom.js";
 
@@ -9,7 +9,7 @@ const SECONDS = 25;
 const TARGET = 350; // points in a play that reach 100
 const BARS = 6; // the AI's words shown, plus the player's if it's further down
 
-const { samples, levels } = await fetch(new URL("sentences.json", import.meta.url)).then((r) => r.json());
+const { levels } = await fetch(new URL("sentences.json", import.meta.url)).then((r) => r.json());
 
 // The word as typed, the way the AI's words are written: lowercase, its first word, no punctuation around it.
 const clean = (typed) =>
@@ -76,13 +76,13 @@ function bars(words, word) {
     { className: "nw-bars" },
     ...shown.map(([w, n]) => {
       const bar = el("span", { className: "nw-bar" });
-      bar.style.width = `${(n / samples) * 100}%`;
+      bar.style.width = `${n}%`;
       return el(
         "li",
         { className: w === word ? "is-mine" : "" },
         el("span", { className: "nw-word" }, w, w === word ? el("span", { className: "game-tag" }, " Your word") : null),
         el("span", { className: "nw-track" }, bar),
-        el("span", { className: "nw-count" }, `${n} of ${samples}`),
+        el("span", { className: "nw-count" }, `${n}%`),
       );
     }),
   );
@@ -166,14 +166,14 @@ function play(card, level) {
       : got === 100
         ? `“${word}” is the AI's top word: 100 points!`
         : got > 0
-          ? `The AI said “${word}” ${words.find(([w]) => w === word)[1]} of ${samples} times: ${got} points.`
-          : `The AI never said “${word}” in ${samples} tries: 0 points.`;
+          ? `The AI gave “${word}” ${words.find(([w]) => w === word)[1]}% odds: ${got} points.`
+          : `“${word}” isn't among the AI's top words: 0 points.`;
     const next = el("button", { type: "button", className: "game-next", textContent: at < SENTENCES ? "Next sentence" : "See your score" });
     next.addEventListener("click", () => (at < SENTENCES ? ask() : finish()));
     body.replaceChildren(
       el("p", { className: "nw-start" }, `${start} `, el("strong", {}, words[0][0])),
       el("p", { className: "nw-said" }, said),
-      el("p", {}, `The words the AI gave, out of ${samples} tries:`),
+      el("p", {}, "The AI's odds for the next word:"),
       bars(words, word),
       el("div", { className: "game-actions" }, next),
     );
