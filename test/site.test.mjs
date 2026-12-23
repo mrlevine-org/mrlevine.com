@@ -305,3 +305,14 @@ test("Traversals Practice shows one goal, with standards that open a level at a 
   assert.match(html, /<strong>CSTA Computer Science Standards \(2017\)<\/strong>[\s\S]*?<strong>3B-AP-10<\/strong>/);
   assert.doesNotMatch(html, /<details[^>]* open[ >][^>]*class=standards|class=standards[^>]* open/, "it starts closed");
 });
+
+test("Traversals Practice's ideas are a path of 4, before the assignment's, and older lessons keep plain headings (#951)", () => {
+  const read = (lesson) => readFileSync(`public/courses/computer-science-principles/${lesson}/index.html`, "utf8");
+  const html = read("traversals-practice");
+  const lesson = html.slice(html.indexOf("id=lesson>"), html.indexOf("id=assignment>"));
+  assert.equal((lesson.match(/<li class=idea><h3 /g) ?? []).length, 4);
+  assert.equal((lesson.match(/<ol class=path>/g) ?? []).length, 1);
+  assert.match(lesson, /On the AP Exam[\s\S]*<\/ol>/);
+  assert.match(html.slice(html.indexOf("id=assignment>")), /<ol class=path>\s*<li class=step>/);
+  assert.doesNotMatch(read("binary-numbers"), /class=idea/);
+});

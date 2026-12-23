@@ -1,0 +1,17 @@
+{{- /* The theme's heading anchors, then the ideas (###) under "## Lesson" as a numbered path, when there are 2 or more (#951).
+       Older lessons say "## Lesson Overview" and stay as they are. */ -}}
+{{- $html := . | replaceRE
+    "(<h[1-6] id=\"([^\"]+)\".+)(</h[1-6]+>)"
+    "${1}<a hidden class=\"anchor\" aria-hidden=\"true\" href=\"#${2}\">#</a>${3}"
+    | string }}
+{{- $halves := split $html `<h2 id="lesson">` }}
+{{- if eq (len $halves) 2 }}
+  {{- $lesson := index (split (index $halves 1) "<h2 ") 0 }}
+  {{- $ideas := split $lesson "<h3 " }}
+  {{- if gt (len $ideas) 2 }}
+    {{- $path := printf "%s<ol class=\"path\">" (index $ideas 0) }}
+    {{- range after 1 $ideas }}{{ $path = printf "%s\n<li class=\"idea\"><h3 %s</li>" $path (strings.TrimSpace .) }}{{ end }}
+    {{- $html = printf "%s<h2 id=\"lesson\">%s\n</ol>\n%s" (index $halves 0) $path (strings.TrimPrefix $lesson (index $halves 1)) }}
+  {{- end }}
+{{- end }}
+{{- $html | safeHTML -}}
