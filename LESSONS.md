@@ -12,7 +12,8 @@ Mr. Levine's classes at www.mrlevine.com (root [ADR 0015](../../docs/adr/0015-po
 
 ## Writing a lesson
 
-- **Students only see the lesson,** never the Code.org plan it came from: copy or adapt what they need, and speak to them directly ("you"). Copy the plan's objectives word for word and in order, ending each with a period.
+- **Students only see the lesson,** never the Code.org plan it came from: copy or adapt what they need, and speak to them directly ("you").
+- **Goal and standards** ([root ADR 0028](../../docs/adr/0028-one-goal-and-its-standards.md)): the headings are `## Goal`, `## Lesson` and `## Assignment`. `## Goal` holds `{{< goal >}}`, which reads the front matter's `goal` (one line that starts with a verb, built from the plan's objectives and checked against each; no "I can") and `standards` (every code the Code.org plan lists, at its finest level). What each code says lives once, in `data/standards.yaml`, copied from Code.org. Tests, chill days and catch-up days have no goal.
 - **Start simple, then adapt.** These are defaults, not requirements (Mr. Levine, 2026-12-22). The page is a quick reference he talks over; the assignment is the main event. By default, an idea gets a plain heading, a sentence and an example. Adapt Code.org's plan, and add something, like a `collapse`, only when it helps that lesson; say why in the chat.
 - **Use the reusable parts** in any amount or order. A journal step is usually a Trace, Plan, Debug, Explain or Research; when none fits, suggest a new type. Write for high schoolers on iPads.
 - **Motivation** ([root ADR 0027](../../docs/adr/0027-motivation-on-mrlevine-com.md)), as defaults for lessons written after 2026-12-22:

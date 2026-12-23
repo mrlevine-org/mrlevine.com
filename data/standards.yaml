@@ -1,0 +1,19 @@
+# The standards lessons teach, with their codes and words copied from Code.org's lesson plans (root ADR 0028).
+# Each names the one above it (parent). The two with a credit are the sets.
+# AP's words are © College Board and CSTA's are © CSTA (CC BY-NC-SA 4.0): they aren't this site's.
+APCSP: {name: AP Computer Science Principles, credit: "© College Board"}
+CSTA-2017: {name: CSTA Computer Science Standards (2017), credit: "© CSTA, CC BY-NC-SA 4.0"}
+
+AAP-2:
+  parent: APCSP
+  text: The way statements are sequenced and combined in a program determines the computed result. Programs incorporate iteration and selection constructs to represent repetition and make decisions to handle varied input values.
+AAP-2.O:
+  parent: AAP-2
+  text: "For algorithms involving elements of a list: a. Represent using iterative statements to traverse a list. b. Determine the result of an algorithm with list traversals."
+AAP-2.O.3:
+  parent: AAP-2.O
+  text: "The exam reference sheet provides FOR EACH item IN aList { <block of statements> }. The variable item is assigned the value of each element of aList sequentially, in order, from the first element to the last element. The code in block of statements is executed once for each assignment of item."
+
+AP: {parent: CSTA-2017, text: Algorithms & Programming}
+3A-AP-14: {parent: AP, text: "Use lists to simplify solutions, generalizing computational problems instead of repeated use of simple variables."}
+3B-AP-10: {parent: AP, text: Use and adapt classic algorithms to solve computational problems.}

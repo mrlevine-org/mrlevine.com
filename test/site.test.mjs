@@ -295,3 +295,13 @@ test("The AI's Brain holds Next Word's two levels, little context first", () => 
   const cards = [...html.matchAll(/class=game-card data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
   assert.deepEqual(cards, ["little-context", "lots-of-context"]);
 });
+
+// A lesson's goal and standards (root ADR 0028).
+test("Traversals Practice shows one goal, with standards that open a level at a time (#949)", () => {
+  const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
+  assert.match(html, /<p class=goal>Debug and write programs that traverse lists\.<\/p>/);
+  assert.match(html, /<span>AAP-2\.O<\/span> · <span>3A-AP-14<\/span> · <span>3B-AP-10<\/span><\/summary>/);
+  assert.match(html, /<strong>AP Computer Science Principles<\/strong>[\s\S]*?<details><summary><strong>AAP-2<\/strong>[\s\S]*?<details><summary><strong>AAP-2\.O<\/strong>[\s\S]*?<p><strong>AAP-2\.O\.3<\/strong>/);
+  assert.match(html, /<strong>CSTA Computer Science Standards \(2017\)<\/strong>[\s\S]*?<strong>3B-AP-10<\/strong>/);
+  assert.doesNotMatch(html, /<details[^>]* open[ >][^>]*class=standards|class=standards[^>]* open/, "it starts closed");
+});

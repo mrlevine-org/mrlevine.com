@@ -3,15 +3,16 @@ title: Traversals Practice
 units: ["Lists, Loops, and Traversals"]
 summary: One loop can traverse two lists at once, and most traversal bugs hide at the first or last index.
 weight: 620
+goal: Debug and write programs that traverse lists.
+standards: [AAP-2.O.3, 3A-AP-14, 3B-AP-10]
 ---
 
 {{% param summary %}}
 
-## Today's Objectives
-- Debug programs that use list traversals.
-- Write programs that use list traversals, including the filter and reduce patterns, with the support of sample code.
+## Goal
+{{< goal >}}
 
-## Lesson Overview
+## Lesson
 ### Reduce and Filter
 - **Reduce:** turn a list into one value. Total, find, and count all do this.
 - **Filter:** build a new list of only the items that pass a test.

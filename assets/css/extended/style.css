@@ -188,3 +188,14 @@ body:has(.footer-remix) .main .profile {
 .unit-progress-dot.is-test[data-state="past"] > span {
   opacity: 0.6;
 }
+
+/* A lesson's goal and standards (root ADR 0028). */
+.md-content p.goal { font-size: 1.15em; font-weight: 600; margin-bottom: 8px; }
+.standards { margin-bottom: 24px; }
+.standards summary { margin: 0; padding: 4px 0; cursor: pointer; }
+.standards > summary, .standards small { color: var(--secondary); }
+.standards > summary span { white-space: nowrap; }
+.standards small { display: inline-block; text-indent: 0; }
+.standards details { padding-inline-start: 18px; }
+.standards details > summary { padding-inline-start: 18px; text-indent: -18px; }
+.md-content .standards p { margin: 0; padding: 4px 0 4px 36px; }
