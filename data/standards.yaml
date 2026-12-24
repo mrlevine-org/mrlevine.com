@@ -7,6 +7,15 @@ CSTA-2017: {name: CSTA Computer Science Standards (2017), credit: "© CSTA, CC B
 AAP-2:
   parent: APCSP
   text: The way statements are sequenced and combined in a program determines the computed result. Programs incorporate iteration and selection constructs to represent repetition and make decisions to handle varied input values.
+AAP-2.K:
+  parent: AAP-2
+  text: "For iteration: a. Represent using iteration statements. b. Determine the result or side-effect of iteration statements."
+AAP-2.K.1:
+  parent: AAP-2.K
+  text: "Iteration statements change the sequential flow of control by repeating a set of statements zero or more times, until a stopping condition is met."
+AAP-2.K.4:
+  parent: AAP-2.K
+  text: "In REPEAT UNTIL(condition) iteration, an infinite loop occurs when the ending condition will never evaluate to true."
 AAP-2.O:
   parent: AAP-2
   text: "For algorithms involving elements of a list: a. Represent using iterative statements to traverse a list. b. Determine the result of an algorithm with list traversals."
@@ -16,4 +25,5 @@ AAP-2.O.3:
 
 AP: {parent: CSTA-2017, text: Algorithms & Programming}
 3A-AP-14: {parent: AP, text: "Use lists to simplify solutions, generalizing computational problems instead of repeated use of simple variables."}
+3A-AP-15: {parent: AP, text: "Justify the selection of specific control structures when tradeoffs involve implementation, readability, and program performance and explain the benefits and drawbacks of choices made."}
 3B-AP-10: {parent: AP, text: Use and adapt classic algorithms to solve computational problems.}

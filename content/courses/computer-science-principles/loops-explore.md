@@ -1,23 +1,16 @@
 ---
 title: Loops Explore
 units: ["Lists, Loops, and Traversals"]
-summary: A loop repeats code until its condition turns false, and you can trace it round by round.
+summary: Trace a loop, and describe where it exits.
 weight: 560
+standards: [AAP-2.K.1, AAP-2.K.4, 3A-AP-15]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Identify the exit point of a loop.
-- Trace a simple program with a loop.
-- Use appropriate vocabulary to describe loops.
-
-## Lesson Overview
-{{% define "Iteration" %}}
-
-### While Loop
-Runs its code over and over while its condition is true. This one moves a robot 4 squares:
-
+## Lesson
+### How many squares does this loop move the robot?
 ```js {linenos=table}
 var steps = 0;
 while (steps < 4) {
@@ -26,10 +19,20 @@ while (steps < 4) {
 }
 ```
 
+{{< collapse >}}
+
+It moves 4 squares. A while loop runs its code over and over while its condition is true. When `steps` reaches 4, `steps < 4` is false, so the loop exits.
+
+{{% define "Iteration" %}}
+
 ![A flowchart. Start with steps = 0. Check steps < 4. If true, run moveForward() and steps++, then go back to the check. If false, exit the loop.](/images/while-loop-flow.svg)
 
-### Trace Table
-One row per round. The loop's exit point is when its condition turns false.
+{{</ collapse >}}
+
+### How do I find a loop's exit point?
+{{< collapse >}}
+
+Make a trace table, with one row per round. The exit point is where the condition turns false.
 
 | Round | `steps` | `steps < 4` | What runs        |
 |------:|--------:|-------------|------------------|
@@ -39,18 +42,40 @@ One row per round. The loop's exit point is when its condition turns false.
 | 4     | 3       | true        | `moveForward();` |
 | 5     | 4       | false       | The loop exits.  |
 
+{{</ collapse >}}
+
+### Why does this robot never stop?
+```js {linenos=table}
+var steps = 0;
+while (steps < 4) {
+  moveForward();
+}
+```
+
+{{< collapse >}}
+
+Without `steps++;`, `steps` stays 0, so the loop never reaches its exit point.
+
 {{% define "Infinite Loop" %}}
 
-Without `steps++;`, `steps` stays 0 and the robot never stops.
+{{</ collapse >}}
 
-### For Loop
-Puts the start, condition, and update in one line. This does the same thing as the while loop:
-
+### How does a for loop do the same thing in fewer lines?
 ```js {linenos=table}
 for (var i = 0; i < 4; i++) {
   moveForward();
 }
 ```
+
+{{< collapse >}}
+
+It puts all three parts in one line, and this one moves the robot 4 squares too:
+
+- **Start:** `var i = 0`
+- **Condition:** `i < 4`
+- **Update:** `i++`
+
+{{</ collapse >}}
 
 ## Assignment
 {{< path >}}

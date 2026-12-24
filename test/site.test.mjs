@@ -344,7 +344,8 @@ test("an idea is only its question, something to look at, and its answer: no oth
   const lessons = readdirSync(course, { recursive: true }).filter((file) => file.endsWith(".md")).map((file) => [file, readFileSync(join(course, file), "utf8")]).filter(([, text]) => text.includes("{{< goal >}}"));
   assert.ok(lessons.length > 0);
   for (const [file, text] of lessons) {
-    const ideas = text.split(/^## Lesson$/m)[1].split(/^## Assignment$/m)[0].split(/^### /m).slice(1);
+    const [above, ...ideas] = text.split(/^## Lesson$/m)[1].split(/^## Assignment$/m)[0].split(/^### /m);
+    assert.equal(above.trim(), "", `${file}: question 1 comes first`);
     for (const idea of ideas) {
       const [question, ...rest] = idea.split("\n");
       const other = rest.join("\n").replace(/^{{< collapse >}}[\s\S]*?^{{<\/ collapse >}}$/m, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/^!\[.*\]\(.*\)$|^{{< video .*>}}$|^\|.*\|$/gm, "").trim();
