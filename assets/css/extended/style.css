@@ -25,6 +25,10 @@ code {
   line-height: 1 !important;
 }
 
+pre code {
+  line-height: 1.5 !important;
+}
+
 /* The calendar's today and next class day, from the old site. */
 .is-today,
 .is-next {
