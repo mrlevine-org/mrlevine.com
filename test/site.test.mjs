@@ -306,6 +306,14 @@ test("Traversals Practice shows one goal, with standards that open a level at a 
   assert.doesNotMatch(html, /<details[^>]* open[ >][^>]*class=standards|class=standards[^>]* open/, "it starts closed");
 });
 
+// The goal is the lesson's summary (root ADR 0029).
+test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
+  const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
+  assert.match(html, /class="post-content md-content">\s*<h2 id=goal>/);
+  const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
+  assert.match(unit, /Traversals Practice[\s\S]{0,200}Debug and write programs that traverse lists\./);
+});
+
 test("Traversals Practice's ideas are a path of 4, before the assignment's, and older lessons keep plain headings (#951)", () => {
   const read = (lesson) => readFileSync(`public/courses/computer-science-principles/${lesson}/index.html`, "utf8");
   const html = read("traversals-practice");

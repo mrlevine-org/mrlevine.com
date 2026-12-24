@@ -1,13 +1,10 @@
 ---
 title: Traversals Practice
 units: ["Lists, Loops, and Traversals"]
-summary: One loop can traverse two lists at once, and most traversal bugs hide at the first or last index.
+summary: Debug and write programs that traverse lists.
 weight: 620
-goal: Debug and write programs that traverse lists.
 standards: [AAP-2.O.3, 3A-AP-14, 3B-AP-10]
 ---
-
-{{% param summary %}}
 
 ## Goal
 {{< goal >}}
