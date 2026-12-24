@@ -152,7 +152,7 @@
 				{{ $currentQuarter = add $currentQuarter 1 }}
 				{{ $currentWeek = 1 }}
 			{{ end }}
-			<div id="{{ $date }}" class="archive-month" style="padding: var(--card-gap) 0">Quarter {{ $currentQuarter }} Week {{ $currentWeek }} &nbsp;{{ ":books:" | markdownify }}</div>
+			<div id="{{ $date }}" class="archive-month" style="padding: var(--card-gap) 0">Quarter {{ $currentQuarter }} Week {{ $currentWeek }}</div>
 		{{ end }}
 		<div class="archive-month" style="padding: var(--card-gap) 0" id="{{ cond (eq $dayOfWeek "Mon") (add "mon-" $date) $date }}">
 		<h3 class="archive-month-header" style="margin: 0 0 var(--card-gap) 0">
@@ -224,6 +224,14 @@
 				day.classList.add("is-past");
 			}
 		});
+		// A month's name and a week's label are past once all the days under them are.
+		const isDay = (el) => el.querySelector(".archive-month-header");
+		for (const label of document.querySelectorAll(".archive-year > *")) {
+			if (isDay(label)) continue;
+			const under = [];
+			for (let el = label.nextElementSibling; el && (label.matches("h2") || isDay(el)); el = el.nextElementSibling) if (isDay(el)) under.push(el);
+			if (under.length && under.every((day) => day.matches(".is-past"))) label.classList.add("is-past");
+		}
 	});
 </script>
 
