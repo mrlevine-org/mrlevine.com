@@ -21,8 +21,12 @@
 /* The outline is for people using a keyboard: not after a tap or a click. */
 :root[data-tapped] :is(.game-square, .game-start button):focus-visible { outline: none !important; }
 .game-square img, .post-content .game-square img { display: block; width: 100%; height: 100%; margin: 0; border-radius: 0; }
-.game-best { position: absolute; right: 8px; bottom: 8px; padding: 2px 10px; border-radius: 99px; background: rgb(255, 255, 255); color: rgb(20, 20, 43); font: 700 15px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.game-best:empty { display: none; }
+.game-best { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px; border-radius: 99px; background: rgb(255, 255, 255); color: rgb(20, 20, 43); font: 700 15px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.game-best:not([data-next]) { display: none; }
+/* Drawn, because the play character is an emoji on some devices. */
+.game-best[data-next="play"]::before, .game-best[data-next="again"]::before { content: ""; width: 15px; height: 15px; background: currentColor; mask: var(--symbol) center / contain no-repeat; }
+.game-best[data-next="play"] { --symbol: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2.5l15 9.5-15 9.5z"/></svg>'); }
+.game-best[data-next="again"] { --symbol: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2v5.5H15"/></svg>'); }
 .step .game-square { width: 160px; margin-top: 12px; }
 .game-start { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .game-start img { width: min(220px, 34dvh); aspect-ratio: 1; border-radius: 22px; box-shadow: 0 4px 12px rgb(0 0 0 / .3); }

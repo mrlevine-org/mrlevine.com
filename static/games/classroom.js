@@ -72,12 +72,14 @@ export function classroom(game) {
     return b;
   };
 
-  // The square's grade, for screen readers too.
+  // The square's corner: play before the first play, then play again and the grade, then only 100%. For screen readers too.
   function render(card) {
     const mine = levelGrade(card.dataset.level);
-    card.querySelector(".game-best").textContent = mine?.grade ? `${mine.grade}%` : "";
+    const corner = card.querySelector(".game-best");
+    corner.textContent = mine ? `${mine.grade}%` : "";
+    corner.dataset.next = !mine ? "play" : mine.grade < 100 ? "again" : "done";
     card.dataset.label ??= card.getAttribute("aria-label");
-    card.setAttribute("aria-label", card.dataset.label + (mine ? `. Your grade: ${mine.grade}%` : ""));
+    card.setAttribute("aria-label", card.dataset.label + (mine ? `. Your grade: ${mine.grade}%` : ". Not played yet"));
     if (ready?.card === card) renderReady();
   }
 
