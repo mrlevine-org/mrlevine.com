@@ -95,7 +95,7 @@ export function classroom(game) {
   // Fills a play's dialog with the start screen: the level's picture and name, how to play, and Start. No clock runs yet.
   function open(card, dialog, start) {
     const about = document.querySelector(`template[data-start="${game}"]`).content.cloneNode(true);
-    const [how, time, found, works] = about.children;
+    const [crumbs, how, time, found, works] = about.children;
     for (const lesson of found.querySelectorAll("a")) if (lesson.dataset.level !== card.dataset.level) lesson.remove();
     const begin = el("button", { type: "button", className: "game-play", textContent: "Start" });
     const close = el("button", { type: "button", className: "game-close", textContent: "×" });
@@ -110,7 +110,7 @@ export function classroom(game) {
     const facts = el("p", { className: "game-facts" }, el("span", {}, time.textContent), ready.grade);
     dialog.classList.add("is-ready");
     dialog.querySelector(".game-body").replaceChildren(
-      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), el("h2", { textContent: card.dataset.title }), how, begin, facts, ready.who, found.querySelector("a") && found, works, close),
+      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), crumbs, el("h2", { textContent: card.dataset.title }), how, begin, facts, ready.who, found.querySelector("a") && found, works, close),
     );
     renderReady();
     dialog.addEventListener("close", () => (ready = null));

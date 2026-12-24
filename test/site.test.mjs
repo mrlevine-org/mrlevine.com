@@ -288,7 +288,7 @@ test("/games/ lists Next Word, whose page has a card for each level and its scri
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/next-word\//);
   const html = readFileSync("public/games/next-word/index.html", "utf8");
   for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-square data-game=next-word data-level=${level}`));
-  assert.match(html, /<template data-start=next-word><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
+  assert.match(html, /<template data-start=next-word><nav class=breadcrumbs aria-label=Breadcrumb><a href=\/games\/>Games<\/a>.*?<a href=\/games\/next-word\/>Next Word<\/a>.*?<\/nav><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });

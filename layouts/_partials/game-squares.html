@@ -9,7 +9,8 @@ and the rest apart. Its lessons are matched in RawContent, not Content: a lesson
     {{- if and (ne . $for) (strings.Contains .RawContent (printf `{{< game %q %q` $game $level)) }}{{ $found = printf `%s<a data-level="%s" href="%s">%s</a>` $found $level .RelPermalink .Title }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- $start := printf `<template data-start="%s"><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p><a href="%s">How every game works</a></p></details></template>
+{{- $arrow := `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>` -}}
+{{- $start := printf `<template data-start="%s"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="%s">Games</a>%s<a href="%s">%s</a>%s</nav><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p><a href="%s">How every game works</a></p></details></template>
 <noscript><p>Playing needs JavaScript.</p></noscript>
-<script type="module" src="%s"></script>` $game $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) ("how-to/games/" | relURL) (printf "games/%s/game.js" $game | relURL) -}}
+<script type="module" src="%s"></script>` $game $page.Parent.RelPermalink $arrow $page.RelPermalink $page.Title $arrow $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) ("how-to/games/" | relURL) (printf "games/%s/game.js" $game | relURL) -}}
 {{- return dict "squares" $squares "start" $start -}}

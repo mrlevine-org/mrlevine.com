@@ -37,7 +37,8 @@
 .game-close { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--code-bg); color: var(--primary); font-size: 26px; line-height: 1; cursor: pointer; }
 .game-who:empty { display: none; }
 .game-facts span:empty { display: none; }
-.game-start a { text-decoration: underline; text-underline-offset: .2em; }
+.game-start .breadcrumbs { margin-bottom: -10px; }
+.game-start p a { text-decoration: underline; text-underline-offset: .2em; }
 .game-found a + a { margin-left: .6em; }
 .game-sign-in {
   font: inherit;
