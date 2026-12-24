@@ -79,7 +79,6 @@ It puts all three parts in one line, and this one moves the robot 4 squares too:
 
 ## Assignment
 {{< path >}}
-{{< game "list-tracer" "lists" >}}
 {{< terms "Iteration" "Infinite Loop" />}}
 {{< step place="journal" time="~20 mins" title="Trace a Robot Board" >}}
 Use `moveForward()`, `turnLeft()`, and `turnRight()`. Each turn is 90 degrees.

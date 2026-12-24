@@ -207,7 +207,7 @@ test("/games/ lists List Tracer, whose page has a square per level and its scrip
 test("a lesson has its level's square, and each level's start screen links the other lessons that use it (#844, #846)", () => {
   const found = (page) => readFileSync(`public/${page}/index.html`, "utf8").match(/<p class=game-found>Found in ?(.*?)<\/p>/)[1];
   const all = found("games/list-tracer");
-  for (const [level, lesson] of [["lists", "loops-explore"], ["loops", "loops-investigate"]]) {
+  for (const [level, lesson] of [["lists", "lists-investigate"], ["loops", "loops-investigate"]]) {
     const page = `courses/computer-science-principles/${lesson}`;
     assert.match(readFileSync(`public/${page}/index.html`, "utf8"), new RegExp(`class=game-square data-game=list-tracer data-level=${level} `));
     assert.match(all, new RegExp(`<a data-level=${level} href=/${page}/>`));
@@ -216,17 +216,17 @@ test("a lesson has its level's square, and each level's start screen links the o
 });
 
 // A lesson's assignment as a path (root ADR 0023, #850).
-test("Loops Explore's assignment is a path of 4 steps, each with its place and time, and the places' how-to pages exist", () => {
+test("Loops Explore's assignment is a path of 3 steps, each with its place and time, and the places' how-to pages exist", () => {
   const html = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
   const path = html.slice(html.indexOf("<ol class=path>"), html.indexOf("</ol></div>", html.indexOf("<ol class=path>")));
   const steps = path.split(/<li class="?step[^>]*>/).slice(1);
-  assert.equal(steps.length, 4);
+  assert.equal(steps.length, 3);
   for (const step of steps) {
     assert.match(step, /class="step-place is-(game|journal|code)"/);
     assert.match(step, /class=step-time>~\d+ mins</);
   }
-  assert.match(steps[1], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
-  assert.match(steps[3], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
+  assert.match(steps[0], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
+  assert.match(steps[2], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
   for (const page of ["how-to/unit-journal", "how-to/code-org", "how-to/games"]) assert.ok(existsSync(`public/${page}/index.html`), page);
   assert.match(path, /href=\/how-to\/code-org\//);
 });

@@ -140,6 +140,7 @@ Use `getColumn("table name", "column name")`. It returns one column of a table a
 
 ## Assignment
 {{< path >}}
+{{< game "list-tracer" "lists" >}}
 {{< step place="journal" time="~15 mins" title="Design Your Own List App" >}}
 Design an app of your own that uses one of today's list patterns:
 
