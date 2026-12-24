@@ -306,6 +306,20 @@ test("Traversals Practice shows one goal, with standards that open a level at a 
   assert.doesNotMatch(html, /<details[^>]* open[ >][^>]*class=standards|class=standards[^>]* open/, "it starts closed");
 });
 
+// Ideas are questions, their answers closed (root ADR 0029).
+test("Traversals Practice asks 4 questions, each with a closed answer, and the code to guess about stays visible (#956)", () => {
+  const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
+  const ideas = html.slice(html.indexOf("id=lesson>"), html.indexOf("id=assignment>")).split("<li class=idea>").slice(1);
+  assert.equal(ideas.length, 4);
+  for (const idea of ideas) {
+    assert.match(idea, /<h3 [^>]*>[\s\S]*?\?<a hidden/);
+    assert.equal((idea.match(/<details/g) ?? []).length, 1);
+    assert.match(idea, /<details class="?answer"?><summary><strong>See the answer<\/strong><\/summary>/);
+    assert.doesNotMatch(idea, /<details[^>]* open/);
+  }
+  assert.ok(ideas[1].indexOf("cities") < ideas[1].indexOf("<details"));
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
@@ -320,7 +334,7 @@ test("Traversals Practice's ideas are a path of 4, before the assignment's, and 
   const lesson = html.slice(html.indexOf("id=lesson>"), html.indexOf("id=assignment>"));
   assert.equal((lesson.match(/<li class=idea><h3 /g) ?? []).length, 4);
   assert.equal((lesson.match(/<ol class=path>/g) ?? []).length, 1);
-  assert.match(lesson, /On the AP Exam[\s\S]*<\/ol>/);
+  assert.match(lesson, /on the AP exam\?[\s\S]*<\/ol>/);
   assert.match(html.slice(html.indexOf("id=assignment>")), /<ol class=path>\s*<li class=step>/);
   assert.doesNotMatch(read("binary-numbers"), /class=idea/);
 });

@@ -1,7 +1,10 @@
-{{ $ctx := dict
-	"page" .
-	"summary" (.Get "summary")
-}}
-{{ with partial "collapse.html" $ctx }}
+{{- /* Closed text that a tap opens. With no summary, it's the answer to an idea's question, and looks like Standards (root ADR 0029). */ -}}
+{{ with .Get "summary" }}
+{{ with partial "collapse.html" (dict "page" $ "summary" .) }}
 {{ .Inner }}
+{{ end }}
+{{ else }}
+<details class="answer"><summary><strong>See the answer</strong></summary>
+{{ .Page.RenderString (dict "display" "block") .Inner }}
+</details>
 {{ end }}

@@ -10,12 +10,18 @@ standards: [AAP-2.O.3, 3A-AP-14, 3B-AP-10]
 {{< goal >}}
 
 ## Lesson
-### Reduce and Filter
-- **Reduce:** turn a list into one value. Total, find, and count all do this.
-- **Filter:** build a new list of only the items that pass a test.
+### How do I know which pattern to use?
+{{< collapse >}}
 
-### Traverse Two Lists
-When two lists line up, the same `i` works for both. This prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`.
+Ask what you want at the end:
+
+- **One value:** reduce the list. Total, find, and count all do this.
+- **A shorter list:** filter it, to keep only the items that pass a test.
+
+{{</ collapse >}}
+
+### Can one loop traverse two lists?
+What do you think this prints?
 
 ```js {linenos=table}
 var cities = ["Miami", "Tampa", "Ocala"];
@@ -25,7 +31,15 @@ for (var i = 0; i < cities.length; i++) {
 }
 ```
 
-### Debug a Traversal
+{{< collapse >}}
+
+Yes. When two lists line up, the same `i` works for both. This prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`.
+
+{{</ collapse >}}
+
+### Why is my traversal skipping an item or showing `undefined`?
+{{< collapse >}}
+
 Check the first and last index.
 
 ![The list temps holds 81, 78, and 74 at indexes 0 to 2. Starting at i = 1 skips 81. With i <= temps.length, the loop goes on to index 3, which is undefined.](/images/traversal-bugs.svg)
@@ -34,7 +48,11 @@ Check the first and last index.
 - **`undefined` or `NaN` at the end:** the condition should be `<`, not `<=`.
 - **Wrong data:** open the Data tab to see what's in the table, and use `console.log` to see what's in your list.
 
-### On the AP Exam
+{{</ collapse >}}
+
+### What does a traversal look like on the AP exam?
+{{< collapse >}}
+
 `FOR EACH` traverses a list with no index. This displays every item in `temps`:
 
 ```text
@@ -43,6 +61,8 @@ FOR EACH temp IN temps
   DISPLAY(temp)
 }
 ```
+
+{{</ collapse >}}
 
 ## Assignment
 {{< path >}}
