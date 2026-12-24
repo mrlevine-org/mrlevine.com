@@ -1,0 +1,15 @@
+{{- /* Some of a game's levels as squares, with what its start screen says: dict "for" (the page they're on) "page" (the game's) "levels". Returns the squares
+and the rest apart. Its lessons are matched in RawContent, not Content: a lesson that asks for its own content while it renders never finishes. */ -}}
+{{- $page := .page }}{{ $game := $page.File.ContentBaseName }}{{ $levels := .levels }}{{ $for := .for -}}
+{{- $squares := "" }}{{ $found := "" -}}
+{{- range $level := $levels -}}
+  {{- $squares = printf `%s
+<button type="button" class="game-square" data-game="%s" data-level="%s" data-title="%s" aria-label="Play %s: %s" disabled><img src="%s" alt="" width="300" height="300"><span class="game-best"></span></button>` $squares $game . (humanize .) $page.Title (humanize .) (printf "games/%s/%s.svg" $game . | relURL) -}}
+  {{- range where site.RegularPages "Section" "courses" -}}
+    {{- if and (ne . $for) (strings.Contains .RawContent (printf `{{< game %q %q` $game $level)) }}{{ $found = printf `%s<a data-level="%s" href="%s">%s</a>` $found $level .RelPermalink .Title }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $start := printf `<template data-start="%s"><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p><a href="%s">How every game works</a></p></details></template>
+<noscript><p>Playing needs JavaScript.</p></noscript>
+<script type="module" src="%s"></script>` $game $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) ("how-to/games/" | relURL) (printf "games/%s/game.js" $game | relURL) -}}
+{{- return dict "squares" $squares "start" $start -}}

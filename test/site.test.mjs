@@ -104,9 +104,26 @@ test("Iteration's glossary page lists Loops Explore on a card with its course an
   assert.match(html, /Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4<\/div><a class=entry-link[^>]*href=\S*\/courses\/computer-science-principles\/loops-explore\//);
 });
 
-test("a unit page lists its lessons as cards with their days, and the last day of a page with endsUnit: true is a diamond (#690, #960)", () => {
+test("a unit page is a path of its lessons with their days, then its games and its words, each word linking the lessons that define it", () => {
   const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
-  assert.match(unit, /Loops Explore<\/h2>[\s\S]*?<footer class=entry-footer><a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a><\/footer>/);
+  const [, lessons, games, words] = unit.split(/<h2 id=(?:lessons|games|vocabulary)>/);
+  assert.match(lessons, /<li class=idea data-last=2027-01-04><h3><a href=\S*\/loops-explore\/>Loops Explore<\/a><\/h3><p class=dated-path-date>Mon, Jan 4<\/p>/);
+  assert.match(lessons, /Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1&nbsp;&nbsp;&ndash;&nbsp;&nbsp;Thu, Dec 10|Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1\s*–\s*Thu, Dec 10/);
+  assert.deepEqual([...games.matchAll(/class=game-square data-game=list-tracer data-level=(\w+)/g)].map((m) => m[1]), ["lists", "loops"]);
+  assert.match(words, /<strong>Iteration<\/strong><\/summary><p>[\s\S]*?<a href=\/glossary\/condition\/>condition<\/a>[\s\S]*?Found in <a href=\S*\/loops-explore\/>Loops Explore<\/a>/);
+});
+
+test("/units/ lists each course's units in teaching order, and each course links to its own", () => {
+  const units = readFileSync("public/units/index.html", "utf8");
+  const csp = units.slice(units.indexOf("<h2 id=computer-science-principles>"), units.indexOf("<h2 id=artificial-intelligence-foundations>"));
+  assert.deepEqual([...csp.matchAll(/<h3><a href=\S*\/units\/([a-z-]+)\/>/g)].map((m) => m[1]), ["digital-information", "the-internet", "intro-to-app-design", "variables-conditionals-and-functions", "data", "lists-loops-and-traversals"]);
+  for (const course of ["computer-science-principles", "artificial-intelligence-foundations", "computer-science-discoveries"]) {
+    assert.match(readFileSync(`public/courses/${course}/index.html`, "utf8"), new RegExp(`class=button href=/units/#${course}>Units`));
+    assert.match(units, new RegExp(`<h2 id=${course}>`));
+  }
+});
+
+test("the last day of a page with endsUnit: true is a diamond (#690, #960)", () => {
   const lesson = readFileSync("public/courses/computer-science-principles/lists-explore/index.html", "utf8");
   assert.equal((lesson.match(/unit-progress-dot is-joined"? href=\S*lists-make\/#day-\d/g) ?? []).length, 7, "a line joins Lists Make's 8 days");
   assert.equal((lesson.match(/unit-progress-dot is-test"? href=\S*lists-make\/#day-8/g) ?? []).length, 1, "only its last day is a diamond");

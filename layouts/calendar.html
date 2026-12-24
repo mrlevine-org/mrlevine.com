@@ -4,7 +4,10 @@
 	{{ partial "breadcrumbs.html" . }}
 	<div style="display: flex; align-items: start; gap: var(--card-gap); flex-direction: column;">
 		<h1>{{ .Title }}</h1>
-		<a href="#" id="today" hidden class="button" title="View Today">View Today</a>
+		<div class="page-links">
+			<a href="#" id="today" hidden class="button" title="View Today">View Today</a>
+			{{- if eq .Kind "section" }}<a class="button" href="{{ printf "units/#%s" .File.ContentBaseName | relURL }}">Units</a>{{ end }}
+		</div>
 	</div>
 </header>
 

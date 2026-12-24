@@ -8,18 +8,7 @@ Start; the game's script does the rest. */ -}}
 {{- range slice "how" "time" "levels" "works" }}{{ if not (index $page.Params .) }}{{ errorf "game: %s has no %s in its front matter" $game . }}{{ end }}{{ end -}}
 {{- $levels := $page.Params.levels -}}
 {{- with .Get 1 }}{{ if not (in $levels .) }}{{ errorf "game: %s has no level %q (%s)" $game . $.Position }}{{ end }}{{ $levels = slice . }}{{ end -}}
-{{- $squares := "" }}{{ $found := "" -}}
-{{- range $level := $levels -}}
-  {{- $squares = printf `%s
-<button type="button" class="game-square" data-game="%s" data-level="%s" data-title="%s" aria-label="Play %s: %s" disabled><img src="%s" alt="" width="300" height="300"><span class="game-best"></span></button>` $squares $game . (humanize .) $page.Title (humanize .) (printf "games/%s/%s.svg" $game . | relURL) -}}
-  {{- /* RawContent, not Content: a lesson that asks for its own content while it renders never finishes. */ -}}
-  {{- range where site.RegularPages "Section" "courses" -}}
-    {{- if and (ne . $.Page) (strings.Contains .RawContent (printf `{{< game %q %q` $game $level)) }}{{ $found = printf `%s<a data-level="%s" href="%s">%s</a>` $found $level .RelPermalink .Title }}{{ end -}}
-  {{- end -}}
-{{- end -}}
-{{- $start := printf `<template data-start="%s"><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p><a href="%s">How every game works</a></p></details></template>
-<noscript><p>Playing needs JavaScript.</p></noscript>
-<script type="module" src="%s"></script>` $game $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) ("how-to/games/" | relURL) (printf "games/%s/game.js" $game | relURL) -}}
+{{- $made := partial "game-squares.html" (dict "for" .Page "page" $page "levels" $levels) }}{{ $squares := $made.squares }}{{ $start := $made.start -}}
 {{- if and .Parent (eq .Parent.Name "path") -}}
   {{- $body := printf "<p>%s</p>%s\n%s" $page.Params.how $squares $start | safeHTML -}}
   {{- partial "step.html" (dict "page" .Page "place" "game" "time" (.Get "time" | default "~5 mins") "title" (printf "Play %s" (humanize (.Get 1))) "body" $body) -}}

@@ -1,0 +1,26 @@
+{{- /* /units/: each course's units in teaching order. A lesson's own unit is the last one it names. */ -}}
+{{- define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+  <div class="post-content md-content">
+    {{- range (site.GetPage "/courses").Sections.ByWeight }}
+    <h2 id="{{ .File.ContentBaseName }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- $rows := slice }}{{ $row := dict }}
+    {{- range .RegularPages.ByWeight }}
+      {{- $date := partial "lesson-date.html" . | default dict }}
+      {{- with .GetTerms "units" }}{{ with index (last 1 .) 0 }}
+        {{- if ne $row.href .RelPermalink }}
+          {{- with $row }}{{ $rows = $rows | append . }}{{ end }}
+          {{- $row = dict "href" .RelPermalink "title" .LinkTitle "first" $date.first "last" $date.last }}
+        {{- else }}{{ with $date.last }}{{ $row = merge $row (dict "last" .) }}{{ end }}{{ end }}
+      {{- end }}{{ end }}
+    {{- end }}
+    {{- with $row }}{{ $rows = $rows | append . }}{{ end }}
+    {{ partial "dated-path.html" $rows }}
+    {{- end }}
+  </div>
+</article>
+{{- end }}

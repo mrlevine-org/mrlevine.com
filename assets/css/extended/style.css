@@ -210,3 +210,17 @@ body:has(.footer-remix) .main .profile {
 /* An idea's answer, closed until tapped, like Standards (root ADR 0029). */
 .answer summary { margin: 0; padding: 4px 0; cursor: pointer; color: var(--secondary); }
 .md-content .answer > :last-child { margin-bottom: 0; }
+
+/* Buttons at the top of a course or unit page. */
+.page-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-header .page-links { margin-top: var(--content-gap); }
+
+/* A unit's lessons, or a course's units, as a path: done is gray, today's or the next is colored, the rest are hollow. */
+.post-content .dated-path > li { margin-bottom: 4px; }
+.dated-path > li.idea:not(:last-child)::after { bottom: -10px; }
+.post-content .dated-path h3, .post-content .dated-path p { margin: 0; }
+.dated-path .dated-path-date { color: var(--secondary); font-size: 16px; }
+.dated-path-text { display: none; }
+.dated-path [data-state="today"] .dated-path-text { display: block; }
+.path > li.idea[data-state="past"]::before { background: var(--secondary); border-color: var(--secondary); color: var(--theme); }
+.path > li.idea[data-state="today"]::before { background: var(--today-accent); border-color: var(--today-accent); color: var(--theme); }

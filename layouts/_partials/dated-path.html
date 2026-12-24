@@ -1,0 +1,18 @@
+{{- /* Lessons or units as a numbered path, done, next and upcoming: a list of (href, title, first, last, text). The one in progress, or else the next, shows its text. */ -}}
+{{- $fmt := site.Params.dateFormat | default ":date_long" -}}
+<ol class="path dated-path">
+{{- range . }}
+<li class="idea" data-last="{{ .last }}"><h3><a href="{{ .href }}">{{ .title }}</a></h3>
+{{- with .first }}<p class="dated-path-date">{{ (time.AsTime .) | time.Format $fmt }}{{ end }}{{ if and .last (ne .first .last) }}&nbsp;&nbsp;&ndash;&nbsp;&nbsp;{{ (time.AsTime .last) | time.Format $fmt }}{{ end }}{{ if .first }}</p>{{ end }}
+{{- with .text }}<p class="dated-path-text">{{ . }}</p>{{ end }}</li>
+{{- end }}
+</ol>
+<script>
+  (() => {
+    const today = new Date().toLocaleDateString("en-CA");
+    const rows = [...document.currentScript.previousElementSibling.children].filter((row) => row.dataset.last);
+    for (const row of rows) if (row.dataset.last < today) row.dataset.state = "past";
+    const next = rows.find((row) => !row.dataset.state);
+    if (next) next.dataset.state = "today";
+  })();
+</script>

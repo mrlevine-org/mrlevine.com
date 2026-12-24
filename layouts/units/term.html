@@ -1,0 +1,56 @@
+{{- /* A unit: its course's lessons, filtered down to it, as a path; then the games they use and the words they define. */ -}}
+{{- define "main" }}
+{{- $unit := . }}
+{{- $lessons := (where .Pages "Section" "courses").ByWeight }}
+{{- $words := (where .Pages "Section" "glossary").ByTitle }}
+{{- $games := slice }}
+{{- range $game := (where site.RegularPages "Section" "games").ByTitle }}
+  {{- $levels := slice }}
+  {{- range $level := $game.Params.levels }}
+    {{- range $lessons }}{{ if strings.Contains .RawContent (printf `{{< game %q %q` $game.File.ContentBaseName $level) }}{{ $levels = $levels | append $level }}{{ end }}{{ end }}
+  {{- end }}
+  {{- with $levels }}{{ $games = $games | append (partial "game-squares.html" (dict "for" $unit "page" $game "levels" (uniq .))) }}{{ end }}
+{{- end }}
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with $lessons }}{{ with (index . 0).Parent }}
+    <div class="post-meta"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+    {{- end }}{{ end }}
+    {{- if or $games $words }}
+    <div class="page-links">
+      {{- if $games }}<a class="button" href="#games">Games</a>{{ end }}
+      {{- if $words }}<a class="button" href="#vocabulary">Vocabulary</a>{{ end }}
+    </div>
+    {{- end }}
+  </header>
+  <div class="post-content md-content">
+    {{- with $lessons }}
+    <h2 id="lessons">Lessons</h2>
+    {{- $rows := slice }}
+    {{- range . }}
+      {{- $date := partial "lesson-date.html" . | default dict }}
+      {{- $rows = $rows | append (dict "href" .RelPermalink "title" .Title "first" $date.first "last" $date.last "text" (.Summary | plainify | htmlUnescape)) }}
+    {{- end }}
+    {{ partial "dated-path.html" $rows }}
+    {{- end }}
+    {{- with $games }}
+    <h2 id="games">Games</h2>
+    <div class="game-squares">{{ range . }}{{ .squares | safeHTML }}{{ end }}</div>
+    {{ range . }}{{ .start | safeHTML }}{{ end }}
+    {{- end }}
+    {{- with $words }}
+    <h2 id="vocabulary">Vocabulary</h2>
+    {{- range . }}
+    {{- $href := printf `href="%s"` .RelPermalink }}
+    <details class="answer"><summary><strong>{{ .Title }}</strong></summary>
+      <p>{{ .Params.summary | markdownify }}</p>
+      {{- $found := slice }}{{ range $lessons }}{{ if strings.Contains (string .Content) $href }}{{ $found = $found | append . }}{{ end }}{{ end }}
+      {{- with $found }}<p class="game-found">Found in {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>{{ end }}
+    </details>
+    {{- end }}
+    {{- end }}
+  </div>
+</article>
+{{- end }}
