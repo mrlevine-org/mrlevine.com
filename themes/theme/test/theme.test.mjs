@@ -48,14 +48,19 @@ test("the header's logo, home link and menu links are relative, so a site's prev
   assert.match(header, /<a href="?\/hello\/"?/, "the menu link is relative");
 });
 
-test("every code color in light mode has at least 4.5:1 contrast on the code box (#953)", () => {
+test("every code color has at least 4.5:1 contrast on the code box, in light and dark mode (#953, #970)", () => {
   const luminance = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const box = readFileSync("assets/css/core/theme-vars.css", "utf8").match(/--code-block-bg: rgb\((\d+), (\d+), (\d+)\)/).slice(1).map(Number);
-  const light = readFileSync("assets/css/includes/chroma-styles.css", "utf8").match(/:root \{([^}]+)\}/)[1];
-  const colors = [...light.matchAll(/--code-(?!hl|diff)([a-z]+): #(..)(..)(..);/g)];
-  assert.equal(colors.length, 12);
-  for (const [, name, ...hex] of colors) {
-    const ratio = (luminance(box) + 0.05) / (luminance(hex.map((h) => parseInt(h, 16))) + 0.05);
-    assert.ok(ratio >= 4.5, `${name} is ${ratio.toFixed(2)}`);
-  }
+  const boxes = [...readFileSync("assets/css/core/theme-vars.css", "utf8").matchAll(/--code-block-bg: rgb\((\d+), (\d+), (\d+)\)/g)].map(([, ...rgb]) => luminance(rgb.map(Number)));
+  const palettes = readFileSync("assets/css/includes/chroma-styles.css", "utf8").match(/:root[^{]*\{[^}]+\}/g);
+  assert.equal(boxes.length, 2);
+  assert.equal(palettes.length, 2);
+  palettes.forEach((palette, i) => {
+    const colors = [...palette.matchAll(/--code-(?!hl|diff)([a-z]+): #(..)(..)(..);/g)];
+    assert.equal(colors.length, 12);
+    for (const [, name, ...hex] of colors) {
+      const [dark, light] = [boxes[i], luminance(hex.map((h) => parseInt(h, 16)))].sort((a, b) => a - b);
+      const ratio = (light + 0.05) / (dark + 0.05);
+      assert.ok(ratio >= 4.5, `${["light", "dark"][i]} ${name} is ${ratio.toFixed(2)}`);
+    }
+  });
 });

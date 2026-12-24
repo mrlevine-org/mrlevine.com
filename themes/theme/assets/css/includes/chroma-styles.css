@@ -1,5 +1,6 @@
-/* Code colors: one list of rules with two palettes. Dark is Catppuccin Macchiato. Light is Catppuccin Latte with
-   its pale colors darkened, so each is 4.5:1 or better on the light --code-block-bg (#953). */
+/* Code colors: one list of rules with two palettes. Dark is Catppuccin Macchiato, with lighter
+   comments and line numbers (#970). Light is Catppuccin Latte with its pale colors darkened (#953). Each color is
+   4.5:1 or better on its --code-block-bg. */
 :root {
     --code-text: #4c4f69;
     --code-red: #d20f39;
@@ -18,7 +19,7 @@
 }
 
 :root[data-theme="dark"] {
-    --code-text: rgb(213, 213, 214);
+    --code-text: #d5d5d6;
     --code-red: #ed8796;
     --code-orange: #f5a97f;
     --code-yellow: #eed49f;
@@ -28,8 +29,8 @@
     --code-blue: #8aadf4;
     --code-purple: #c6a0f6;
     --code-rose: #f4dbd6;
-    --code-comment: #6e738d;
-    --code-number: #8087a2;
+    --code-comment: #939ab7;
+    --code-number: #939ab7;
     --code-hl: #474733;
     --code-diff: #363a4f;
 }
