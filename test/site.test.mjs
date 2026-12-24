@@ -323,6 +323,21 @@ test("Traversals Practice asks 4 questions, each with a closed answer, and the c
   assert.ok(ideas[1].indexOf("cities") < ideas[1].indexOf("<details"));
 });
 
+test("an idea is only its question, something to look at, and its answer: no other text (#974)", () => {
+  const course = "content/courses";
+  const lessons = readdirSync(course, { recursive: true }).filter((file) => file.endsWith(".md")).map((file) => [file, readFileSync(join(course, file), "utf8")]).filter(([, text]) => text.includes("{{< goal >}}"));
+  assert.ok(lessons.length > 0);
+  for (const [file, text] of lessons) {
+    const ideas = text.split(/^## Lesson$/m)[1].split(/^## Assignment$/m)[0].split(/^### /m).slice(1);
+    for (const idea of ideas) {
+      const [question, ...rest] = idea.split("\n");
+      const other = rest.join("\n").replace(/^{{< collapse >}}[\s\S]*?^{{<\/ collapse >}}$/m, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/^!\[.*\]\(.*\)$|^{{< video .*>}}$|^\|.*\|$/gm, "").trim();
+      assert.match(question, /\?$/, `${file}: "${question}" is a question`);
+      assert.equal(other, "", `${file}: "${question}" has other text`);
+    }
+  }
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");

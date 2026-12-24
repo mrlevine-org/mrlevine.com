@@ -20,9 +20,7 @@ Ask what you want at the end:
 
 {{</ collapse >}}
 
-### Can one loop traverse two lists?
-What do you think this prints?
-
+### What happens when one loop traverses two lists?
 ```js {linenos=table}
 var cities = ["Miami", "Tampa", "Ocala"];
 var temps = [81, 78, 74];
@@ -33,7 +31,7 @@ for (var i = 0; i < cities.length; i++) {
 
 {{< collapse >}}
 
-Yes. When two lists line up, the same `i` works for both. This prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`.
+It prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`. The lists line up, so the same `i` works for both.
 
 {{</ collapse >}}
 
