@@ -224,3 +224,18 @@ body:has(.footer-remix) .main .profile {
 .dated-path [data-state="today"] .dated-path-text { display: block; }
 .path > li.idea[data-state="past"]::before { background: var(--secondary); border-color: var(--secondary); color: var(--theme); }
 .path > li.idea[data-state="today"]::before { background: var(--today-accent); border-color: var(--today-accent); color: var(--theme); }
+
+/* Going to another page of the site: the page fades out, then the next one fades in, and the header stays put (Safari 18.2, Chrome 126).
+   Elsewhere, or with reduced motion, pages load as usual. */
+html { scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: header; }
+  ::view-transition { background: var(--theme); }
+  ::view-transition-old(root) { animation: 120ms ease-in both page-out; }
+  ::view-transition-new(root) { animation: 320ms 90ms cubic-bezier(.2, 0, 0, 1) both page-in; }
+  ::view-transition-group(header) { animation-duration: 200ms; }
+  .game-best[data-next] { animation: 300ms ease-out page-in; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }

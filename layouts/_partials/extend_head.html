@@ -1,0 +1,20 @@
+{{- /* Links open at once: a page is fetched when its link is within a screen of view, so it's ready before a tap (as long as the site lets
+       browsers keep a page, heyyy #1001). Chrome also builds the page when its link is pressed or hovered. Not when the reader asks to save data. */ -}}
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}]}, "eagerness": "moderate"}]}
+</script>
+<script type="module">
+  if (!navigator.connection?.saveData) {
+    const done = new Set([location.pathname]);
+    const near = new IntersectionObserver((links) => {
+      for (const { isIntersecting, target } of links) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        if (done.has(target.pathname)) continue;
+        done.add(target.pathname);
+        fetch(target.pathname, { priority: "low" }).catch(() => {});
+      }
+    }, { rootMargin: "100% 0px" });
+    for (const link of document.querySelectorAll("a[href]")) if (link.origin === location.origin) near.observe(link);
+  }
+</script>
