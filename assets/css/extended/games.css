@@ -81,8 +81,8 @@
 .game-clock, .game-score { font-variant-numeric: tabular-nums; }
 .game-body { max-width: var(--main-width); margin: 0 auto; padding: 16px; }
 .game-body pre {
-  background: var(--code-block-bg);
-  color: rgb(230, 230, 230);
+  background: var(--code-bg);
+  color: var(--primary);
   border-radius: var(--radius);
   padding: 12px;
   white-space: pre-wrap;
