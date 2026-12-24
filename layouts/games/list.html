@@ -1,0 +1,12 @@
+{{- /* /games/: a square per game, only its picture, static/games/<game>/cover.svg. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="game-squares">
+  {{- range .RegularPages.ByTitle }}
+  <a class="game-square" href="{{ .RelPermalink }}" aria-label="{{ .Title }}"><img src="{{ printf "games/%s/cover.svg" .File.ContentBaseName | relURL }}" alt="" width="300" height="300"></a>
+  {{- end }}
+</div>
+{{- end }}

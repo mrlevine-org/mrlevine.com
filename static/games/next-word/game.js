@@ -1,7 +1,7 @@
 // Next Word's play (classroom ADR 0010): 7 sentence starts, 15 seconds each. The player picks which of 4 words comes
 // next; the AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then
 // the AI's real odds on the 4 (choices.json) show as bars, the player's marked.
-// Every card on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
+// Every square on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el, result } from "../classroom.js";
 import { nextWord } from "../grades.js";
 
@@ -47,7 +47,7 @@ const bars = (choices, mine) =>
   );
 
 function play(card, level) {
-  const title = card.querySelector("h3").textContent.replace(/^Next Word: /, "");
+  const { title } = card.dataset;
   const dialog = el("dialog", { className: "game-screen" });
   dialog.setAttribute("aria-label", `Next Word: ${title}`);
   const clock = el("span", { className: "game-clock" });
@@ -173,7 +173,7 @@ function play(card, level) {
 
   quit.addEventListener("click", () => (body.querySelector(".game-result") ? dialog.close() : finish()));
   dialog.addEventListener("cancel", (e) => {
-    if (!body.querySelector(".game-result")) e.preventDefault(), finish();
+    if (!dialog.matches(".is-ready, .is-over")) e.preventDefault(), finish();
   });
   dialog.addEventListener("keydown", (e) => {
     const n = Number(e.key);
@@ -182,18 +182,16 @@ function play(card, level) {
   dialog.addEventListener("close", () => {
     clearInterval(ticking);
     dialog.remove();
-    card.querySelector(".game-play").focus();
+    card.focus();
   });
 
-  dialog.showModal();
-  start();
+  games.open(card, dialog, start);
 }
 
 for (const card of cards()) {
   const level = card.dataset.level;
   if (!levels[level]) continue;
-  const button = card.querySelector(".game-play");
-  button.disabled = false;
-  button.addEventListener("click", () => play(card, level));
+  card.disabled = false;
+  card.addEventListener("click", () => play(card, level));
 }
 await games.start();

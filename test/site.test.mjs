@@ -175,35 +175,34 @@ test("a remix (another title) credits mrlevine.com in its footer and lessons; hi
 });
 
 // Games (classroom ADR 0006, #834).
-test("/games/ lists List Tracer, whose page has the lists level's card and its script", () => {
+test("/games/ lists List Tracer, whose page has a square per level and its script", () => {
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/list-tracer\//);
   const html = readFileSync("public/games/list-tracer/index.html", "utf8");
-  assert.match(html, /class=game-card data-game=list-tracer data-level=lists/);
-  assert.match(html, /class=game-card data-game=list-tracer data-level=loops/);
-  assert.match(html, /<button type=button class=game-play disabled>Play<\/button>/);
+  assert.match(html, /class=game-square data-game=list-tracer data-level=lists/);
+  assert.match(html, /class=game-square data-game=list-tracer data-level=loops/);
+  assert.match(html, /aria-label="Play List Tracer: Lists" disabled><img src=\/games\/list-tracer\/lists\.svg alt /);
   assert.match(html, /<script type=module src=\/games\/list-tracer\/game\.js>/);
   for (const file of ["game.js", "questions.js"]) assert.ok(existsSync(`public/games/list-tracer/${file}`), file);
   for (const file of ["classroom.js", "grades.js"]) assert.ok(existsSync(`public/games/${file}`), file);
   assert.match(readFileSync("public/index.html", "utf8"), /href=\S*\/games\/[^>]*>(<span>)?Games/, "the menu has Games");
 });
 
-test("Loops Explore has the lists card, and List Tracer's page lists it on a card with its day (#844)", () => {
-  assert.match(readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=lists/);
-  const html = readFileSync("public/games/list-tracer/index.html", "utf8");
-  assert.match(html, /<h2>Lessons<\/h2>[\s\S]*Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4/);
-});
-
-test("Loops Investigate has the loops card, and List Tracer's page lists both lessons by their days (#846)", () => {
-  assert.match(readFileSync("public/courses/computer-science-principles/loops-investigate/index.html", "utf8"), /class=game-card data-game=list-tracer data-level=loops/);
-  const html = readFileSync("public/games/list-tracer/index.html", "utf8");
-  assert.match(html, /Loops Explore<\/h3>[\s\S]*Loops Investigate<\/h3>/);
+test("a lesson has its level's square, and each level's start screen links the other lessons that use it (#844, #846)", () => {
+  const found = (page) => readFileSync(`public/${page}/index.html`, "utf8").match(/<p class=game-found>Found in ?(.*?)<\/p>/)[1];
+  const all = found("games/list-tracer");
+  for (const [level, lesson] of [["lists", "loops-explore"], ["loops", "loops-investigate"]]) {
+    const page = `courses/computer-science-principles/${lesson}`;
+    assert.match(readFileSync(`public/${page}/index.html`, "utf8"), new RegExp(`class=game-square data-game=list-tracer data-level=${level} `));
+    assert.match(all, new RegExp(`<a data-level=${level} href=/${page}/>`));
+    assert.doesNotMatch(found(page), new RegExp(lesson), "a lesson doesn't link itself");
+  }
 });
 
 // A lesson's assignment as a path (root ADR 0023, #850).
 test("Loops Explore's assignment is a path of 4 steps, each with its place and time, and the places' how-to pages exist", () => {
   const html = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
   const path = html.slice(html.indexOf("<ol class=path>"), html.indexOf("</ol></div>", html.indexOf("<ol class=path>")));
-  const steps = path.split("<li class=step>").slice(1);
+  const steps = path.split(/<li class="?step[^>]*>/).slice(1);
   assert.equal(steps.length, 4);
   for (const step of steps) {
     assert.match(step, /class="step-place is-(game|journal|code)"/);
@@ -211,7 +210,7 @@ test("Loops Explore's assignment is a path of 4 steps, each with its place and t
   }
   assert.match(steps[1], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
   assert.match(steps[3], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
-  for (const page of ["how-to/unit-journal", "how-to/code-org"]) assert.ok(existsSync(`public/${page}/index.html`), page);
+  for (const page of ["how-to/unit-journal", "how-to/code-org", "how-to/games"]) assert.ok(existsSync(`public/${page}/index.html`), page);
   assert.match(path, /href=\/how-to\/code-org\//);
 });
 
@@ -271,8 +270,8 @@ test("a step in two places shows one split badge, and each place's badge links t
 test("/games/ lists Next Word, whose page has a card for each level and its script", () => {
   assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/next-word\//);
   const html = readFileSync("public/games/next-word/index.html", "utf8");
-  for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-card data-game=next-word data-level=${level}`));
-  assert.match(html, /<ul class=game-chips><li>7 × 15 s<\/li><li>600 points = 100%<\/li><\/ul>/);
+  for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-square data-game=next-word data-level=${level}`));
+  assert.match(html, /<template data-start=next-word><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });
@@ -295,7 +294,7 @@ test("Next Word's sentences each have 4 different choices, likeliest first, thei
 // Next Word in the AI course (classroom ADR 0009, #864).
 test("The AI's Brain holds Next Word's two levels, little context first", () => {
   const html = readFileSync("public/courses/artificial-intelligence-foundations/the-ais-brain/index.html", "utf8");
-  const cards = [...html.matchAll(/class=game-card data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
+  const cards = [...html.matchAll(/class=game-square data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
   assert.deepEqual(cards, ["little-context", "lots-of-context"]);
 });
 
@@ -346,6 +345,17 @@ test("the calendars link each day of a lesson that takes several, and a one-day 
   }
 });
 
+test("a game's squares are only pictures: each has its file and a name for screen readers", () => {
+  const pages = readdirSync("public", { recursive: true }).filter((file) => file.endsWith("index.html")).map((file) => readFileSync(join("public", file), "utf8"));
+  const squares = pages.flatMap((html) => html.match(/<(a|button)[^>]*class=game-square[\s\S]*?<\/\1>/g) ?? []);
+  assert.ok(squares.length >= 10, `${squares.length} squares`);
+  for (const square of squares) {
+    assert.match(square, /aria-label=("[^"]+"|\w+)/);
+    assert.ok(existsSync(join("public", square.match(/<img src=(\S+\.svg)/)[1])), square);
+    assert.equal(square.replace(/<[^>]*>/g, "").trim(), "", "no words");
+  }
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
@@ -361,6 +371,6 @@ test("Traversals Practice's ideas are a path of 4, before the assignment's, and 
   assert.equal((lesson.match(/<li class=idea><h3 /g) ?? []).length, 4);
   assert.equal((lesson.match(/<ol class=path>/g) ?? []).length, 1);
   assert.match(lesson, /on the AP exam\?[\s\S]*<\/ol>/);
-  assert.match(html.slice(html.indexOf("id=assignment>")), /<ol class=path>\s*<li class=step>/);
+  assert.match(html.slice(html.indexOf("id=assignment>")), /<ol class=path>\s*<li class="?step[^>]*>/);
   assert.doesNotMatch(read("binary-numbers"), /class=idea/);
 });

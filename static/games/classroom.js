@@ -15,16 +15,22 @@ export const result = (grade, good, tip) => [
   el("p", { className: good ? "game-good" : "game-tip" }, good ? "Good play" : tip),
 ];
 
+// Whether the player last tapped or typed, so a square's outline shows only for a keyboard (games.css).
+addEventListener("pointerdown", () => (document.documentElement.dataset.tapped = ""), true);
+addEventListener("keydown", () => delete document.documentElement.dataset.tapped, true);
+
 async function api(path, body) {
   const res = await fetch(`/api/${path}`, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 
-// game: its slug. Cards are the page's [data-game] sections.
+// game: its slug. Cards are the page's squares for it ([data-game]), one per level.
 export function classroom(game) {
   let account = { available: false, player: null, levels: {} };
   const PENDING = `game:${game}:pending`; // a play finished signed out, saved once its player signs in
   const cards = () => document.querySelectorAll(`[data-game="${game}"]`);
+  let ready = null; // the open start screen's grade and who lines
+  let note = ""; // what happened to a play finished before signing in
 
   // Signed out, a level's plays are kept on this device.
   const store = (level) => `game:${game}:${level}:plays`;
@@ -66,19 +72,52 @@ export function classroom(game) {
     return b;
   };
 
-  // The card's grade, and who is signed in.
+  // The square's grade, for screen readers too.
   function render(card) {
     const mine = levelGrade(card.dataset.level);
-    card.querySelector(".game-best").textContent = mine ? `Your grade${account.player ? "" : " on this device"}: ${mine.grade}%. ${why(mine)}` : "No grade yet.";
-    const who = card.querySelector(".game-who");
-    if (!account.available) return who.replaceChildren();
-    if (account.player) {
-      const out = el("button", { type: "button", className: "game-link", textContent: "Sign out" });
-      out.addEventListener("click", signOut);
-      return who.replaceChildren(el("span", {}, `Signed in as ${account.player.name}. `), out);
-    }
-    who.replaceChildren(signInButton("Sign in with Google to save plays"));
+    card.querySelector(".game-best").textContent = mine?.grade ? `${mine.grade}%` : "";
+    card.dataset.label ??= card.getAttribute("aria-label");
+    card.setAttribute("aria-label", card.dataset.label + (mine ? `. Your grade: ${mine.grade}%` : ""));
+    if (ready?.card === card) renderReady();
   }
+
+  // The start screen's grade, and who is signed in.
+  function renderReady() {
+    const mine = levelGrade(ready.card.dataset.level);
+    ready.grade.textContent = mine ? `Your grade: ${mine.grade}%` : "";
+    if (!account.available) return ready.who.replaceChildren();
+    if (!account.player) return ready.who.replaceChildren(signInButton("Sign in with Google"));
+    const out = el("button", { type: "button", className: "game-link", textContent: "Sign out" });
+    out.addEventListener("click", signOut);
+    ready.who.replaceChildren(`${account.player.name} · `, out, note && ` · Last play: ${note}`);
+  }
+
+  // Fills a play's dialog with the start screen: the level's picture and name, how to play, and Start. No clock runs yet.
+  function open(card, dialog, start) {
+    const about = document.querySelector(`template[data-start="${game}"]`).content.cloneNode(true);
+    const [how, time, found, works] = about.children;
+    for (const lesson of found.querySelectorAll("a")) if (lesson.dataset.level !== card.dataset.level) lesson.remove();
+    const begin = el("button", { type: "button", className: "game-play", textContent: "Start" });
+    const close = el("button", { type: "button", className: "game-close", textContent: "×" });
+    close.setAttribute("aria-label", "Close");
+    close.addEventListener("click", () => dialog.close());
+    begin.addEventListener("click", () => {
+      ready = null;
+      dialog.classList.remove("is-ready");
+      start();
+    });
+    ready = { card, grade: el("span"), who: el("p", { className: "game-who" }) };
+    const facts = el("p", { className: "game-facts" }, el("span", {}, time.textContent), ready.grade);
+    dialog.classList.add("is-ready");
+    dialog.querySelector(".game-body").replaceChildren(
+      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), el("h2", { textContent: card.dataset.title }), how, begin, facts, ready.who, found.querySelector("a") && found, works, close),
+    );
+    renderReady();
+    dialog.addEventListener("close", () => (ready = null));
+    dialog.showModal();
+    begin.focus();
+  }
+
   const renderAll = () => cards().forEach(render);
 
   // Saves a play; answers what to tell the player.
@@ -128,9 +167,8 @@ export function classroom(game) {
     return [mine, saving];
   }
 
-  // Adds each card's who line, asks classroom who is signed in, then saves a play finished before signing in.
+  // Asks classroom who is signed in, then saves a play finished before signing in.
   async function start() {
-    for (const card of cards()) card.querySelector(".game-best").after(el("p", { className: "game-who" }));
     renderAll();
     try {
       const { body } = await api(`plays?game=${game}`);
@@ -145,10 +183,9 @@ export function classroom(game) {
     sessionStorage.removeItem(PENDING);
     const { at, ...play } = pending;
     if (Date.now() - at >= 30 * 60_000) return;
-    const said = await save(play);
-    const card = [...cards()].find((c) => c.dataset.level === play.level);
-    card?.querySelector(".game-who").append(el("span", {}, ` Your play from before signing in: ${said}`));
+    note = await save(play);
+    renderAll();
   }
 
-  return { cards, render, finish, start };
+  return { cards, render, open, finish, start };
 }

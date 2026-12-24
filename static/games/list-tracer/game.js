@@ -1,5 +1,5 @@
-// List Tracer's play (classroom ADR 0006): Play fills the screen for 2 minutes, then the card shows the result.
-// Every card on the page with data-game="list-tracer" gets one. Signed-in players' plays save to classroom (../classroom.js).
+// List Tracer's play (classroom ADR 0006): a square opens the start screen, Start runs 2 minutes, then the square shows the grade.
+// Every square on the page with data-game="list-tracer" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, el, result } from "../classroom.js";
 import { listTracer } from "../grades.js";
 import { item, LEVELS, show } from "./questions.js";
@@ -128,18 +128,16 @@ function play(card, level) {
   dialog.addEventListener("close", () => {
     clearInterval(timer);
     dialog.remove();
-    card.querySelector(".game-play").focus();
+    card.focus();
   });
 
-  dialog.showModal();
-  start();
+  games.open(card, dialog, start);
 }
 
 for (const card of cards()) {
   const level = card.dataset.level;
   if (!LEVELS[level]) continue;
-  const button = card.querySelector(".game-play");
-  button.disabled = false;
-  button.addEventListener("click", () => play(card, level));
+  card.disabled = false;
+  card.addEventListener("click", () => play(card, level));
 }
 await games.start();

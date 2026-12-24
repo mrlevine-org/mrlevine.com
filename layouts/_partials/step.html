@@ -1,6 +1,6 @@
 {{- /* One step of a lesson's path (root ADR 0023, 0024): dict "page" "place" ("game", "journal", "code", or two) "time" "title" "body" (HTML). */ -}}
 {{- $places := dict
-  "game" (dict "name" "Game" "how" "")
+  "game" (dict "name" "Game" "how" "how-to/games/")
   "journal" (dict "name" "Unit Journal" "how" "how-to/unit-journal/")
   "code" (dict "name" "Code.org" "how" "how-to/code-org/") -}}
 {{- if not .time }}{{ errorf "step: every step has a time, like time=\"~5 mins\" (%s)" .page.File.Path }}{{ end -}}
