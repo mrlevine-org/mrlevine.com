@@ -8,7 +8,7 @@
 		{{- .content -}}
 	</div>
 	{{- if $p -}}
-		<a class="entry-link" style="border: var(--entry-link-width, 1px) solid var(--entry-link-border, var(--tertiary))" aria-label="post link to {{ $p.Title | plainify }}" href="{{ $p.Permalink }}"></a>
+		<a class="entry-link" style="border: var(--entry-link-width, 1px) solid var(--entry-link-border, var(--tertiary))" aria-label="post link to {{ $p.Title | plainify }}" href="{{ $p.Permalink }}{{ with .day }}#day-{{ . }}{{ end }}"></a>
 	{{- else -}}
 		<div class="entry-link"></div>
 	{{- end -}}

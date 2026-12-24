@@ -338,6 +338,14 @@ test("an idea is only its question, something to look at, and its answer: no oth
   }
 });
 
+test("the calendars link each day of a lesson that takes several, and a one-day lesson has no day (#976)", () => {
+  for (const page of ["courses/computer-science-principles", "calendar"]) {
+    const html = readFileSync(`public/${page}/index.html`, "utf8");
+    for (let day = 1; day <= 8; day++) assert.match(html, new RegExp(`computer-science-principles/lists-make/#day-${day}\\b`), `${page}, day ${day}`);
+    assert.doesNotMatch(html, /loops-explore\/#day/);
+  }
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");

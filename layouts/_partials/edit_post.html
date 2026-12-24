@@ -75,9 +75,17 @@
       if (next > 0 || (next === 0 && el.dataset.prev < today)) dots[next].dataset.state = "today";
       // The ring is on one day of this lesson: the one tapped, or else today, or else the first (#960).
       const here = dots.filter((dot) => dot.pathname === location.pathname);
+      const date = el.parentElement.querySelector('[title="View in Calendar"]');
+      const title = document.querySelector(".post-title").firstChild;
+      const name = title.data.trimEnd();
       const ring = () => {
         const day = here.find((dot) => dot.hash && dot.hash === location.hash) ?? here.find((dot) => dot.dataset.state === "today") ?? here[0];
         here.forEach((dot) => dot.classList.toggle("is-here", dot === day));
+        // A lesson of several days shows that day in its title and date. Without this script, it shows all its dates.
+        if (here.length < 2) return;
+        title.data = `${name} (Day ${here.indexOf(day) + 1})`;
+        date.textContent = day.title.split(" · ").pop();
+        date.hash = day.dataset.date;
       };
       ring();
       addEventListener("hashchange", ring);
