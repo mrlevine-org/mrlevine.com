@@ -104,11 +104,14 @@ test("Iteration's glossary page lists Loops Explore on a card with its course an
   assert.match(html, /Loops Explore<\/h3><div class=entry-content[^>]*>AP Computer Science Principles · Mon, Jan 4<\/div><a class=entry-link[^>]*href=\S*\/courses\/computer-science-principles\/loops-explore\//);
 });
 
-test("a unit page lists its lessons as cards with their days, and a page with endsUnit: true gets a 📝 dot (#690)", () => {
+test("a unit page lists its lessons as cards with their days, and the last day of a page with endsUnit: true is a diamond (#690, #960)", () => {
   const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
   assert.match(unit, /Loops Explore<\/h2>[\s\S]*?<footer class=entry-footer><a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a><\/footer>/);
   const lesson = readFileSync("public/courses/computer-science-principles/lists-explore/index.html", "utf8");
-  assert.equal((lesson.match(/unit-progress-dot is-test"? href=\S*lists-make\//g) ?? []).length, 8, "Lists Make ends the unit, one 📝 per day");
+  assert.equal((lesson.match(/unit-progress-dot is-joined"? href=\S*lists-make\/#day-\d/g) ?? []).length, 7, "a line joins Lists Make's 8 days");
+  assert.equal((lesson.match(/unit-progress-dot is-test"? href=\S*lists-make\/#day-8/g) ?? []).length, 1, "only its last day is a diamond");
+  const make = readFileSync("public/courses/computer-science-principles/lists-make/index.html", "utf8");
+  assert.equal((make.match(/<a class="?unit-progress-dot[^>]*is-here/g) ?? []).length, 1, "the ring is on one day, never all 8");
 });
 
 test("a lesson's header has its class day, unit, QR button and the unit's dots; Prev and Next stay in its course (#687)", () => {

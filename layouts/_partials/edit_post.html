@@ -58,9 +58,7 @@
     {{- range $k := seq $n }}
       {{- $when := index $days (add (index $at (index $dates $p.RelPermalink)) (sub $k 1)) }}
       {{- $title := printf "%s%s · %s" ($p.Title | plainify) (cond (gt $n 1) (printf " (Day %d)" $k) "") ((time.AsTime $when) | time.Format $fmt) }}
-    <a class="unit-progress-dot{{ if $isTest }} is-test{{ end }}{{ if eq $p $lesson }} is-here{{ end }}" href="{{ $p.RelPermalink }}" data-date="{{ $when }}" title="{{ $title }}" aria-label="{{ $title }}">
-      {{- if $isTest }}<span>{{ ":memo:" | emojify }}</span>{{ end -}}
-    </a>
+    <a class="unit-progress-dot{{ if lt $k $n }} is-joined{{ end }}{{ if and $isTest (eq $k $n) }} is-test{{ end }}{{ if and (eq $p $lesson) (eq $k 1) }} is-here{{ end }}" href="{{ $p.RelPermalink }}{{ if gt $n 1 }}#day-{{ $k }}{{ end }}" data-date="{{ $when }}" title="{{ $title }}" aria-label="{{ $title }}"></a>
     {{- end }}
   {{- end }}
   </div>
@@ -75,6 +73,14 @@
       });
       const next = dots.findIndex((dot) => dot.dataset.date >= today);
       if (next > 0 || (next === 0 && el.dataset.prev < today)) dots[next].dataset.state = "today";
+      // The ring is on one day of this lesson: the one tapped, or else today, or else the first (#960).
+      const here = dots.filter((dot) => dot.pathname === location.pathname);
+      const ring = () => {
+        const day = here.find((dot) => dot.hash && dot.hash === location.hash) ?? here.find((dot) => dot.dataset.state === "today") ?? here[0];
+        here.forEach((dot) => dot.classList.toggle("is-here", dot === day));
+      };
+      ring();
+      addEventListener("hashchange", ring);
     })();
   </script>
   {{- end }}

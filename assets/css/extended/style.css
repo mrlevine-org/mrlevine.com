@@ -180,17 +180,20 @@ body:has(.footer-remix) .main .profile {
   outline-offset: 2px;
 }
 
-.unit-progress-dot.is-test {
-  width: auto;
-  height: auto;
-  border: none;
-  border-radius: var(--radius);
-  background: none;
-  line-height: 1;
+/* A line joins a lesson's days, and a diamond is a test, or the last day of a lesson that ends a unit (#960). */
+.unit-progress-dot.is-joined::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(100% + 2px);
+  width: 8px;
+  height: 2px;
+  background: var(--secondary);
 }
 
-.unit-progress-dot.is-test[data-state="past"] > span {
-  opacity: 0.6;
+.unit-progress-dot.is-test {
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 /* A lesson's goal and standards (root ADR 0028). */
