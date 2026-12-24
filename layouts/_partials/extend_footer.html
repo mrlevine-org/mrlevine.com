@@ -3,28 +3,37 @@
 {{- if ne site.Title "Mr. Levine" }}
 <div class="footer footer-remix" id="remix">Remix of <a href="https://www.mrlevine.com/">mrlevine.com</a></div>
 {{- end }}
-{{- /* On the home page, today's (or the next) class day from the calendar replaces the course buttons, as on the old site. */ -}}
+{{- /* On the home page, today's (or the next) class day replaces the course buttons, as on the old site. The next 60 class days are in the page,
+       so it's there when the page first shows. A site not rebuilt for longer shows the course buttons. */ -}}
 {{ if .IsHome }}
+{{- $days := dict }}{{ $order := slice }}
+{{- range sort (partial "calendar-items.html" (site.GetPage "/courses").Sections) "sortKey" "asc" }}
+  {{- $day := .date.Format "2006-01-02" }}
+  {{- if ge $day (now.Format "2006-01-02") }}
+    {{- $days = merge $days (dict $day (index $days $day | default slice | append .)) }}
+    {{- if .page }}{{ $order = $order | append $day }}{{ end }}
+  {{- end }}
+{{- end }}
+<template id="home-days">
+{{- range first 60 (uniq $order) }}{{ $items := index $days . }}
+<div class="archive-month home-today" data-day="{{ . }}" style="padding: var(--card-gap) 0">
+	<h3 class="archive-month-header" style="margin: 0 0 var(--card-gap) 0"><a class="archive-header-link" href="{{ printf "calendar/#%s" . | relURL }}">{{ (index $items 0).date.Format "Mon 2" }}</a></h3>
+	<div class="archive-posts" style="display: flex; flex-direction: column; gap: var(--card-gap)">
+	{{- range $items }}
+	{{- $content := "" }}{{ with .page }}{{ $content = .Parent.Title }}{{ end }}{{ with .event }}{{ $content = .type }}{{ end }}
+	{{ partial "lesson-card.html" (dict "page" .page "event" .event "day" (cond (eq .isMultiDay true) .day false) "suffix" (cond (eq .isMultiDay true) (printf " (Day %v)" .day) "") "content" $content) }}
+	{{- end }}
+	</div>
+</div>
+{{- end }}
+</template>
 <script>
-	document.addEventListener("DOMContentLoaded", async () => {
-		const buttons = document.querySelector(".profile .buttons");
-		const calendarUrl = "{{ "calendar/" | relURL }}";
-		try {
-			const res = await fetch(calendarUrl);
-			const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-			const d = new Date();
-			const todayId = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-			const days = [...doc.querySelectorAll(".archive-month")].filter((day) => day.querySelector(".archive-month-header"));
-			const highlight = days.find((day) => day.id.replace("mon-", "") >= todayId && day.querySelector("a.entry-link"));
-			if (!highlight) return;
-			const id = highlight.id.replace("mon-", "");
-			highlight.removeAttribute("id");
-			highlight.classList.add("home-today", id === todayId ? "is-today" : "is-next");
-			highlight.querySelector(".archive-header-link").href = `${calendarUrl}#${id}`;
-			buttons.replaceWith(highlight);
-		} catch {
-			// Keep the course buttons if the calendar can't be loaded
-		}
-	});
+	(() => {
+		const today = new Date().toLocaleDateString("en-CA");
+		const day = [...document.getElementById("home-days").content.children].find((day) => day.dataset.day >= today);
+		if (!day) return;
+		day.classList.add(day.dataset.day === today ? "is-today" : "is-next");
+		document.querySelector(".profile .buttons").replaceWith(day);
+	})();
 </script>
 {{ end }}

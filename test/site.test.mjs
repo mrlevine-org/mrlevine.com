@@ -374,6 +374,14 @@ test("a game's squares are only pictures: each has its file and a name for scree
   }
 });
 
+test("the home page holds its next class days, so nothing loads or moves after it shows (#1004)", () => {
+  const html = readFileSync("public/index.html", "utf8");
+  const days = [...html.matchAll(/class="archive-month home-today" data-day=([\d-]+)/g)].map((m) => m[1]);
+  assert.ok(days.length > 0 && days.length <= 60, `${days.length} days`);
+  assert.deepEqual(days, [...days].sort());
+  for (const page of ["index.html", "calendar/index.html"]) assert.doesNotMatch(readFileSync(`public/${page}`, "utf8"), /DOMContentLoaded/, page);
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");

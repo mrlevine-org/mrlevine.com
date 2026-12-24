@@ -1,0 +1,49 @@
+{{- /* Every class day of some courses, a lesson at a time, and every event: unsorted. For the calendars and the home page. */ -}}
+{{ $items := slice }}
+
+{{ range . }}
+	{{ $course := . }}
+	{{ $days := partial "class-days.html" . }}
+	{{ range partial "schedule.html" . }}
+		{{ $entry := . }}
+		{{ $lesson := .lesson }}
+		{{ $isMultiDay := ne .first .last }}
+		{{ $day := 1 }}
+		{{ range $days }}
+			{{ if and (ge . $entry.first) (le . $entry.last) }}
+				{{ $d := time.AsTime . }}
+				{{ $items = $items | append (dict
+					"page" $lesson
+					"day" $day
+					"isMultiDay" $isMultiDay
+					"date" $d
+					"sortKey" (printf "%s|%03d" ($d.Format "2006-01-02") $course.Weight)
+					"yearKey" ($d.Format "2006")
+					"monthKey" ($d.Format "01")
+					"dayKey" ($d.Format "02")
+				) }}
+				{{ $day = add $day 1 }}
+			{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ $noSchool := slice }}
+
+{{ range hugo.Data.events }}
+	{{ $d := .date | time.AsTime }}
+	{{ $noSchool = $noSchool | append (dict
+		"event" (dict "title" .title "type" .type)
+		"page" nil
+		"day" nil
+		"isMultiDay" nil
+		"date" $d
+		"sortKey" ($d.Format "2006-01-02")
+		"yearKey" ($d.Format "2006")
+		"monthKey" ($d.Format "01")
+		"dayKey" ($d.Format "02")
+	) }}
+{{ end }}
+
+{{ $items = $items | append $noSchool }}
+{{ return $items }}
