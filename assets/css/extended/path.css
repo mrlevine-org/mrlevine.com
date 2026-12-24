@@ -34,8 +34,8 @@
   background: var(--tertiary);
 }
 .post-content .path > li.idea { padding: 8px 0; }
-.path > li.idea::before { box-sizing: border-box; top: 6px; border: 2px solid var(--primary); background: none; color: var(--primary); }
-.path > li.idea:not(:last-child)::after { top: 42px; bottom: -18px; }
+.path > li.idea::before { box-sizing: border-box; top: 10px; border: 2px solid var(--primary); background: none; color: var(--primary); }
+.path > li.idea:not(:last-child)::after { top: 46px; bottom: -22px; }
 .step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
 .step-places { display: inline-flex; flex-wrap: nowrap; }
 .step-place {
