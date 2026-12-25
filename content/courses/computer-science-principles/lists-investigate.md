@@ -140,7 +140,6 @@ Use `getColumn("table name", "column name")`. It returns one column of a table a
 
 ## Assignment
 {{< path >}}
-{{< game "list-tracer" "lists" >}}
 {{< step place="journal" time="~15 mins" title="Design Your Own List App" >}}
 Design an app of your own that uses one of today's list patterns:
 
@@ -151,4 +150,5 @@ Design an app of your own that uses one of today's list patterns:
 ✅ Done when your page has your labeled sketch, your list and pattern code, and a circled `- 1` with what would break.
 {{< /step >}}
 {{< code-org />}}
+{{< game "list-tracer" "lists" >}}
 {{< /path >}}
