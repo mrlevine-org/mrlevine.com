@@ -1,4 +1,4 @@
-{{- /* A lesson's goal and standards (root ADRs 0028 and 0029), from its front matter: the goal is its summary, so cards show it too. Each tap opens one level.
+{{- /* A lesson's goal and standards (root ADRs 0028 and 0029), from its front matter: the goal is its summary, so cards show it too. One tap opens all the standards.
        The closed line leaves out AP's finest level: AAP-2.O.3 shows there as AAP-2.O. */ -}}
 {{- if not (and .Page.Params.summary .Page.Params.standards) }}{{ errorf "%s: the goal shortcode needs summary and standards in the front matter" .Page.File.Path }}{{ end }}
 {{- $used := slice }}{{ $short := slice }}

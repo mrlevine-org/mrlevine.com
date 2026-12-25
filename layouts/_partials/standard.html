@@ -1,9 +1,9 @@
-{{- /* One set or standard, with the lesson's standards under it (_shortcodes/goal.html). */ -}}
+{{- /* One set or standard, with the lesson's standards under it, already open (_shortcodes/goal.html). */ -}}
 {{- $this := index site.Data.standards .code }}
 {{- $under := slice }}
 {{- range .used }}{{ if eq ((index site.Data.standards .).parent | default "") $.code }}{{ $under = $under | append . }}{{ end }}{{ end }}
 {{- if $under }}
-<details><summary>{{ if $this.credit }}<strong>{{ $this.name }}</strong> <small>{{ $this.credit }}</small>{{ else }}<strong>{{ .code }}</strong> - {{ $this.text }}{{ end }}</summary>
+<details open><summary>{{ if $this.credit }}<strong>{{ $this.name }}</strong> <small>{{ $this.credit }}</small>{{ else }}<strong>{{ .code }}</strong> - {{ $this.text }}{{ end }}</summary>
 {{- range $under }}{{ partial "standard.html" (dict "code" . "used" $.used) }}{{ end }}
 </details>
 {{- else }}
