@@ -51,6 +51,9 @@ export function classroom(game) {
   async function signIn(button) {
     button.disabled = true;
     try {
+      sessionStorage.removeItem("account"); // so the top of the page (_partials/account.html) asks again
+    } catch {}
+    try {
       const { body } = await api("auth/sign-in/social", { provider: "google", callbackURL: location.pathname });
       if (body?.url) return void (location.href = body.url);
     } catch {}
@@ -60,11 +63,15 @@ export function classroom(game) {
 
   async function signOut() {
     try {
-      await api("auth/sign-out", {});
+      const { status } = await api("auth/sign-out", {});
+      if (status === 200) dispatchEvent(new Event("signed-out"));
     } catch {}
+  }
+  // From here, or from the top of the page.
+  addEventListener("signed-out", () => {
     account = { ...account, player: null, levels: {} };
     renderAll();
-  }
+  });
 
   const signInButton = (label) => {
     const b = el("button", { type: "button", className: "game-sign-in", textContent: label });

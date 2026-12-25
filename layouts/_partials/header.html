@@ -1,4 +1,4 @@
-{{- /* The top of every page: the name, light or dark, the search bar (#1086), then the links. The theme's own ids and classes, so its scripts still work. */ -}}
+{{- /* The top of every page: the name, light or dark, the search bar (#1086), Sign in, then the links. The theme's own ids and classes, so its scripts still work. */ -}}
 <header class="header">
   <nav class="header-nav">
     <div class="logo">
@@ -9,6 +9,7 @@
       </button>
     </div>
     <a class="top-search" href="{{ "search/" | relURL }}" accesskey="/" title="Search (Alt + /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</a>
+    {{ partial "account.html" . }}
     <ul id="menu" class="menu">
       {{- $here := .RelPermalink }}
       {{- range site.Menus.main }}

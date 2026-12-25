@@ -1,0 +1,96 @@
+{{- /* Sign in, or the account icon and its drop-down (#1088). classroom keeps the accounts, behind /api/auth/. It's asked who is signed in once in
+       each tab, not on every page, because a whole school shares one address and sign-in is rate-limited by address. A remix has no classroom. */ -}}
+{{- if eq site.Title "Mr. Levine" }}
+<div class="top-account">
+  <button type="button" class="account-in" hidden>Sign in</button>
+  <button type="button" class="account-icon" popovertarget="account" aria-label="Your account" title="Your account" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.25"/><path d="M5.8 19.4a7 7 0 0 1 12.4 0"/></svg></button>
+</div>
+<div id="account" class="account" popover>
+  <p class="account-name"></p>
+  <button type="button" class="account-out">Sign out</button>
+  <p class="account-problem" role="status"></p>
+</div>
+<script>
+  {
+    const [signIn, icon, box, name, signOut, problem] = [".account-in", ".account-icon", "#account", ".account-name", ".account-out", ".account-problem"].map((one) => document.querySelector(one));
+    // The name of who's signed in, "" for nobody, or null when this tab hasn't asked yet, when neither button shows. games/classroom.js clears it too.
+    const kept = {
+      get: () => { try { return sessionStorage.getItem("account"); } catch { return null; } },
+      set: (who) => { try { who === null ? sessionStorage.removeItem("account") : sessionStorage.setItem("account", who); } catch {} },
+    };
+    const show = (who) => {
+      signIn.hidden = who !== "";
+      icon.hidden = !who;
+      name.textContent = who;
+    };
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const fade = (button, opacity, duration, easing) => button.animate({ opacity }, { duration: still.matches ? 0 : duration, easing, fill: "forwards" });
+    const fadeOut = (button) => fade(button, [1, 0], 180, "ease-in");
+    const fadeIn = (button) => fade(button, [0, 1], 300, "ease-out");
+    // The button showing fades out, then the other fades in, timed as between pages (style.css).
+    const change = async (who) => {
+      if (!who && box.matches(":popover-open")) box.hidePopover();
+      const [now, next] = [[signIn, icon].find((button) => !button.hidden), who ? icon : signIn];
+      if (now === next) return show(who);
+      if (now) await fadeOut(now).finished;
+      const focused = now && [now, document.body].includes(document.activeElement);
+      show(who);
+      fadeIn(next);
+      if (focused) next.focus({ preventScroll: true });
+    };
+    const api = async (path, body) => {
+      const response = await fetch(`/api/auth/${path}`, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      if (!response.ok) throw new Error(`${path}: ${response.status}`);
+      return response.json();
+    };
+    const ask = async () => {
+      try {
+        const who = (await api("get-session"))?.user.name ?? "";
+        kept.set(who);
+        change(who);
+      } catch {
+        if (kept.get() === null) change("");
+      }
+    };
+    const start = () => {
+      signIn.disabled = false; // Back from Google
+      show(kept.get());
+      if (kept.get() === null) ask();
+    };
+    signIn.addEventListener("click", async () => {
+      signIn.disabled = true;
+      kept.set(null);
+      const faded = fadeOut(signIn).finished;
+      try {
+        const { url } = await api("sign-in/social", { provider: "google", callbackURL: location.pathname });
+        await faded;
+        location.href = url;
+      } catch {
+        await faded;
+        signIn.textContent = "Try again";
+        signIn.disabled = false;
+        fadeIn(signIn);
+      }
+    });
+    signOut.addEventListener("click", async () => {
+      signOut.disabled = true;
+      problem.textContent = "";
+      try {
+        await api("sign-out", {});
+        dispatchEvent(new Event("signed-out"));
+      } catch {
+        problem.textContent = "You’re still signed in. Try again.";
+      }
+      signOut.disabled = false;
+    });
+    box.addEventListener("toggle", (event) => event.newState === "open" && ask()); // signed out in another tab
+    // From here, or from a game (games/classroom.js), which forgets its player too.
+    addEventListener("signed-out", () => {
+      kept.set("");
+      change("");
+    });
+    addEventListener("pageshow", (event) => event.persisted && start());
+    start();
+  }
+</script>
+{{- end }}
