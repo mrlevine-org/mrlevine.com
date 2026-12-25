@@ -65,3 +65,12 @@ a.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 
 .post-content ul.terms { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 0; }
 .post-content ul.terms li { margin: 0; padding: 0 8px; border: 1px solid var(--tertiary); border-radius: 6px; font-weight: 600; }
 .post-content .idea > :last-child { margin-bottom: 0; }
+
+/* On a phone, smaller numbers closer to the text, so the text and code get the room. */
+@media (max-width: 600px) {
+  .post-content .path > li { margin-left: 34px; }
+  .post-content .path > li.step { padding: 12px; }
+  .path > li::before, .path > li.idea::before { left: -34px; top: 12px; width: 26px; height: 26px; font-size: 15px; }
+  .path > li:not(:last-child)::after, .path > li.idea:not(:last-child)::after { left: -22px; top: 42px; bottom: -26px; }
+  .path > li.idea:not(:last-child)::after { bottom: -24px; }
+}
