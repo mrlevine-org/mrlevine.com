@@ -26,15 +26,23 @@ theme = "theme"
 [[menus.main]]
   name = "Calendar"
   pageRef = "/calendar"
+  weight = 1
 [[menus.main]]
   name = "Courses"
   pageRef = "/courses"
+  weight = 1
 [[menus.main]]
   name = "Glossary"
   pageRef = "/glossary"
+  weight = 1
 [[menus.main]]
   name = "Games"
   pageRef = "/games"
+  weight = 1
+[[menus.main]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 2
 
 [params]
   ShowBreadCrumbs = true
@@ -45,7 +53,7 @@ theme = "theme"
 
   # A remix changes this link to its own repo, as AGPL asks.
   [params.footer]
-    text = "[Contact](/contact/) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
+    text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
 
   [params.profileMode]
     enabled = true

@@ -469,7 +469,7 @@ test("every page's search bar links to the search page, with that page ready to 
   assert.ok(readFileSync("public/search/index.html", "utf8").includes(js), "the same script as the search page's own");
 });
 
-test("the contact form posts to heyyy with a label for every field, and every page's footer links to it (#1066)", () => {
+test("the contact form posts to heyyy with a label for every field, and every page's menu links to it (#1066, #1087)", () => {
   const html = readFileSync("public/contact/index.html", "utf8");
   const form = html.slice(html.indexOf("<form"), html.indexOf("</form>"));
   assert.match(form, /method=post action=\/api\/form/);
@@ -478,7 +478,7 @@ test("the contact form posts to heyyy with a label for every field, and every pa
   assert.match(form, /<select name="I'm a" required>/);
   assert.ok(existsSync("public/contact/sent/index.html"));
   assert.doesNotMatch(html, /adapted from/, "it isn't from Code.org");
-  for (const path of pages()) assert.match(readFileSync(`public/${path}`, "utf8"), /<a href=\/contact\/>Contact<\/a>/, path);
+  for (const path of pages()) assert.match(readFileSync(`public/${path}`, "utf8").match(/<ul id=menu.*?<\/ul>/s)[0], /<a href=\/contact\/>/, path);
 });
 
 test("search has each question a lesson asks, and each opens at its place on the page (#1072)", () => {
