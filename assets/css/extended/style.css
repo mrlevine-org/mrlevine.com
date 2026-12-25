@@ -222,7 +222,12 @@ body:has(.footer-remix) .main .profile {
 
 /* A unit's lessons, or a course's units, as a path: done is gray, today's or the next is colored, the rest are hollow. */
 .post-content .dated-path > li { margin-bottom: 4px; }
-.dated-path > li.idea:not(:last-child)::after { bottom: -10px; }
+.dated-path > li.idea::before { top: 4px; }
+.dated-path > li.idea:not(:last-child)::after { top: 40px; bottom: -4px; }
+@media (max-width: 600px) {
+  .dated-path > li.idea::before { top: 7px; }
+  .dated-path > li.idea:not(:last-child)::after { top: 37px; bottom: -7px; }
+}
 .post-content .dated-path h3, .post-content .dated-path p { margin: 0; }
 .dated-path .dated-path-date { color: var(--secondary); font-size: 16px; }
 .dated-path-text { display: none; }
