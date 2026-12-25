@@ -259,6 +259,10 @@ html { scrollbar-gutter: stable; }
   ::view-transition-new(root) { animation: 300ms ease-out 180ms both page-in; }
   ::view-transition-old(header) { display: none; }
   ::view-transition-new(header) { animation: none; }
+  /* Between light and dark, the new colors come in right over the old ones, header included, in the same time. */
+  :root[data-switching] .header { view-transition-name: none; }
+  :root[data-switching]::view-transition-old(root) { animation: none; }
+  :root[data-switching]::view-transition-new(root) { animation: 480ms ease-in-out both page-in; }
   .game-best[data-next] { animation: 300ms ease-out page-in; }
 }
 @keyframes page-out { to { opacity: 0; } }

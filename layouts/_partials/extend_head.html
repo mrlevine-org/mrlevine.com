@@ -32,5 +32,14 @@
     fade.textContent = "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }";
     const notInArc = () => getComputedStyle(document.documentElement).getPropertyValue("--arc-palette-title") && fade.remove();
     for (const event of ["load", "pointerdown", "keydown"]) addEventListener(event, notInArc, true);
+    // Light and dark blend into each other, in the same browsers: the theme's own button is pressed again inside the blend.
+    const root = document.documentElement;
+    addEventListener("click", (event) => {
+      const button = event.target.closest?.("#theme-toggle");
+      if (!button || "switching" in root.dataset || !fade.isConnected || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      event.stopImmediatePropagation();
+      root.dataset.switching = "";
+      document.startViewTransition(() => button.click()).finished.finally(() => delete root.dataset.switching);
+    }, true);
   })();
 </script>
