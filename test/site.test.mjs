@@ -39,7 +39,7 @@ test("every page has a language, one h1, a skip link, and every image an alt att
   for (const path of pages()) {
     const html = readFileSync(`public/${path}`, "utf8");
     assert.match(html, /<html lang=/, path);
-    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${path}: one h1`);
+    assert.equal((html.replace(/<template.*?<\/template>/gs, "").match(/<h1[ >]/g) ?? []).length, 1, `${path}: one h1`);
     assert.match(html, /href=#main|href="#main"/, `${path}: skip link`);
     for (const img of html.match(/<img[^>]*>/g) ?? []) assert.match(img, /\salt[\s=>]/, `${path}: ${img.slice(0, 80)}`);
   }
@@ -453,6 +453,20 @@ test("search knows each page's kind, with what its look needs, and finds units a
   const page = readFileSync("public/search/index.html", "utf8");
   assert.match(page, /role=status/, "how many results is read out");
   assert.match(page, /aria-label=Search/);
+});
+
+test("every page's search bar links to the search page, with that page ready to swap in and no Search in the menu (#1086)", () => {
+  const box = /<input id=searchInput [^>]*aria-label=Search/;
+  for (const path of pages()) {
+    const html = readFileSync(`public/${path}`, "utf8");
+    assert.match(html, /<a class=top-search href=\/search\/ /, path);
+    assert.doesNotMatch(html.match(/<ul id=menu.*?<\/ul>/s)[0], /Search/, path);
+    if (path === "search/index.html") assert.doesNotMatch(html, /id=search-page/);
+    else assert.match(html.match(/<template id=search-page.*?<\/template>/s)[0], box, path);
+  }
+  const js = readFileSync("public/index.html", "utf8").match(/data-js=(\S+?\.js)/)[1];
+  assert.ok(existsSync(`public${js}`));
+  assert.ok(readFileSync("public/search/index.html", "utf8").includes(js), "the same script as the search page's own");
 });
 
 test("the contact form posts to heyyy with a label for every field, and every page's footer links to it (#1066)", () => {

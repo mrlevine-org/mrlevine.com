@@ -35,9 +35,6 @@ theme = "theme"
 [[menus.main]]
   name = "Games"
   pageRef = "/games"
-[[menus.main]]
-  name = "Search"
-  pageRef = "/search"
 
 [params]
   ShowBreadCrumbs = true

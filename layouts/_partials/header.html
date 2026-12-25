@@ -1,0 +1,37 @@
+{{- /* The top of every page: the name, light or dark, the search bar (#1086), then the links. The theme's own ids and classes, so its scripts still work. */ -}}
+<header class="header">
+  <nav class="header-nav">
+    <div class="logo">
+      <a href="{{ "" | relLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">{{ site.Title }}</a>
+      <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+    <a class="top-search" href="{{ "search/" | relURL }}" accesskey="/" title="Search (Alt + /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</a>
+    <ul id="menu" class="menu">
+      {{- $here := .RelPermalink }}
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL | relLangURL }}"><span{{ if eq (.URL | relLangURL) $here }} class="active"{{ end }}>{{ .Name }}</span></a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>
+<script>
+  // The bar isn't on the search page, so on the next page it fades in with the rest, before the page first shows.
+  {
+    const bar = document.querySelector(".top-search");
+    const arrive = () => {
+      let fromSearch;
+      const here = location.pathname === bar.pathname;
+      try {
+        fromSearch = sessionStorage.getItem("searching");
+        if (here) sessionStorage.setItem("searching", "yes");
+        else sessionStorage.removeItem("searching");
+      } catch {}
+      if (fromSearch && !here && !matchMedia("(prefers-reduced-motion: reduce)").matches) bar.animate({ opacity: [0, 1] }, { duration: 300, delay: 180, easing: "ease-out", fill: "backwards" });
+    };
+    arrive();
+    addEventListener("pageshow", (event) => event.persisted && arrive());
+  }
+</script>

@@ -1,3 +1,4 @@
+{{- if ne .Layout "search" }}{{ partial "search-swap.html" . }}{{ end }}
 {{- /* A remix (a site with another title) credits the original, on a line under PaperMod's footer (#678). Written here, like
        PaperMod's own credit, so a remix keeps it (#693). */ -}}
 {{- if ne site.Title "Mr. Levine" }}

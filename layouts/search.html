@@ -1,12 +1,4 @@
-{{- /* Search: the box, then a page about what was typed, built by assets/js/fastsearch.js. */ -}}
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<div id="searchbox" class="searchbox">
-  <input id="searchInput" disabled placeholder="{{ .Params.placeholder }}" aria-label="Search" type="search" autocomplete="off" maxlength="64">
-</div>
-<p id="searchStatus" class="search-status" role="status"></p>
-<div id="searchResults" class="post-content md-content"></div>
+{{ partial "search-page.html" . }}
 <noscript><p>Searching needs JavaScript.</p></noscript>
 {{- end }}

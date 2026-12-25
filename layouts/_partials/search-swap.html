@@ -1,0 +1,53 @@
+{{- /* The search bar's tap (#1086): the search page, ready to take this one's place. */ -}}
+{{- with site.GetPage "/search" }}
+{{- $js := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) | resources.Minify }}
+{{- $js = slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/license.js") $js | resources.Concat "assets/js/search.js" | fingerprint }}
+<template id="search-page" data-title="{{ .Title }} | {{ site.Title }}" data-js="{{ $js.RelPermalink }}">{{ partial "search-page.html" . }}</template>
+<script>
+  // A phone opens its keyboard only for a box focused during the tap itself, so the bar puts the search page in place of this one, and Back puts
+  // this one back. The page leaving fades out over the one arriving (its timing is in top.css).
+  (() => {
+    const bar = document.querySelector(".top-search");
+    const template = document.getElementById("search-page");
+    let away; // the page not showing: search, or the one it took the place of
+    const swap = () => {
+      const main = document.getElementById("main");
+      const leaving = main.cloneNode();
+      leaving.removeAttribute("id");
+      leaving.inert = true;
+      leaving.style.top = `${main.getBoundingClientRect().top}px`;
+      leaving.classList.add("is-leaving");
+      const here = { nodes: [...main.childNodes], title: document.title, look: document.body.className, top: scrollY };
+      leaving.append(...here.nodes);
+      main.replaceChildren(...away.nodes);
+      main.before(leaving);
+      Promise.allSettled(leaving.getAnimations().map((fade) => fade.finished)).then(() => leaving.remove());
+      main.classList.add("is-arriving");
+      main.addEventListener("animationend", () => main.classList.remove("is-arriving"), { once: true });
+      document.title = away.title;
+      document.body.className = away.look;
+      scrollTo({ top: away.top, behavior: "instant" });
+      away = here;
+      const box = document.getElementById("searchInput");
+      box?.focus();
+      try {
+        if (box) sessionStorage.setItem("searching", "yes");
+        else sessionStorage.removeItem("searching");
+      } catch {}
+    };
+    bar.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!away) {
+        away = { nodes: [...template.content.children], title: template.dataset.title, look: "list", top: 0 };
+        document.head.append(Object.assign(document.createElement("script"), { src: template.dataset.js }));
+      }
+      history.pushState(null, "", bar.href);
+      swap();
+    });
+    addEventListener("popstate", () => {
+      if (away && (location.pathname === bar.pathname) !== !!document.getElementById("searchInput")) swap();
+    });
+  })();
+</script>
+{{- end }}

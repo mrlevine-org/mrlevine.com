@@ -160,7 +160,6 @@ document.addEventListener("keydown", (event) => {
   stops[at + step].focus();
 });
 
-input.disabled = false;
 input.focus();
 fetch("../index.json")
   .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`Search index: ${response.status}`))))
