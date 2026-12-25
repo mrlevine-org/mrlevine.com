@@ -15,7 +15,7 @@
   <header class="post-header">
     {{- /* Its trail goes through its course: Home, Courses, the course, Units. */ -}}
     {{- with site.GetPage (printf "/courses/%s/units" .Params.course) }}
-    {{- $trail := partial "breadcrumbs.html" . | string }}{{ $arrow := index (findRE `(?s)<svg.*?</svg>` $trail 1) 0 }}
+    {{- $trail := partial "breadcrumbs.html" . | string }}{{ $arrow := index (last 1 (findRE `(?s)<svg.*?</svg>` $trail)) 0 }}
     {{ replace $trail "</nav>" (printf `<a href="%s">%s</a>%s</nav>` .RelPermalink .Title $arrow) | safeHTML }}
     {{- end }}
     <h1 class="post-title">{{ .Title }}</h1>

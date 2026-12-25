@@ -107,7 +107,8 @@ test("Iteration's glossary page lists Loops Explore on a card with its course an
 test("a unit page is a path of its lessons with their days, then its games and its words, each word linking the lessons that define it", () => {
   const unit = readFileSync("public/courses/computer-science-principles/units/lists-loops-and-traversals/index.html", "utf8");
   const trail = unit.slice(unit.indexOf("class=breadcrumbs"), unit.indexOf("<h1"));
-  assert.deepEqual([...trail.matchAll(/<a href=\S*?>([^<]+)<\/a>/g)].map((m) => m[1]), ["Home", "Courses", "AP Computer Science Principles", "Units"], "its trail goes through its course");
+  assert.deepEqual([...trail.matchAll(/<a href=\S*?>([^<]+)<\/a>/g)].map((m) => m[1]), ["Courses", "AP Computer Science Principles", "Units"], "its trail goes through its course");
+  assert.match(trail, /<a href=\/ class=home-icon aria-label=Home /, "it starts with a house that says Home");
   const [, lessons, games, words] = unit.split(/<h2 id=(?:lessons|games|vocabulary)>/);
   assert.match(lessons, /<li class=idea data-last=2027-01-04><h3><a href=\S*\/loops-explore\/>Loops Explore<\/a><\/h3><p class=dated-path-date>Mon, Jan 4<\/p>/);
   assert.match(lessons, /Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1&nbsp;&nbsp;&ndash;&nbsp;&nbsp;Thu, Dec 10|Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1\s*–\s*Thu, Dec 10/);
