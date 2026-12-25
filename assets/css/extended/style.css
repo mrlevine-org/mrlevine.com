@@ -216,6 +216,16 @@ body:has(.footer-remix) .main .profile {
 .answer summary { margin: 0; padding: 4px 0; cursor: pointer; color: var(--secondary); }
 .md-content .answer > :last-child { margin-bottom: 0; }
 
+/* The whole menu fits on the smallest phones. */
+@media (max-width: 374px) {
+  .menu { column-gap: 9px; }
+  .menu a { font-size: 15px; }
+}
+@media (max-width: 339px) {
+  .menu { column-gap: 6px; }
+  .menu a { font-size: 14px; }
+}
+
 /* Buttons at the top of a course or unit page. */
 .page-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .post-header .page-links { margin-top: var(--content-gap); }
