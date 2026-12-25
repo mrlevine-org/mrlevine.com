@@ -85,6 +85,24 @@ CRD-2.I.3:
 CRD-2.I.4:
   parent: CRD-2.I
   text: "An overflow error is an error that occurs when a computer attempts to handle a number that is outside of the defined range of values."
+AAP-2.O.1:
+  parent: AAP-2.O
+  text: "Traversing a list can be a complete traversal, where all elements in the list are accessed, or a partial traversal, where only a portion of elements are accessed. EXCLUSION STATEMENT (EK AAP-2.O.1): Traversing multiple lists at the same time using the same index for both (parallel traversals) is outside the scope of this course and the AP Exam."
+AAP-2.O.2:
+  parent: AAP-2.O
+  text: "Iteration statements can be used to traverse a list."
+AAP-2.O.4:
+  parent: AAP-2.O
+  text: "Knowledge of existing algorithms that use iteration can help in constructing new algorithms. Some examples of existing algorithms that are often used with lists include: ● determining a minimum or maximum value in a list ● computing a sum or average of a list of numbers"
+DAT-2:
+  parent: APCSP
+  text: "Programs can be used to process data, which allows users to discover information and create new knowledge."
+DAT-2.D:
+  parent: DAT-2
+  text: "Extract information from data using a program."
+DAT-2.D.6:
+  parent: DAT-2.D
+  text: "Some processes that can be used to extract or modify information from data include the following: ● transforming every element of a data set, such as doubling every element in a list, or extracting the parent’s email from every student record ● filtering a data set, such as keeping only the positive numbers from a list, or keeping only students who signed up for band from a record of all the students ● combining or comparing data in some way, such as adding up a list of numbers, or finding the student who has the highest GPA ● visualizing a data set through a chart, graph, or other visual representation"
 
 AP: {parent: CSTA-2017, text: Algorithms & Programming}
 3A-AP-14: {parent: AP, text: "Use lists to simplify solutions, generalizing computational problems instead of repeated use of simple variables."}

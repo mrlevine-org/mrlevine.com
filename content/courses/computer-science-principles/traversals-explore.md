@@ -1,23 +1,16 @@
 ---
 title: Traversals Explore
 units: ["Lists, Loops, and Traversals"]
-summary: A for loop can visit every element of a list one at a time, and that is called a traversal.
+summary: Use a loop to traverse a list, and trace each round.
 weight: 600
+standards: [AAP-2.O.1, AAP-2.O.2, AAP-2.O.4, DAT-2.D.6, 3A-AP-14, 3B-AP-10]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Trace simple programs with loop traversals.
-- Understand how to use a loop to traverse a list.
-- Use appropriate vocabulary to describe traversals.
-
-## Lesson Overview
-{{% define "Traversal" %}}
-
-### Traverse a List
-This loop visits every item in `temps`:
-
+## Lesson
+### What does `element` hold each round?
 ```js {linenos=table}
 var temps = [77, 85, 89, 65];
 for (var i = 0; i < temps.length; i++) {
@@ -25,18 +18,28 @@ for (var i = 0; i < temps.length; i++) {
 }
 ```
 
+{{< collapse >}}
+
+It holds 77, then 85, then 89, then 65. The loop visits every item, in order.
+
+{{% define "Traversal" %}}
+
 ![The list temps holds 77, 85, 89, and 65 at indexes 0 to 3. In round 2, i is 1 and the variable element holds 85.](/images/traversal-temps.svg)
 
-- **Start:** `i = 0`, the first index.
-- **Condition:** `i < temps.length` stops after the last index, 3.
-- **Element:** holds `temps[i]`, a new value every round.
+{{</ collapse >}}
 
-On the AP exam, list indexes start at 1, not 0.
+### Why does the loop stop before `temps.length`?
+{{< collapse >}}
 
-### Find the Smallest
-An `if` inside the loop keeps the smallest so far. `min` ends as `65`.
+`temps` has 4 items, so its length is 4, but its last index is 3. The loop stops right after index 3.
 
+To visit only part of the list, change the start or the condition. For example, `var i = 1` skips the first item.
+
+{{</ collapse >}}
+
+### What does `min` end as?
 ```js {linenos=table}
+var temps = [77, 85, 89, 65];
 var min = temps[0];
 for (var i = 0; i < temps.length; i++) {
   if (temps[i] < min) {
@@ -44,6 +47,19 @@ for (var i = 0; i < temps.length; i++) {
   }
 }
 ```
+
+{{< collapse >}}
+
+It ends as 65, the smallest item. `min` starts as the first item, and the `if` replaces it each time the loop finds a smaller one.
+
+{{</ collapse >}}
+
+### What's different about lists on the AP exam?
+{{< collapse >}}
+
+Indexes start at 1, not 0. So the last index is the same as the length.
+
+{{</ collapse >}}
 
 ## Assignment
 {{< path >}}
