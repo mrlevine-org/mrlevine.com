@@ -9,7 +9,7 @@ export const listTracer = (right, tries, finished) => {
   return { grade: half ? full : Math.min(full, Math.round((right / tries) * 100)), good: finished && tries > 0 && half };
 };
 
-// Next Word: 100 at 600 points. Right means the AI's favorite.
+// Finish the Sentence: 100 at 600 points. Right means the AI's favorite.
 export const nextWord = (points, right, finished) => ({ grade: Math.min(100, Math.round(points / 6)), good: finished && right >= 4 });
 
 // The plays kept on a device: how many good ones, and the best one's grade and whether it was good.

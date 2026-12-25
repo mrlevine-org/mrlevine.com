@@ -1,4 +1,4 @@
-// Next Word's play (classroom ADR 0010): 7 sentence starts, 15 seconds each. The player picks which of 4 words comes
+// Finish the Sentence's play (once called Next Word, as its files and saved plays still are; classroom ADR 0010): 7 sentence starts, 15 seconds each. The player picks which of 4 words comes
 // next; the AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then
 // the AI's real odds on the 4 (choices.json) show as bars, the player's marked.
 // Every square on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
@@ -49,7 +49,7 @@ const bars = (choices, mine) =>
 function play(card, level) {
   const { title } = card.dataset;
   const dialog = el("dialog", { className: "game-screen" });
-  dialog.setAttribute("aria-label", `Next Word: ${title}`);
+  dialog.setAttribute("aria-label", `Finish the Sentence: ${title}`);
   const clock = el("span", { className: "game-clock" });
   const score = el("span", { className: "game-score" });
   const quit = el("button", { type: "button", className: "game-quit", textContent: "End play" });

@@ -1,5 +1,8 @@
 ---
-title: Next Word
+title: Finish the Sentence
+# It was called Next Word. Its files and its saved plays in classroom still are, so no grade is lost.
+url: /games/finish-the-sentence/
+aliases: [/games/next-word/]
 summary: Pick the word an AI thinks comes next.
 how: Tap the word the AI thinks comes next.
 time: 2 min

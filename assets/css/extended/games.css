@@ -165,7 +165,7 @@
 .game-screen h2:focus { outline: none; }
 .game-prompt:focus { outline: none; }
 
-/* Next Word (classroom ADR 0009): the clock as a shrinking bar, the guess, and the AI's words as bars. */
+/* Finish the Sentence (classroom ADR 0009): the clock as a shrinking bar, the guess, and the AI's words as bars. */
 .nw-time { height: 8px; background: var(--border); }
 .nw-timer { display: block; height: 100%; background: var(--place-game); transition: width 1s linear; }
 .nw-timer.is-low { background: rgb(200, 40, 40); }

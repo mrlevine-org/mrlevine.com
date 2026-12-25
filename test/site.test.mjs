@@ -12,7 +12,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 const norm = (p) => p.replace(/\\/g, "/");
 const markdown = () => walk("content").map(norm).filter((f) => f.endsWith(".md"));
 const isDraft = (file) => /^draft: true$/m.test(readFileSync(file, "utf8").split("\n---")[0]);
-const pages = () => walk("public").map(norm).filter((f) => f.endsWith("index.html") && !f.includes("/page/") && !f.startsWith("public/examples/") && !(f.startsWith("public/units/") && /http-equiv=refresh/.test(readFileSync(f, "utf8")))).map((f) => f.slice("public/".length));
+const pages = () => walk("public").map(norm).filter((f) => f.endsWith("index.html") && !f.includes("/page/") && !f.startsWith("public/examples/") && !/<meta http-equiv=refresh/.test(readFileSync(f, "utf8"))).map((f) => f.slice("public/".length));
 
 test("every lesson and glossary page that isn't a draft keeps its old address", () => {
   let checked = 0;
@@ -291,17 +291,18 @@ test("a step in two places shows one split badge, and each place's badge links t
   assert.doesNotMatch(html, /step-then|class=step-how/);
 });
 
-test("/games/ lists Next Word, whose page has a card for each level and its script", () => {
-  assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/next-word\//);
-  const html = readFileSync("public/games/next-word/index.html", "utf8");
+test("/games/ lists Finish the Sentence, whose page has a square for each level and its script, and its old address forwards", () => {
+  assert.match(readFileSync("public/games/index.html", "utf8"), /href=\S*\/games\/finish-the-sentence\//);
+  const html = readFileSync("public/games/finish-the-sentence/index.html", "utf8");
+  assert.match(readFileSync("public/games/next-word/index.html", "utf8"), /http-equiv=refresh content="0; url=https:\/\/www\.mrlevine\.com\/games\/finish-the-sentence\/"/);
   for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-square data-game=next-word data-level=${level}`));
-  assert.match(html, /<template data-start=next-word><nav class=breadcrumbs aria-label=Breadcrumb><a href=\/games\/>Games<\/a>.*?<a href=\/games\/next-word\/>Next Word<\/a>.*?<\/nav><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
+  assert.match(html, /<template data-start=next-word><nav class=breadcrumbs aria-label=Breadcrumb><a href=\/games\/>Games<\/a>.*?<a href=\/games\/finish-the-sentence\/>Finish the Sentence<\/a>.*?<\/nav><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });
 
-// Next Word's multiple choice (classroom ADR 0010, #876).
-test("Next Word's sentences each have 4 different choices, likeliest first, their odds among the 4 adding to 100%", () => {
+// Finish the Sentence's multiple choice (classroom ADR 0010, #876).
+test("Finish the Sentence's sentences each have 4 different choices, likeliest first, their odds among the 4 adding to 100%", () => {
   const { levels } = JSON.parse(readFileSync("static/games/next-word/choices.json", "utf8"));
   assert.deepEqual(Object.keys(levels), ["little-context", "lots-of-context"]);
   for (const [level, sentences] of Object.entries(levels)) {
@@ -315,8 +316,8 @@ test("Next Word's sentences each have 4 different choices, likeliest first, thei
   }
 });
 
-// Next Word in the AI course (classroom ADR 0009, #864).
-test("The AI's Brain holds Next Word's two levels, little context first", () => {
+// Finish the Sentence in the AI course (classroom ADR 0009, #864).
+test("The AI's Brain holds Finish the Sentence's two levels, little context first", () => {
   const html = readFileSync("public/courses/artificial-intelligence-foundations/the-ais-brain/index.html", "utf8");
   const cards = [...html.matchAll(/class=game-square data-game=next-word data-level=([a-z-]+)/g)].map((m) => m[1]);
   assert.deepEqual(cards, ["little-context", "lots-of-context"]);
