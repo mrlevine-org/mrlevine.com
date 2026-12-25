@@ -8,8 +8,13 @@
   --today-accent: #53a1b3;
 }
 
-:root[data-theme="dark"] img[src^="/images/"][src$=".svg"] {
+:root[data-theme="dark"] img[src^="/images/"][src*=".svg"] {
   filter: invert(1) hue-rotate(180deg);
+}
+
+/* A picture's size is in the page (_markup/render-image.html), and it shrinks to fit without stretching. */
+.md-content img[src^="/images/"] {
+  height: auto;
 }
 
 .md-content figure > figcaption {

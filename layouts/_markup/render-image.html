@@ -1,0 +1,13 @@
+{{- /* A lesson's picture, from static/. Its size is in the page, so nothing moves when it arrives, and
+       its address changes when it does (?v=), so a browser never shows an old copy in a new page. A drawing (SVG, about 2 KB) loads with the page,
+       because one inside a closed answer would otherwise start only when it's opened. Bigger pictures wait until they're near. */ -}}
+{{- $file := printf "static%s" .Destination }}{{ $svg := strings.HasSuffix .Destination ".svg" -}}
+{{- if not (os.FileExists $file) }}{{ errorf "%s: no picture at %s" .Page.File.Path $file }}{{ end -}}
+{{- $width := 0 }}{{ $height := 0 -}}
+{{- if $svg -}}
+  {{- with findRESubmatch `viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"` (os.ReadFile $file) 1 }}{{ $width = index . 0 1 }}{{ $height = index . 0 2 }}{{ end -}}
+{{- else -}}
+  {{- with imageConfig $file }}{{ $width = .Width }}{{ $height = .Height }}{{ end -}}
+{{- end -}}
+<img src="{{ printf "%s?v=%s" .Destination (os.ReadFile $file | md5 | first 8) | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $width }}" height="{{ $height }}"{{ if not $svg }} loading="lazy"{{ end }}>
+{{- /**/ -}}

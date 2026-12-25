@@ -382,6 +382,17 @@ test("the home page holds its next class days, so nothing loads or moves after i
   for (const page of ["index.html", "calendar/index.html"]) assert.doesNotMatch(readFileSync(`public/${page}`, "utf8"), /DOMContentLoaded/, page);
 });
 
+test("a lesson's pictures have their size, so nothing moves, and drawings load with the page, not when an answer opens", () => {
+  let drawings = 0;
+  for (const path of pages()) {
+    for (const img of readFileSync(`public/${path}`, "utf8").match(/<img src="?\/images\/[^>]*>/g) ?? []) {
+      assert.match(img, /\?v=[0-9a-f]{8}\b.*width=[1-9]\d* height=[1-9]\d*/, `${path}: ${img}`);
+      if (/^<img src="?\S+\.svg/.test(img)) drawings++, assert.doesNotMatch(img, /loading=/, `${path}: ${img}`);
+    }
+  }
+  assert.ok(drawings >= 30, `${drawings} drawings`);
+});
+
 // The goal is the lesson's summary (root ADR 0029).
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
