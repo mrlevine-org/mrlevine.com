@@ -350,6 +350,7 @@ test("an idea is only its question, something to look at, and its answer: no oth
       const [question, ...rest] = idea.split("\n");
       const other = rest.join("\n").replace(/^{{< collapse >}}[\s\S]*?^{{<\/ collapse >}}$/m, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/^!\[.*\]\(.*\)$|^{{< video .*>}}$|^\|.*\|$/gm, "").trim();
       assert.match(question, /\?$/, `${file}: "${question}" is a question`);
+      assert.doesNotMatch(idea, /^{{< collapse >}}\s+(?!1\. )\d+\. /m, `${file}: "${question}" has an answer that starts like a numbered list`);
       assert.equal(other, "", `${file}: "${question}" has other text`);
     }
   }
