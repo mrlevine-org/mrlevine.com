@@ -216,6 +216,7 @@ body:has(.footer-remix) .main .profile {
 .answer summary { margin: 0; padding: 4px 0; cursor: pointer; color: var(--secondary); }
 .md-content .answer > :last-child { margin-bottom: 0; }
 .md-content .answer[open] > summary { margin-bottom: 16px; }
+.md-content h3 + .answer { margin-top: 18px; } /* so it looks as far from its question as from its answer */
 
 /* The whole menu fits on the smallest phones. */
 @media (max-width: 374px) {
