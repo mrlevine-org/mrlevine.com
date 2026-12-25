@@ -247,14 +247,21 @@ body:has(.footer-remix) .main .profile {
 .path > li.idea[data-state="past"]::before { background: var(--secondary); border-color: var(--secondary); color: var(--theme); }
 .path > li.idea[data-state="today"]::before { background: var(--today-accent); border-color: var(--today-accent); color: var(--theme); }
 
-/* Going to another page of the site: one page fades into the next, never through a blank one, and the header stays put.
-   Both halves need the same time and curve, or the page dips. _partials/extend_head.html turns it on, only in browsers we've seen it work in. */
+/* Going to another page of the site: the page fades out, then the next one fades in, over the page's own color, and the header stays put.
+   _partials/extend_head.html turns it on, only in browsers we've seen it work in. */
 html { scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: no-preference) {
   .header { view-transition-name: header; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 250ms; animation-timing-function: ease; }
+  ::view-transition { background: var(--theme); }
+  :root:not([data-theme="dark"]):has(> body.list)::view-transition { background: var(--code-bg); }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: 180ms ease-in both page-out; }
+  ::view-transition-new(root) { animation: 300ms ease-out 180ms both page-in; }
+  ::view-transition-old(header) { display: none; }
+  ::view-transition-new(header) { animation: none; }
   .game-best[data-next] { animation: 300ms ease-out page-in; }
 }
+@keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 
 /* The glossary's letters to jump to, and words with their definitions wherever they're listed. */

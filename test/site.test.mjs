@@ -480,3 +480,10 @@ test("search has each question a lesson asks, and each opens at its place on the
   }
   assert.ok(checked > 450, `only ${checked} questions`);
 });
+
+test("between pages, the old one is gone before the next one comes in (#1081)", () => {
+  const css = readFileSync(`public${readFileSync("public/index.html", "utf8").match(/\/assets\/css\/stylesheet\.\w+\.css/)[0]}`, "utf8");
+  const [, out] = css.match(/::view-transition-old\(root\)\{animation:(\d+)ms[^}]*page-out/);
+  const [, wait] = css.match(/::view-transition-new\(root\)\{animation:\d+ms ease-out (\d+)ms[^}]*page-in/);
+  assert.equal(wait, out);
+});
