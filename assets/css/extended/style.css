@@ -215,6 +215,7 @@ body:has(.footer-remix) .main .profile {
 /* An idea's answer, closed until tapped, like Standards (root ADR 0029). */
 .answer summary { margin: 0; padding: 4px 0; cursor: pointer; color: var(--secondary); }
 .md-content .answer > :last-child { margin-bottom: 0; }
+.md-content .answer[open] > summary { margin-bottom: 16px; }
 
 /* The whole menu fits on the smallest phones. */
 @media (max-width: 374px) {
