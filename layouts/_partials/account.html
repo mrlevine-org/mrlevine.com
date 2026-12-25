@@ -3,9 +3,9 @@
 {{- if eq site.Title "Mr. Levine" }}
 <div class="top-account">
   <button type="button" class="account-in" hidden>Sign in</button>
-  <button type="button" class="account-icon" popovertarget="account" aria-label="Your account" title="Your account" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.25"/><path d="M5.8 19.4a7 7 0 0 1 12.4 0"/></svg></button>
+  <button type="button" class="account-icon" aria-controls="account" aria-expanded="false" aria-label="Your account" title="Your account" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.25"/><path d="M5.8 19.4a7 7 0 0 1 12.4 0"/></svg></button>
 </div>
-<div id="account" class="account" popover>
+<div id="account" class="account" hidden>
   <p class="account-name"></p>
   <button type="button" class="account-out">Sign out</button>
   <p class="account-problem" role="status"></p>
@@ -27,9 +27,24 @@
     const fade = (button, opacity, duration, easing) => button.animate({ opacity }, { duration: still.matches ? 0 : duration, easing, fill: "forwards" });
     const fadeOut = (button) => fade(button, [1, 0], 180, "ease-in");
     const fadeIn = (button) => fade(button, [0, 1], 300, "ease-out");
+    // The drop-down, not a popover, whose fade out didn't show on an iPhone (#1095).
+    let opened = false;
+    const open = async (now) => {
+      if (now === opened) return;
+      opened = now;
+      icon.setAttribute("aria-expanded", now);
+      if (now) {
+        box.hidden = false;
+        fadeIn(box);
+        ask(); // they may have signed out in another tab
+      } else {
+        await fadeOut(box).finished;
+        box.hidden = !opened;
+      }
+    };
     // The button showing fades out, then the other fades in, timed as between pages (style.css).
     const change = async (who) => {
-      if (!who && box.matches(":popover-open")) box.hidePopover();
+      if (!who) open(false);
       const [now, next] = [[signIn, icon].find((button) => !button.hidden), who ? icon : signIn];
       if (now === next) return show(who);
       if (now) await fadeOut(now).finished;
@@ -83,7 +98,13 @@
       }
       signOut.disabled = false;
     });
-    box.addEventListener("toggle", (event) => event.newState === "open" && ask()); // signed out in another tab
+    icon.addEventListener("click", () => open(!opened));
+    addEventListener("pointerdown", ({ target }) => !box.contains(target) && !icon.contains(target) && open(false));
+    addEventListener("keydown", ({ key }) => {
+      if (key !== "Escape" || !opened) return;
+      open(false);
+      icon.focus();
+    });
     // From here, or from a game (games/classroom.js), which forgets its player too.
     addEventListener("signed-out", () => {
       kept.set("");

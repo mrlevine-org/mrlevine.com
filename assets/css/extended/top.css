@@ -18,9 +18,8 @@ body:has(#main #searchInput) .menu .active { font-weight: inherit; text-decorati
 .top-account .account-icon { width: 44px; margin-right: -7px; padding: 7px; }
 .top-account [hidden] { display: none; }
 .top-account svg { display: block; width: 30px; height: 30px; }
-.account { position: absolute; inset: 62px max(var(--gap), calc((100% - var(--nav-width)) / 2)) auto auto; display: none; box-sizing: border-box; width: min(320px, calc(100% - 2 * var(--gap))); margin: 0; padding: 24px; border: 1px solid var(--tertiary); border-radius: 16px; background: var(--entry); color: var(--primary); box-shadow: 0 12px 32px rgb(0 0 0 / 0.3); line-height: 1.4; }
-.account:popover-open { display: block; }
-.header { position: relative; z-index: 1; } /* over the page while the drop-down fades out */
+.account { position: absolute; inset: 62px max(var(--gap), calc((100% - var(--nav-width)) / 2)) auto auto; box-sizing: border-box; width: min(320px, calc(100% - 2 * var(--gap))); margin: 0; padding: 24px; border: 1px solid var(--tertiary); border-radius: 16px; background: var(--entry); color: var(--primary); box-shadow: 0 12px 32px rgb(0 0 0 / 0.3); line-height: 1.4; }
+.header { position: relative; z-index: 1; } /* so the drop-down is over the page */
 .account-name { font-size: 24px; font-weight: 700; overflow-wrap: anywhere; }
 .account-out { width: 100%; height: 48px; margin-top: 20px; border: 1px solid var(--secondary); border-radius: var(--radius); font-size: 18px; cursor: pointer; }
 .account-problem:not(:empty) { margin-top: 12px; }
@@ -43,9 +42,6 @@ body:has(#main #searchInput) .menu .active { font-weight: inherit; text-decorati
 .main.is-arriving { animation: var(--search-in) ease-out var(--search-out) both page-in; }
 body:has(> .is-arriving) { transition: background-color calc(var(--search-out) + var(--search-in)); }
 @media (prefers-reduced-motion: no-preference) {
-  .account { opacity: 0; transition: opacity 180ms ease-in, display 180ms allow-discrete, overlay 180ms allow-discrete; }
-  .account:popover-open { opacity: 1; transition: opacity 300ms ease-out, display 300ms allow-discrete, overlay 300ms allow-discrete; }
-  @starting-style { .account:popover-open { opacity: 0; } }
   .account-problem:not(:empty) { animation: 300ms ease-out page-in; }
   .header-nav .top-search { transition: opacity var(--search-out) ease-in, visibility 0s var(--search-out); }
   body:not(:has(#main #searchInput)) .top-search { transition: opacity var(--search-in) ease-out var(--search-out), visibility 0s; }

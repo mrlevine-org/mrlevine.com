@@ -459,7 +459,7 @@ test("every page's top row has Sign in and the account icon, both hidden until t
   for (const path of pages()) {
     const html = readFileSync(`public/${path}`, "utf8");
     assert.match(html, /<button type=button class=account-in hidden>Sign in<\/button>/, path);
-    assert.match(html, /<button type=button class=account-icon popovertarget=account aria-label="Your account"[^>]* hidden>/, path);
+    assert.match(html, /<button type=button class=account-icon aria-controls=account aria-expanded=false aria-label="Your account"[^>]* hidden>/, path);
   }
   assert.match(readFileSync("layouts/_partials/account.html", "utf8"), /\{\{- if eq site\.Title "Mr\. Levine" \}\}/);
 });
