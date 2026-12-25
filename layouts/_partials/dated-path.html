@@ -1,10 +1,17 @@
-{{- /* Lessons or units as a numbered path, done, next and upcoming: a list of (href, title, first, last, text). The one in progress, or else the next, shows its text. */ -}}
+{{- /* Lessons or units as a numbered path, done, next and upcoming: a list of (href, title, first, last, text, games). The one in progress, or else the next, shows its text. A lesson's games show their progress, filled in by static/games/classroom.js (#910). */ -}}
 {{- $fmt := site.Params.dateFormat | default ":date_long" -}}
 <ol class="path dated-path">
 {{- range . }}
 <li class="idea" data-last="{{ .last }}"><h3><a href="{{ .href }}">{{ .title }}</a></h3>
 {{- with .first }}<p class="dated-path-date">{{ (time.AsTime .) | time.Format $fmt }}{{ end }}{{ if and .last (ne .first .last) }}&nbsp;&nbsp;&ndash;&nbsp;&nbsp;{{ (time.AsTime .last) | time.Format $fmt }}{{ end }}{{ if .first }}</p>{{ end }}
-{{- with .text }}<p class="dated-path-text">{{ . }}</p>{{ end }}</li>
+{{- with .text }}<p class="dated-path-text">{{ . }}</p>{{ end }}
+{{- with .games }}
+<ul class="unit-games">
+{{- range . }}
+<li data-progress="{{ .level }}"><span>{{ .title }} <small>{{ .time }}</small></span><span class="unit-grade"></span><span class="unit-bar" aria-hidden="true"></span></li>
+{{- end }}
+</ul>
+{{- end }}</li>
 {{- end }}
 </ol>
 <script>

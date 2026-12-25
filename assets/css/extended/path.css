@@ -76,3 +76,12 @@ a.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 
   .path > li:not(:last-child)::after, .path > li.idea:not(:last-child)::after { left: -22px; top: 42px; bottom: -26px; }
   .path > li.idea:not(:last-child)::after { bottom: -24px; }
 }
+
+/* A lesson's games on its unit's page, each with a bar that fills to its grade (#910). */
+@property --grade { syntax: "<number>"; inherits: true; initial-value: 0; }
+.post-content .unit-games { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 12px; }
+.post-content .unit-games li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; margin: 0; font-size: 17px; line-height: 1.5; transition: --grade 800ms ease-out; }
+.unit-games small, .unit-grade { color: var(--secondary); font-size: 15px; }
+.unit-grade { font-variant-numeric: tabular-nums; }
+.unit-bar { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--today-accent) 0 0) left / calc(var(--grade) * 1%) 100% no-repeat, var(--tertiary); }
+@media (prefers-reduced-motion: reduce) { .post-content .unit-games li { transition: none; } }

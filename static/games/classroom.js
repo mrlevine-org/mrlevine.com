@@ -29,6 +29,7 @@ export function classroom(game) {
   let account = { available: false, player: null, levels: {} };
   const PENDING = `game:${game}:pending`; // a play finished signed out, saved once its player signs in
   const cards = () => document.querySelectorAll(`[data-game="${game}"]`);
+  let asked = false; // whether classroom has said who is signed in, or isn't there
   let ready = null; // the open start screen's grade and who lines
   let note = ""; // what happened to a play finished before signing in
 
@@ -85,6 +86,11 @@ export function classroom(game) {
     const corner = card.querySelector(".game-best");
     corner.textContent = mine ? `${mine.grade}%` : "";
     corner.dataset.next = !mine ? "play" : mine.grade < 100 ? "again" : "done";
+    // Its bar on a unit's page.
+    for (const row of document.querySelectorAll(`[data-progress="${game}/${card.dataset.level}"]`)) {
+      row.style.setProperty("--grade", mine?.grade ?? 0);
+      row.querySelector(".unit-grade").textContent = mine ? `${mine.grade}%` : asked ? "Not played yet" : "";
+    }
     card.dataset.label ??= card.getAttribute("aria-label");
     card.setAttribute("aria-label", card.dataset.label + (mine ? `. Your grade: ${mine.grade}%` : ". Not played yet"));
     if (ready?.card === card) renderReady();
@@ -183,6 +189,7 @@ export function classroom(game) {
       const { body } = await api(`plays?game=${game}`);
       if (body && "player" in body) account = { available: true, player: body.player, levels: body.levels ?? {} };
     } catch {}
+    asked = true;
     renderAll();
     let pending = null;
     try {

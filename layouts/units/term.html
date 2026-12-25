@@ -32,7 +32,7 @@
     {{- $rows := slice }}
     {{- range . }}
       {{- $date := partial "lesson-date.html" . | default dict }}
-      {{- $rows = $rows | append (dict "href" .RelPermalink "title" .Title "first" $date.first "last" $date.last "text" (.Summary | plainify | htmlUnescape)) }}
+      {{- $rows = $rows | append (dict "href" .RelPermalink "title" .Title "first" $date.first "last" $date.last "text" (.Summary | plainify | htmlUnescape) "games" (partial "lesson-games.html" .)) }}
     {{- end }}
     {{ partial "dated-path.html" $rows }}
     {{- end }}

@@ -482,6 +482,14 @@ test("the Units button lines up with its page's title when there's no day to vie
   assert.match(readFileSync("public/courses/computer-science-discoveries/index.html", "utf8"), /<a href=# id=today class=button title="View Today" hidden>/);
 });
 
+test("a unit's page has a bar for each game its lessons ask for, under the lesson (#910)", () => {
+  const html = readFileSync("public/courses/computer-science-principles/units/lists-loops-and-traversals/index.html", "utf8");
+  const lessons = html.match(/<ol class="path dated-path">.*?<\/ol>/s)[0].split('<li class=idea').slice(1);
+  const bars = lessons.flatMap((row) => [...row.matchAll(/data-progress=(\S+?)>/g)].map(([, level]) => [row.match(/<h3><a [^>]*>([^<]*)/)[1], level]));
+  assert.deepEqual(bars, [["Lists Investigate", "list-tracer/lists"], ["Loops Investigate", "list-tracer/loops"]]);
+  for (const [, level] of bars) assert.ok(html.includes(`data-game=${level.replace("/", " data-level=")} `), `${level}: its square fills the bar in`);
+});
+
 test("the contact form posts to heyyy with a label for every field, and every page's menu links to it (#1066, #1087)", () => {
   const html = readFileSync("public/contact/index.html", "utf8");
   const form = html.slice(html.indexOf("<form"), html.indexOf("</form>"));
