@@ -31,7 +31,7 @@ for (var i = 0; i < cities.length; i++) {
 
 {{< collapse >}}
 
-It prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`. The lists line up, so the same `i` works for both.
+It prints `Miami: 81`, then `Tampa: 78`, then `Ocala: 74`. The lists line up, so the same `i` works for both. It's handy in real apps, but it isn't on the AP exam.
 
 {{</ collapse >}}
 
