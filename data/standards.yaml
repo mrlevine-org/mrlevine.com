@@ -22,8 +22,41 @@ AAP-2.O:
 AAP-2.O.3:
   parent: AAP-2.O
   text: "The exam reference sheet provides FOR EACH item IN aList { <block of statements> }. The variable item is assigned the value of each element of aList sequentially, in order, from the first element to the last element. The code in block of statements is executed once for each assignment of item."
+AAP-3:
+  parent: APCSP
+  text: "Programmers break down problems into smaller and more manageable pieces. By creating procedures and leveraging parameters, programmers generalize processes that can be reused. Procedures allow programmers to draw upon existing code that has already been tested, allowing programmers to write programs more quickly and with more confidence."
+AAP-3.F:
+  parent: AAP-3
+  text: "For simulations: a. Explain how computers can be used to represent real-world phenomena or outcomes. b. Compare the use of simulations with real-world contexts."
+AAP-3.F.1:
+  parent: AAP-3.F
+  text: "Simulations are abstractions of more complex objects or phenomena for a specific purpose."
+AAP-3.F.2:
+  parent: AAP-3.F
+  text: "A simulation is a representation that uses varying sets of values to reflect the changing state of a phenomenon."
+AAP-3.F.3:
+  parent: AAP-3.F
+  text: "Simulations often mimic real-world events with the purpose of drawing inferences, allowing investigation of a phenomenon without the constraints of the real world."
+AAP-3.F.4:
+  parent: AAP-3.F
+  text: "The process of developing an abstract simulation involves removing specific details or simplifying functionality."
+AAP-3.F.5:
+  parent: AAP-3.F
+  text: "Simulations can contain bias derived from the choices of real-world elements that were included or excluded."
+AAP-3.F.6:
+  parent: AAP-3.F
+  text: "Simulations are most useful when real-world events are impractical for experiments (e.g., too big, too small, too fast, too slow, too expensive, or too dangerous)."
+AAP-3.F.7:
+  parent: AAP-3.F
+  text: "Simulations facilitate the formulation and refinement of hypotheses related to the objects or phenomena under consideration."
+AAP-3.F.8:
+  parent: AAP-3.F
+  text: "Random number generators can be used to simulate the variability that exists in the real world."
 
 AP: {parent: CSTA-2017, text: Algorithms & Programming}
 3A-AP-14: {parent: AP, text: "Use lists to simplify solutions, generalizing computational problems instead of repeated use of simple variables."}
 3A-AP-15: {parent: AP, text: "Justify the selection of specific control structures when tradeoffs involve implementation, readability, and program performance and explain the benefits and drawbacks of choices made."}
 3B-AP-10: {parent: AP, text: Use and adapt classic algorithms to solve computational problems.}
+DA: {parent: CSTA-2017, text: "Data & Analysis"}
+3A-DA-12: {parent: DA, text: "Create computational models that represent the relationships among different elements of data collected from a phenomenon or process."}
+3B-AP-23: {parent: AP, text: "Evaluate key qualities of a program through a process such as a code review."}
