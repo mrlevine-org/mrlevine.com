@@ -1,0 +1,11 @@
+{{- /* The games in a lesson's steps, read from its page: a list of (title, time, level), like ("Play Lists", "~5 mins", "list-tracer/lists"). */ -}}
+{{- $games := slice -}}
+{{- range after 1 (split .Content `<li class="step">`) -}}
+  {{- $step := . -}}
+  {{- with findRESubmatch `data-game="([^"]+)" data-level="([^"]+)"` . 1 -}}
+    {{- $title := index (findRESubmatch `(?s)<h3[^>]*>(.*?)</h3>` $step 1) 0 1 | plainify | htmlUnescape -}}
+    {{- $time := index (findRESubmatch `step-time">([^<]*)<` $step 1) 0 1 -}}
+    {{- $games = $games | append (dict "title" $title "time" $time "level" (printf "%s/%s" (index . 0 1) (index . 0 2))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $games -}}
