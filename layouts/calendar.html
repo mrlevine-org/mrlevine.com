@@ -5,7 +5,7 @@
 	<div style="display: flex; align-items: start; gap: var(--card-gap); flex-direction: column;">
 		<h1>{{ .Title }}</h1>
 		<div class="page-links">
-			<a href="#" id="today" style="visibility: hidden" class="button" title="View Today">View Today</a>
+			<a href="#" id="today" class="button" title="View Today" hidden>View Today</a>
 			{{- if eq .Kind "section" }}<a class="button" href="{{ (.GetPage "units").RelPermalink }}">Units</a>{{ end }}
 		</div>
 	</div>
@@ -158,7 +158,7 @@
 		if (highlight) {
 			const id = highlight.id.replace("mon-", "");
 			const target = document.getElementById(id);
-			today.style.visibility = "";
+			today.hidden = false;
 			today.addEventListener("click", (e) => {
 				e.preventDefault();
 				target.scrollIntoView({ behavior: "smooth" });

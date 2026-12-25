@@ -469,6 +469,10 @@ test("every page's search bar links to the search page, with that page ready to 
   assert.ok(readFileSync("public/search/index.html", "utf8").includes(js), "the same script as the search page's own");
 });
 
+test("the Units button lines up with its page's title when there's no day to view (#1085)", () => {
+  assert.match(readFileSync("public/courses/computer-science-discoveries/index.html", "utf8"), /<a href=# id=today class=button title="View Today" hidden>/);
+});
+
 test("the contact form posts to heyyy with a label for every field, and every page's menu links to it (#1066, #1087)", () => {
   const html = readFileSync("public/contact/index.html", "utf8");
   const form = html.slice(html.indexOf("<form"), html.indexOf("</form>"));
