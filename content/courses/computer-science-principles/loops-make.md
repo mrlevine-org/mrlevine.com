@@ -1,26 +1,45 @@
 ---
 title: Loops Make
 units: ["Lists, Loops, and Traversals"]
-summary: Build a Lock Screen Maker app that uses a list and loops to update 20 icons at once.
+summary: Build, debug, and comment an app that uses loops.
 weight: 590
+standards: [3A-AP-15]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Implement programming patterns with loops to develop a functioning app.
-- Recognize the need for programming patterns with loops as part of developing a functioning app.
-- Use debugging skills as part of developing an app.
-- Write comments to clearly explain both the purpose and function of different segments of code within an app.
+## Lesson
+### What am I building today?
+{{< collapse >}}
 
-## Lesson Overview
-### Lock Screen Maker
-The screen is already designed, with 20 icons and several buttons. You write all of the code.
+A Lock Screen Maker. The screen is already designed, with 20 icons and several buttons. You write all of the code.
 
-### One Button, 20 Icons
+{{</ collapse >}}
+
+### How can one button change 20 icons?
+{{< collapse >}}
+
 Each button runs a loop that updates every icon, `"icon0"` to `"icon19"`.
 
 ![A button click runs an onEvent. It starts a loop with i from 0 to 19. Each round picks an item from the list and shows it in the element "icon" + i. The result is 20 icons updated at once.](/images/lock-screen-loop.svg)
+
+{{</ collapse >}}
+
+### What should a comment say?
+{{< collapse >}}
+
+What the code does, and why. Here's one for the dice loop from Loops Practice:
+
+```js {linenos=table}
+// Rolls all 5 dice at once,
+// so the player taps one button.
+for (var i = 0; i < 5; i++) {
+  setText("dice" + i, randomNumber(1, 6));
+}
+```
+
+{{</ collapse >}}
 
 ## Assignment
 {{< path >}}
