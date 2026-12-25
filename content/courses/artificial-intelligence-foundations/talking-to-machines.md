@@ -1,37 +1,28 @@
 ---
 title: Talking to Machines
 units: [Problem Solving With AI]
-summary: Welcome to AI Foundations with Mr. Levine!
+summary: Change a prompt, and explain how AI’s response changes.
 weight: 10
+standards: [HS-ALG-PS-04]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Analyze patterns in AI-generated responses to explain how input prompts influence outputs.
-- Experiment with different prompts to observe how AI’s responses change.
-- Explain that AI models use probability and statistics to generate responses.
-- Refine AI-generated outputs by iterating on prompts and recognizing patterns in responses.
+## Lesson
+### How many U.S. adults use AI chatbots?
+{{< collapse >}}
 
-## Lesson Overview
-### How do you use AI?
+About half: 49% in 2026, up from 33% in 2024 ([Pew Research Center](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/)).
+
 {{% define "Artificial Intelligence (AI)" %}}
-
-#### Have you ever used an AI chatbot (e.g. ChatGPT, Gemini, Copilot, etc.)?
-Guess what percentage of U.S. adults used AI chatbots in 2026.
-
-{{< collapse summary="Click here to reveal the answer." >}}
-
-According to Pew Research Center, 49% of U.S. adults used AI chatbots in 2026, up from 33% in 2024 [[Source](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/)].
 
 {{</ collapse >}}
 
-#### What do you use AI chatbots for?
-Guess what your classmates might have said.
+### What do teens use AI chatbots for?
+{{< collapse >}}
 
-{{< collapse summary="Click here to reveal likely answers." >}}
-
-According to Pew Research Center, likely answers include:
+Mostly to look things up and to get help with schoolwork ([Pew Research Center](https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/)):
 
 | Using AI chatbots...                    | % of U.S. teens ages 13 to 17 |
 |-----------------------------------------|------------------------------:|
@@ -44,38 +35,29 @@ According to Pew Research Center, likely answers include:
 | for casual conversation                 | 16%                           |
 | to get emotional support or advice      | 12%                           |
 
-[[Source](https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/)]
-
 {{</ collapse >}}
 
-### How does AI generate responses?
-{{< collapse summary="Click here to reveal the answer." >}}
+### Why does AI answer the same prompt differently each time?
+{{< collapse >}}
 
-AI generates responses by (in simple terms):
+A calculator follows exact steps, so it always gives the same answer. AI predicts instead:
 
-1. Reading your prompt
-2. Predicting likely responses based on patterns in its training data
-3. Choosing a response based on probability and randomness
+1. It reads your prompt.
+2. It predicts likely responses, based on patterns in its training data.
+3. It picks one, using probability and some randomness.
 
 {{% define "Prompt" %}}
+
 {{% define "Probability" %}}
 
 {{</ collapse >}}
 
-### Can AI make mistakes?
+### Why does AI make mistakes?
+{{< collapse >}}
 
-{{< collapse summary="Click here to reveal the answer." >}}
-
-Yes, AI can make mistakes because it turns your prompt into a simplified representation, which can cause important details to be lost in the process. This abstraction can lead to misunderstandings and incorrect responses.
+It turns your prompt into a simpler version of it, and important details can get lost. Then it can misunderstand you, and answer wrong.
 
 {{% define "Abstraction" %}}
-
-{{</ collapse >}}
-
-### How can you use AI effectively?
-{{< collapse summary="Click here to reveal the answer." >}}
-
-Using AI effectively requires learning how to prompt AI, which you will start experimenting with today.
 
 {{</ collapse >}}
 

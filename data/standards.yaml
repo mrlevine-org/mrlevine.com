@@ -1,8 +1,9 @@
 # The standards lessons teach, with their codes and words copied from Code.org's lesson plans (root ADR 0028).
-# Each names the one above it (parent). The two with a credit are the sets.
+# Each names the one above it (parent). The three with a credit are the sets.
 # AP's words are © College Board and CSTA's are © CSTA (CC BY-NC-SA 4.0): they aren't this site's.
 APCSP: {name: AP Computer Science Principles, credit: "© College Board"}
 CSTA-2017: {name: CSTA Computer Science Standards (2017), credit: "© CSTA, CC BY-NC-SA 4.0"}
+CSTA-2026: {name: CSTA Computer Science Standards (2026), credit: "© CSTA, CC BY-NC-SA 4.0"}
 
 AAP-2:
   parent: APCSP
@@ -111,3 +112,7 @@ AP: {parent: CSTA-2017, text: Algorithms & Programming}
 DA: {parent: CSTA-2017, text: "Data & Analysis"}
 3A-DA-12: {parent: DA, text: "Create computational models that represent the relationships among different elements of data collected from a phenomenon or process."}
 3B-AP-23: {parent: AP, text: "Evaluate key qualities of a program through a process such as a code review."}
+
+ALG: {parent: CSTA-2026, text: "Algorithms and Design"}
+PS: {parent: ALG, text: "Algorithmic Problem Solving"}
+HS-ALG-PS-04: {parent: PS, text: "Describe the differences between deterministic and probabilistic algorithms."}
