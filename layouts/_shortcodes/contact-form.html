@@ -1,0 +1,19 @@
+{{- /* heyyy emails every field to the site's owner, using its name as its label, and replies go to Email (heyyy ADR 0019). A remix not on heyyy needs
+       its own form service here. */ -}}
+<form class="contact-form" method="post" action="/api/form">
+  <input type="hidden" name="_thanks" value="/contact/sent/">
+  <label>Your name <input name="Name" autocomplete="name" required maxlength="100"></label>
+  <label>Your email <input name="Email" type="email" autocomplete="email" required maxlength="200"></label>
+  <label>I'm a…
+    <select name="I'm a" required>
+      <option value="">Choose one</option>
+      {{- range slice "Student" "Parent or guardian" "Teacher" "Someone else" }}
+      <option>{{ . }}</option>
+      {{- end }}
+    </select>
+  </label>
+  <label>Message <textarea name="Message" rows="6" required maxlength="2000"></textarea></label>
+  {{- /* Bots fill in every field; people never see this one. */}}
+  <label class="contact-trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+  <button type="submit" class="button">Send</button>
+</form>

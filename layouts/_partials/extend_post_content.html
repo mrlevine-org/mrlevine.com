@@ -1,5 +1,6 @@
-{{- /* Mentions, then the license, with the CC icons as on the old site. */ -}}
+{{- /* Mentions, then the license, with the CC icons as on the old site. A page not made from Code.org's plans sets hideLicense. */ -}}
 {{ partial "lesson-extras.html" . }}
+{{ if not .Params.hideLicense -}}
 <small class="md-content footer license" style="font-size: 14px; padding: 0;">
   <hr>
   <a href="{{ .Permalink }}">{{ .Title }}</a> &copy; {{ now.Year }} by <a href="{{ site.Home.Permalink }}">{{ site.Title }}</a>
@@ -12,3 +13,4 @@
   <img class="in-text" src="/cc/{{ . }}.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
   {{- end }}
 </small>
+{{- end }}

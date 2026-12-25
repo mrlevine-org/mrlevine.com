@@ -454,3 +454,15 @@ test("search knows each page's kind, with what its look needs, and finds units a
   assert.match(page, /role=status/, "how many results is read out");
   assert.match(page, /aria-label=Search/);
 });
+
+test("the contact form posts to heyyy with a label for every field, and every page's footer links to it (#1066)", () => {
+  const html = readFileSync("public/contact/index.html", "utf8");
+  const form = html.slice(html.indexOf("<form"), html.indexOf("</form>"));
+  assert.match(form, /method=post action=\/api\/form/);
+  assert.match(form, /name=_thanks value=\/contact\/sent\//);
+  for (const name of ["Name", "Email", "Message", "website"]) assert.match(form, new RegExp(`<label[^>]*>[^<]+<(?:input|textarea) name=${name}[ >]`), name);
+  assert.match(form, /<select name="I'm a" required>/);
+  assert.ok(existsSync("public/contact/sent/index.html"));
+  assert.doesNotMatch(html, /adapted from/, "it isn't from Code.org");
+  for (const path of pages()) assert.match(readFileSync(`public/${path}`, "utf8"), /<a href=\/contact\/>Contact<\/a>/, path);
+});

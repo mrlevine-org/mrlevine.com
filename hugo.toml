@@ -48,7 +48,7 @@ theme = "theme"
 
   # A remix changes this link to its own repo, as AGPL asks.
   [params.footer]
-    text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
+    text = "[Contact](/contact/) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
 
   [params.profileMode]
     enabled = true
