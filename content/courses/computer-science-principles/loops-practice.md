@@ -1,36 +1,16 @@
 ---
 title: Loops Practice
 units: ["Lists, Loops, and Traversals"]
-summary: Loops print numbers, fill lists, and update many screen elements, and the iterator variable shows you where a bug hides.
+summary: Write and debug for loops that update many things at once.
 weight: 580
+standards: [AAP-2.K.2, AAP-2.K.3, AAP-2.K.4, AAP-2.K.5, AAP-2.L.1, AAP-2.L.2, AAP-2.L.5, CRD-2.I.3, CRD-2.I.4, 3A-AP-15, 3A-DA-12]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Debug programs that use loops.
-- Use a for-loop to update multiple screen elements at once.
-- Write programs that use for loops with the support of sample code.
-
-## Lesson Overview
-### While and For
-Both print 0 to 99. A for loop packs the start, condition, and update into one line.
-
-```js {linenos=table}
-var i = 0;
-while (i < 100) {
-  console.log(i);
-  i++;
-}
-
-for (var i = 0; i < 100; i++) {
-  console.log(i);
-}
-```
-
-### Fill a List
-`nums` ends as `[0, 2, 4, 6, 8]`:
-
+## Lesson
+### What list does this loop build?
 ```js {linenos=table}
 var nums = [];
 for (var i = 0; i < 5; i++) {
@@ -38,23 +18,61 @@ for (var i = 0; i < 5; i++) {
 }
 ```
 
-### Update Many Screen Elements
-`"dice" + i` makes each ID, from `"dice0"` to `"dice4"`.
+{{< collapse >}}
 
-![Five screen elements named dice0 to dice4. A loop with i equal to 0 through 4 sends each round to the next element, using "dice" + i.](/images/loops-dice-pattern.svg)
+It builds `[0, 2, 4, 6, 8]`. Each round adds one item, `i * 2`, to the end of the list.
 
+{{</ collapse >}}
+
+### How can one loop roll 5 dice?
 ```js {linenos=table}
 for (var i = 0; i < 5; i++) {
   setText("dice" + i, randomNumber(1, 6));
 }
 ```
 
-### Debug a Loop
-Watch `i`. If it counts wrong, check the start, condition, or update.
+{{< collapse >}}
+
+Each round, `"dice" + i` makes the next ID, from `"dice0"` to `"dice4"`:
+
+![Five screen elements named dice0 to dice4. A loop with i equal to 0 through 4 sends each round to the next element, using "dice" + i.](/images/loops-dice-pattern.svg)
+
+{{</ collapse >}}
+
+### How do I find the bug in my loop?
+{{< collapse >}}
+
+Watch `i`. If it counts wrong, check the start, the condition, or the update.
 
 - **Watch panel:** type `i` into the Watch area to see its value each round.
 - **Speed slider:** slow the program down.
 - **Hover:** hover over a block to read how it works.
+
+{{</ collapse >}}
+
+### How far does each AP exam loop move the robot?
+```text
+REPEAT 4 TIMES
+{
+  MOVE_FORWARD()
+}
+
+steps ← 0
+REPEAT UNTIL(steps = 4)
+{
+  MOVE_FORWARD()
+  steps ← steps + 1
+}
+```
+
+{{< collapse >}}
+
+Both move it 4 squares.
+
+- **`REPEAT 4 TIMES`** counts for you, so there's no `i`.
+- **`REPEAT UNTIL`** is the opposite of a while loop: it stops when its condition turns **true**. If the condition is true from the start, the loop never runs.
+
+{{</ collapse >}}
 
 ## Assignment
 {{< path >}}
