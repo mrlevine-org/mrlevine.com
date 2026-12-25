@@ -439,3 +439,17 @@ test("search checks titles, so a word or a lesson comes first by its own name (#
     assert.equal(new URL(fuse.search(query)[0].item.permalink).pathname, address, query);
   }
 });
+
+test("search knows each page's kind, with what its look needs, and finds units and courses (#1061)", () => {
+  const index = JSON.parse(readFileSync("public/index.json", "utf8"));
+  const find = (kind, title) => index.find((item) => item.kind === kind && item.title === title);
+  assert.equal(find("term", "List").definition, "An ordered collection of elements");
+  assert.ok(existsSync(`public${find("game", "List Tracer").image}`));
+  const { first, last, when, course } = find("lesson", "Lists Make");
+  assert.deepEqual([first, last, when, course], ["2026-12-01", "2026-12-10", "Tue, Dec 1 – Thu, Dec 10", "AP Computer Science Principles"]);
+  assert.equal(find("unit", "Lists, Loops, and Traversals").course, "AP Computer Science Principles");
+  assert.ok(find("course", "Computer Fundamentals"));
+  const page = readFileSync("public/search/index.html", "utf8");
+  assert.match(page, /role=status/, "how many results is read out");
+  assert.match(page, /aria-label=Search/);
+});

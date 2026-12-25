@@ -1,0 +1,28 @@
+{{- /* What search looks through: the theme's index, plus each page's kind and what its look needs (assets/js/fastsearch.js). */ -}}
+{{- $fmt := site.Params.dateFormat | default ":date_long" -}}
+{{- $index := slice -}}
+{{- /* A space before each tag keeps the words on either side of it apart. */ -}}
+{{- $pages := site.RegularPages | union (where site.Pages "Kind" "term") | union (where (where site.Pages "Section" "courses") "Layout" "calendar") -}}
+{{- range $pages -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
+    {{- $item := dict "kind" "page" "title" .Title "content" (replaceRE `<` " <" .Content | plainify | htmlUnescape) "permalink" .Permalink "summary" (.Summary | plainify | htmlUnescape) -}}
+    {{- if eq .Kind "term" -}}
+      {{- $item = merge $item (dict "kind" "unit" "course" (site.GetPage (printf "/courses/%s" .Params.course)).Title) -}}
+    {{- else if eq .Section "glossary" -}}
+      {{- $item = merge $item (dict "kind" "term" "definition" (.Params.summary | markdownify)) -}}
+    {{- else if eq .Section "games" -}}
+      {{- $item = merge $item (dict "kind" "game" "image" (printf "games/%s/cover.svg" .File.ContentBaseName | relURL)) -}}
+    {{- else if and (eq .Section "courses") .IsSection -}}
+      {{- $item = merge $item (dict "kind" "course") -}}
+    {{- else if eq .Section "courses" -}}
+      {{- $item = merge $item (dict "kind" "lesson" "course" .Parent.Title) -}}
+      {{- with partial "lesson-date.html" . -}}
+        {{- $when := time.AsTime .first | time.Format $fmt -}}
+        {{- if ne .first .last }}{{ $when = printf "%s – %s" $when (time.AsTime .last | time.Format $fmt) }}{{ end -}}
+        {{- $item = merge $item (dict "first" .first "last" .last "when" $when) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $index = $index | append $item -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}
