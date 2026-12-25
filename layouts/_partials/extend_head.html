@@ -1,8 +1,5 @@
 {{- /* Links open at once: a page is fetched when its link is within a screen of view, so it's ready before a tap (as long as the site lets
-       browsers keep a page, heyyy #1001). Chrome also builds the page when its link is pressed or hovered. Not when the reader asks to save data. */ -}}
-<script type="speculationrules">
-{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}]}, "eagerness": "moderate"}]}
-</script>
+       browsers keep a page, heyyy #1001). Not when the reader asks to save data. */ -}}
 <script type="module">
   if (!navigator.connection?.saveData) {
     const done = new Set([location.pathname]);
@@ -17,4 +14,23 @@
     }, { rootMargin: "100% 0px" });
     for (const link of document.querySelectorAll("a[href]")) if (link.origin === location.origin) near.observe(link);
   }
+</script>
+{{- /* The fade between pages (its timing is in style.css) is on only in browsers where someone has watched it work: Chrome, and Safari with the iPhone
+       browsers built on it. Edge waits for a look on a student's device: opening any page with ?fade turns it on in that tab, in any browser.
+       Arc says it's Chrome, but shows its bare window before a fade. It marks each page with its own colors, sometimes a little after it loads, so
+       this looks again at each press. It runs before the page first shows, because both pages have to ask for the fade. */ -}}
+<script>
+  (() => {
+    let on = navigator.userAgentData?.brands.some(({ brand }) => brand === "Google Chrome")
+      || (/^Apple/.test(navigator.vendor) && /Version\/.*Safari\//.test(navigator.userAgent) && !/EdgiOS|CriOS|FxiOS/.test(navigator.userAgent));
+    try {
+      if (location.search === "?fade") sessionStorage.setItem("fade", "on");
+      on ||= sessionStorage.getItem("fade") === "on";
+    } catch {}
+    if (!on) return;
+    const fade = document.head.appendChild(document.createElement("style"));
+    fade.textContent = "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }";
+    const notInArc = () => getComputedStyle(document.documentElement).getPropertyValue("--arc-palette-title") && fade.remove();
+    for (const event of ["load", "pointerdown", "keydown"]) addEventListener(event, notInArc, true);
+  })();
 </script>
