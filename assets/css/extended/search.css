@@ -15,3 +15,9 @@
 #searchResults .search-cards a { font-weight: 700; }
 #searchResults .search-cards a::after { content: ""; position: absolute; inset: 0; }
 #searchResults .search-cards span { display: block; color: var(--secondary); font-size: 16px; }
+/* A question looks like an idea on a lesson's path, with a question mark for its number. */
+#searchResults .search-questions { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+#searchResults .search-questions li { position: relative; margin: 0; padding-left: 44px; }
+#searchResults .search-questions li::before { content: "?" / ""; position: absolute; left: 0; top: 2px; box-sizing: border-box; width: 32px; height: 32px; border: 2px solid var(--primary); border-radius: 50%; display: grid; place-items: center; color: var(--primary); font-weight: 700; }
+#searchResults .search-questions a { font-size: 20px; font-weight: 700; }
+#searchResults .search-questions span { display: block; color: var(--secondary); font-size: 16px; }

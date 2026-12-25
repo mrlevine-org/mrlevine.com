@@ -466,3 +466,17 @@ test("the contact form posts to heyyy with a label for every field, and every pa
   assert.doesNotMatch(html, /adapted from/, "it isn't from Code.org");
   for (const path of pages()) assert.match(readFileSync(`public/${path}`, "utf8"), /<a href=\/contact\/>Contact<\/a>/, path);
 });
+
+test("search has each question a lesson asks, and each opens at its place on the page (#1072)", () => {
+  const lessons = JSON.parse(readFileSync("public/index.json", "utf8")).filter((item) => item.questions);
+  let checked = 0;
+  for (const { permalink, questions, content } of lessons) {
+    const html = readFileSync(`public${new URL(permalink).pathname}index.html`, "utf8");
+    for (const { id, title } of questions) {
+      assert.ok(html.includes(`<h3 id=${id}>`), `${permalink}#${id}`);
+      assert.ok(content.includes(title), `${title}: its text can be found`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 450, `only ${checked} questions`);
+});
