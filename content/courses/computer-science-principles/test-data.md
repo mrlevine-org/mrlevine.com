@@ -8,5 +8,5 @@ weight: 510
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Data](/units/data)
+- Review the lessons and terms from this unit: [Data](/courses/computer-science-principles/units/data/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

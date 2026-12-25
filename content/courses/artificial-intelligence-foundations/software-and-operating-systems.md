@@ -48,4 +48,4 @@ With a partner, search your iPad or computer to find real examples of operating 
 {{< /path >}}
 
 ## Upcoming Quiz
-To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all seventeen terms [here](/units/hardware-and-software/) listed in alphabetical order after the lessons.
+To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all seventeen terms [here](/courses/artificial-intelligence-foundations/units/hardware-and-software/) listed in alphabetical order after the lessons.

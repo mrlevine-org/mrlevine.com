@@ -8,5 +8,5 @@ weight: 140
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Problem Solving With AI](/units/problem-solving-with-ai)
+- Review the lessons and terms from this unit: [Problem Solving With AI](/courses/artificial-intelligence-foundations/units/problem-solving-with-ai/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

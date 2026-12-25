@@ -203,7 +203,7 @@ For example, a classmate might recommend adding sound effects, improving navigat
 {{< /path >}}
 
 ## Upcoming Quiz
-To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twelve terms [here](/units/intro-to-app-design/) listed in alphabetical order after the lessons.
+To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twelve terms [here](/courses/computer-science-principles/units/intro-to-app-design/) listed in alphabetical order after the lessons.
 
 You also need to know what each of the following commands does. Check out [Code.org's App Lab Documentation](https://studio.code.org/docs/ide/applab) to learn more about each command.
 

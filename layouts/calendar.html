@@ -6,7 +6,7 @@
 		<h1>{{ .Title }}</h1>
 		<div class="page-links">
 			<a href="#" id="today" style="visibility: hidden" class="button" title="View Today">View Today</a>
-			{{- if eq .Kind "section" }}<a class="button" href="{{ printf "units/#%s" .File.ContentBaseName | relURL }}">Units</a>{{ end }}
+			{{- if eq .Kind "section" }}<a class="button" href="{{ (.GetPage "units").RelPermalink }}">Units</a>{{ end }}
 		</div>
 	</div>
 </header>

@@ -1,4 +1,4 @@
-{{- $pages := .Parent.Pages }}
+{{- $pages := .Parent.RegularPages }}
 {{- if and (gt (len $pages) 1) (in $pages . ) }}
 <nav class="paginav">
 	{{- with $pages.Next . }}

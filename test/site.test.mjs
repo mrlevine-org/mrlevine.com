@@ -12,7 +12,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 const norm = (p) => p.replace(/\\/g, "/");
 const markdown = () => walk("content").map(norm).filter((f) => f.endsWith(".md"));
 const isDraft = (file) => /^draft: true$/m.test(readFileSync(file, "utf8").split("\n---")[0]);
-const pages = () => walk("public").map(norm).filter((f) => f.endsWith("index.html") && !f.includes("/page/") && !f.startsWith("public/examples/")).map((f) => f.slice("public/".length));
+const pages = () => walk("public").map(norm).filter((f) => f.endsWith("index.html") && !f.includes("/page/") && !f.startsWith("public/examples/") && !(f.startsWith("public/units/") && /http-equiv=refresh/.test(readFileSync(f, "utf8")))).map((f) => f.slice("public/".length));
 
 test("every lesson and glossary page that isn't a draft keeps its old address", () => {
   let checked = 0;
@@ -85,7 +85,7 @@ test("a No School day has no lesson, and a Shorter Classes day still does", () =
 });
 
 test("AI in the World starts over on 2027-01-04, with its first lesson", () => {
-  const first = readdirSync("content/courses/artificial-intelligence-foundations").filter((f) => !f.startsWith("_"))
+  const first = readdirSync("content/courses/artificial-intelligence-foundations").filter((f) => /^[^_].*\.md$/.test(f))
     .map((f) => ({ f, text: readFileSync(`content/courses/artificial-intelligence-foundations/${f}`, "utf8") }))
     .filter((p) => !isDraft(`content/courses/artificial-intelligence-foundations/${p.f}`))
     .sort((a, b) => Number(a.text.match(/^weight: (\d+)/m)[1]) - Number(b.text.match(/^weight: (\d+)/m)[1]))[0].f.replace(/\.md$/, "");
@@ -105,7 +105,9 @@ test("Iteration's glossary page lists Loops Explore on a card with its course an
 });
 
 test("a unit page is a path of its lessons with their days, then its games and its words, each word linking the lessons that define it", () => {
-  const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
+  const unit = readFileSync("public/courses/computer-science-principles/units/lists-loops-and-traversals/index.html", "utf8");
+  const trail = unit.slice(unit.indexOf("class=breadcrumbs"), unit.indexOf("<h1"));
+  assert.deepEqual([...trail.matchAll(/<a href=\S*?>([^<]+)<\/a>/g)].map((m) => m[1]), ["Home", "Courses", "AP Computer Science Principles", "Units"], "its trail goes through its course");
   const [, lessons, games, words] = unit.split(/<h2 id=(?:lessons|games|vocabulary)>/);
   assert.match(lessons, /<li class=idea data-last=2027-01-04><h3><a href=\S*\/loops-explore\/>Loops Explore<\/a><\/h3><p class=dated-path-date>Mon, Jan 4<\/p>/);
   assert.match(lessons, /Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1&nbsp;&nbsp;&ndash;&nbsp;&nbsp;Thu, Dec 10|Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1\s*–\s*Thu, Dec 10/);
@@ -113,14 +115,18 @@ test("a unit page is a path of its lessons with their days, then its games and i
   assert.match(words, /<strong>Iteration<\/strong><\/summary><p>[\s\S]*?<a href=\/glossary\/condition\/>condition<\/a>[\s\S]*?Found in <a href=\S*\/loops-explore\/>Loops Explore<\/a>/);
 });
 
-test("/units/ lists each course's units in teaching order, and each course links to its own", () => {
-  const units = readFileSync("public/units/index.html", "utf8");
-  const csp = units.slice(units.indexOf("<h2 id=computer-science-principles>"), units.indexOf("<h2 id=artificial-intelligence-foundations>"));
-  assert.deepEqual([...csp.matchAll(/<h3><a href=\S*\/units\/([a-z-]+)\/>/g)].map((m) => m[1]), ["digital-information", "the-internet", "intro-to-app-design", "variables-conditionals-and-functions", "data", "lists-loops-and-traversals"]);
+test("a course's units page lists its units in teaching order, and every old unit address forwards to its course", () => {
+  const listed = (course) => [...readFileSync(`public/courses/${course}/units/index.html`, "utf8").matchAll(/<h3><a href=\S*\/units\/([a-z-]+)\/>/g)].map((m) => m[1]);
+  assert.deepEqual(listed("computer-science-principles"), ["digital-information", "the-internet", "intro-to-app-design", "variables-conditionals-and-functions", "data", "lists-loops-and-traversals"]);
+  let forwarded = 0;
   for (const course of ["computer-science-principles", "artificial-intelligence-foundations", "computer-science-discoveries"]) {
-    assert.match(readFileSync(`public/courses/${course}/index.html`, "utf8"), new RegExp(`class=button href=/units/#${course}>Units`));
-    assert.match(units, new RegExp(`<h2 id=${course}>`));
+    assert.match(readFileSync(`public/courses/${course}/index.html`, "utf8"), new RegExp(`class=button href=/courses/${course}/units/>Units`));
+    for (const unit of readdirSync(`public/courses/${course}/units`, { withFileTypes: true }).filter((file) => file.isDirectory()).map((file) => file.name)) {
+      assert.match(readFileSync(`public/units/${unit}/index.html`, "utf8"), new RegExp(`http-equiv=refresh content="0; url=https://www\\.mrlevine\\.com/courses/${course}/units/${unit}/"`), unit);
+      forwarded++;
+    }
   }
+  assert.equal(forwarded, readdirSync("public/units", { withFileTypes: true }).filter((file) => file.isDirectory()).length, "nothing is left at the old addresses");
 });
 
 test("the last day of a page with endsUnit: true is a diamond (#690, #960)", () => {
@@ -134,7 +140,7 @@ test("the last day of a page with endsUnit: true is a diamond (#690, #960)", () 
 test("a lesson's header has its class day, unit, QR button and the unit's dots; Prev and Next stay in its course (#687)", () => {
   const lesson = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
   assert.match(lesson, /<a href=\/courses\/computer-science-principles\/#2027-01-04 title="View in Calendar">Mon, Jan 4<\/a>/);
-  assert.match(lesson, /<a href=\/units\/lists-loops-and-traversals\/ title="View Unit">Lists, Loops, and Traversals<\/a>/);
+  assert.match(lesson, /<a href=\/courses\/computer-science-principles\/units\/lists-loops-and-traversals\/ title="View Unit">Lists, Loops, and Traversals<\/a>/);
   assert.match(lesson, /class=post-qr-button/);
   assert.equal((lesson.match(/<a class="?unit-progress-dot/g) ?? []).length, 20, "one dot per class day in the unit");
   assert.match(lesson, /class="?unit-progress-dot is-here"? href=\/courses\/computer-science-principles\/loops-explore\//);
@@ -398,7 +404,7 @@ test("a lesson's pictures have their size, so nothing moves, and drawings load w
 test("a lesson with a goal opens with it, and its card shows it (#955)", () => {
   const html = readFileSync("public/courses/computer-science-principles/traversals-practice/index.html", "utf8");
   assert.match(html, /class="post-content md-content">\s*<h2 id=goal>/);
-  const unit = readFileSync("public/units/lists-loops-and-traversals/index.html", "utf8");
+  const unit = readFileSync("public/courses/computer-science-principles/units/lists-loops-and-traversals/index.html", "utf8");
   assert.match(unit, /Traversals Practice[\s\S]{0,200}Debug and write programs that traverse lists\./);
 });
 

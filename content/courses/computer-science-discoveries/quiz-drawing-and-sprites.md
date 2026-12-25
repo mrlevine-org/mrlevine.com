@@ -8,4 +8,4 @@ weight: 375
 {{% param summary %}}
 
 ## Today's Quiz
-Today's quiz covers all of the terms and definitions that you have written in your Unit Journal. You can find all eight terms [here](/units/drawing-and-sprites/) listed in alphabetical order after the lessons.
+Today's quiz covers all of the terms and definitions that you have written in your Unit Journal. You can find all eight terms [here](/courses/computer-science-discoveries/units/drawing-and-sprites/) listed in alphabetical order after the lessons.

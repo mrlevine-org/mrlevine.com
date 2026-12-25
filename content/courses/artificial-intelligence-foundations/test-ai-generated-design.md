@@ -8,5 +8,5 @@ weight: 420
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [AI-Generated Design](/units/ai-generated-design)
+- Review the lessons and terms from this unit: [AI-Generated Design](/courses/artificial-intelligence-foundations/units/ai-generated-design/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

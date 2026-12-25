@@ -8,5 +8,5 @@ weight: 380
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Drawing and Sprites](/units/drawing-and-sprites)
+- Review the lessons and terms from this unit: [Drawing and Sprites](/courses/computer-science-discoveries/units/drawing-and-sprites/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

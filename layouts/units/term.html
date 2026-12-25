@@ -13,11 +13,12 @@
 {{- end }}
 <article class="post-single">
   <header class="post-header">
-    {{ partial "breadcrumbs.html" . }}
+    {{- /* Its trail goes through its course: Home, Courses, the course, Units. */ -}}
+    {{- with site.GetPage (printf "/courses/%s/units" .Params.course) }}
+    {{- $trail := partial "breadcrumbs.html" . | string }}{{ $arrow := index (findRE `(?s)<svg.*?</svg>` $trail 1) 0 }}
+    {{ replace $trail "</nav>" (printf `<a href="%s">%s</a>%s</nav>` .RelPermalink .Title $arrow) | safeHTML }}
+    {{- end }}
     <h1 class="post-title">{{ .Title }}</h1>
-    {{- with $lessons }}{{ with (index . 0).Parent }}
-    <div class="post-meta"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
-    {{- end }}{{ end }}
     {{- if or $games $words }}
     <div class="page-links">
       {{- if $games }}<a class="button" href="#games">Games</a>{{ end }}

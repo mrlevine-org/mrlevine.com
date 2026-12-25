@@ -9,5 +9,5 @@ draft: true
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Building Games](/units/building-games)
+- Review the lessons and terms from this unit: [Building Games](/courses/computer-science-discoveries/units/building-games/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

@@ -8,5 +8,5 @@ weight: 420
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Variables, Conditionals, and Functions](/units/variables-conditionals-and-functions)
+- Review the lessons and terms from this unit: [Variables, Conditionals, and Functions](/courses/computer-science-principles/units/variables-conditionals-and-functions/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

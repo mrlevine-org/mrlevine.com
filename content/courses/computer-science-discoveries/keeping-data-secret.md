@@ -59,4 +59,4 @@ Record the decrypted binary number.
 {{< /path >}}
 
 ## Upcoming Quiz
-To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all ten terms [here](/units/representing-information/) listed in alphabetical order after the lessons.
+To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all ten terms [here](/courses/computer-science-discoveries/units/representing-information/) listed in alphabetical order after the lessons.

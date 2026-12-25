@@ -1,0 +1,16 @@
+{{- /* Each unit lives in its course: /courses/<course>/units/<unit>/. The course is worked out from the lessons that name the unit, so a new unit
+       needs nothing here. Its old address, /units/<unit>/, forwards to it. */ -}}
+{{- $done := dict }}
+{{- range $course := os.ReadDir "content/courses" }}{{ if $course.IsDir }}
+  {{- $folder := printf "content/courses/%s" $course.Name }}
+  {{- range os.ReadDir $folder }}{{ if and (strings.HasSuffix .Name ".md") (ne .Name "_index.md") }}
+    {{- $front := index (split (os.ReadFile (printf "%s/%s" $folder .Name)) "---\n") 1 | transform.Unmarshal (dict "format" "yaml") }}
+    {{- range $front.units }}
+      {{- $name := . }}{{ $unit := anchorize . }}
+      {{- with index $done $unit }}{{ if ne . $course.Name }}{{ errorf "unit %s is in two courses, %s and %s: its address needs one" $unit . $course.Name }}{{ end }}{{ else }}
+        {{- $done = merge $done (dict $unit $course.Name) }}
+        {{- $.AddPage (dict "kind" "term" "path" ($name | lower | replaceRE " " "-") "title" $name "url" (printf "/courses/%s/units/%s/" $course.Name $unit) "aliases" (slice (printf "/units/%s/" $unit)) "params" (dict "course" $course.Name)) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}{{ end }}
+{{- end }}{{ end }}

@@ -131,4 +131,4 @@ _For extra credit, add a dropdown of image names and use it to decorate your quo
 {{< /path >}}
 
 ## Upcoming Quiz
-To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all ten terms [here](/units/variables-conditionals-and-functions/) listed in alphabetical order after the lessons.
+To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all ten terms [here](/courses/computer-science-principles/units/variables-conditionals-and-functions/) listed in alphabetical order after the lessons.

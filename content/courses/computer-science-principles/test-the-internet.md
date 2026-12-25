@@ -8,5 +8,5 @@ weight: 210
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [The Internet](/units/the-internet)
+- Review the lessons and terms from this unit: [The Internet](/courses/computer-science-principles/units/the-internet/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

@@ -10,5 +10,5 @@ weight: 560
 ## Study Guide
 This test is open notes, and you can work together.
 
-- Review the lessons and terms from this unit: [AI-Powered Threats and Defenses](/units/ai-powered-threats-and-defenses)
+- Review the lessons and terms from this unit: [AI-Powered Threats and Defenses](/courses/artificial-intelligence-foundations/units/ai-powered-threats-and-defenses/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

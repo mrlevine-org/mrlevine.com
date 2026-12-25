@@ -68,4 +68,4 @@ You should leave with a full picture of all 3 dilemmas, not just your own.
 {{< /path >}}
 
 ## Upcoming Quiz
-To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twenty terms [here](/units/the-internet/) listed in alphabetical order after the lessons.
+To prepare for your upcoming quiz, study all of the terms and definitions that you have written in your Unit Journal. You can find all twenty terms [here](/courses/computer-science-principles/units/the-internet/) listed in alphabetical order after the lessons.

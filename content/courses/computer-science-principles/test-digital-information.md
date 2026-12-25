@@ -9,5 +9,5 @@ weight: 130
 {{% define "Digital Information" %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Digital Information](/units/digital-information)
+- Review the lessons and terms from this unit: [Digital Information](/courses/computer-science-principles/units/digital-information/)
 - Review your Unit Journal... aka your own personal study guide :bulb:

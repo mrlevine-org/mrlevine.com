@@ -8,5 +8,5 @@ weight: 260
 {{% param summary %}}
 
 ## Study Guide
-- Review the lessons and terms from this unit: [Solving Data Problems](/units/solving-data-problems)
+- Review the lessons and terms from this unit: [Solving Data Problems](/courses/computer-science-discoveries/units/solving-data-problems/)
 - Review your Unit Journal... aka your own personal study guide :bulb:
