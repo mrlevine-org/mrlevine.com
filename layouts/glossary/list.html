@@ -1,0 +1,21 @@
+{{- /* Every word with its definition, A to Z, as on Wikipedia's glossaries: a row of letters to jump to, then each letter's words. */ -}}
+{{- define "main" }}
+{{- $byLetter := dict }}{{ $order := slice }}
+{{- range .RegularPages.ByTitle }}
+  {{- $letter := upper (substr .Title 0 1) }}
+  {{- $byLetter = merge $byLetter (dict $letter (index $byLetter $letter | default slice | append .)) }}{{ $order = $order | append $letter }}
+{{- end }}
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    <nav class="letters" aria-label="Letters">{{ range sort (uniq $order) }}<a href="#{{ lower . }}">{{ . }}</a>{{ end }}</nav>
+  </header>
+  <div class="post-content md-content">
+    {{- range sort (uniq $order) }}
+    <h2 id="{{ lower . }}" class="letter">{{ . }}<a hidden class="anchor" aria-hidden="true" href="#{{ lower . }}">#</a></h2>
+    {{ partial "words.html" (dict "words" (index $byLetter .)) }}
+    {{- end }}
+  </div>
+</article>
+{{- end }}

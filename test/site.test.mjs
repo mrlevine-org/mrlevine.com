@@ -112,7 +112,7 @@ test("a unit page is a path of its lessons with their days, then its games and i
   assert.match(lessons, /<li class=idea data-last=2027-01-04><h3><a href=\S*\/loops-explore\/>Loops Explore<\/a><\/h3><p class=dated-path-date>Mon, Jan 4<\/p>/);
   assert.match(lessons, /Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1&nbsp;&nbsp;&ndash;&nbsp;&nbsp;Thu, Dec 10|Lists Make<\/a><\/h3><p class=dated-path-date>Tue, Dec 1\s*–\s*Thu, Dec 10/);
   assert.deepEqual([...games.matchAll(/class=game-square data-game=list-tracer data-level=(\w+)/g)].map((m) => m[1]), ["lists", "loops"]);
-  assert.match(words, /<strong>Iteration<\/strong><\/summary><p>[\s\S]*?<a href=\/glossary\/condition\/>condition<\/a>[\s\S]*?Found in <a href=\S*\/loops-explore\/>Loops Explore<\/a>/);
+  assert.match(words, /<dt><a href=\/glossary\/iteration\/>Iteration<\/a>(?:<\/dt>)?\s*<dd>[\s\S]*?<a href=\/glossary\/condition\/>condition<\/a>[\s\S]*?Found in <a href=\S*\/loops-explore\/>Loops Explore<\/a>/);
 });
 
 test("a course's units page lists its units in teaching order, and every old unit address forwards to its course", () => {
@@ -398,6 +398,15 @@ test("a lesson's pictures have their size, so nothing moves, and drawings load w
     }
   }
   assert.ok(drawings >= 30, `${drawings} drawings`);
+});
+
+test("the glossary lists every word under its letter, with its definition, and each letter can be jumped to", () => {
+  const html = readFileSync("public/glossary/index.html", "utf8");
+  const words = markdown().filter((file) => /^content\/glossary\/[^_]/.test(file) && !isDraft(file));
+  assert.equal((html.match(/<dt>/g) ?? []).length, words.length);
+  const letters = [...html.matchAll(/<h2 id=(\w) class=letter>/g)].map((m) => m[1]);
+  assert.deepEqual([...html.matchAll(/<a href=#(\w)>/g)].map((m) => m[1]), letters);
+  assert.deepEqual(letters, [...new Set(words.map((file) => readFileSync(file, "utf8").match(/^title: "?(.)/m)[1].toLowerCase()))].sort());
 });
 
 // The goal is the lesson's summary (root ADR 0029).

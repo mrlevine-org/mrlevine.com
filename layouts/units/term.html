@@ -28,7 +28,7 @@
   </header>
   <div class="post-content md-content">
     {{- with $lessons }}
-    <h2 id="lessons">Lessons</h2>
+    <h2 id="lessons">Lessons<a hidden class="anchor" aria-hidden="true" href="#lessons">#</a></h2>
     {{- $rows := slice }}
     {{- range . }}
       {{- $date := partial "lesson-date.html" . | default dict }}
@@ -37,20 +37,13 @@
     {{ partial "dated-path.html" $rows }}
     {{- end }}
     {{- with $games }}
-    <h2 id="games">Games</h2>
+    <h2 id="games">Games<a hidden class="anchor" aria-hidden="true" href="#games">#</a></h2>
     <div class="game-squares">{{ range . }}{{ .squares | safeHTML }}{{ end }}</div>
     {{ range . }}{{ .start | safeHTML }}{{ end }}
     {{- end }}
     {{- with $words }}
-    <h2 id="vocabulary">Vocabulary</h2>
-    {{- range . }}
-    {{- $href := printf `href="%s"` .RelPermalink }}
-    <details class="answer"><summary><strong>{{ .Title }}</strong></summary>
-      <p>{{ .Params.summary | markdownify }}</p>
-      {{- $found := slice }}{{ range $lessons }}{{ if strings.Contains (string .Content) $href }}{{ $found = $found | append . }}{{ end }}{{ end }}
-      {{- with $found }}<p class="game-found">Found in {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>{{ end }}
-    </details>
-    {{- end }}
+    <h2 id="vocabulary">Vocabulary<a hidden class="anchor" aria-hidden="true" href="#vocabulary">#</a></h2>
+    {{ partial "words.html" (dict "words" . "lessons" $lessons) }}
     {{- end }}
   </div>
 </article>

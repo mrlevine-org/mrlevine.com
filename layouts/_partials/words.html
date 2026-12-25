@@ -1,0 +1,12 @@
+{{- /* Words with their definitions, the same wherever they're listed: dict "words" (glossary pages), and on a unit's page "lessons" (its lessons), so
+       each word says which of them define it. */ -}}
+{{- $lessons := .lessons -}}
+<dl class="words">
+  {{- range .words }}
+  <dt><a href="{{ .RelPermalink }}">{{ .Title }}</a></dt>
+  <dd>{{ .Params.summary | markdownify }}
+    {{- $href := printf `href="%s"` .RelPermalink }}{{ $found := slice }}{{ range $lessons }}{{ if strings.Contains (string .Content) $href }}{{ $found = $found | append . }}{{ end }}{{ end }}
+    {{- with $found }}<p class="game-found">Found in {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>{{ end }}
+  </dd>
+  {{- end }}
+</dl>
