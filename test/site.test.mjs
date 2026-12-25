@@ -127,6 +127,7 @@ test("a course's units page lists its units in teaching order, and every old uni
     }
   }
   assert.equal(forwarded, readdirSync("public/units", { withFileTypes: true }).filter((file) => file.isDirectory()).length, "nothing is left at the old addresses");
+  assert.doesNotMatch(readFileSync("public/sitemap.xml", "utf8"), /mrlevine\.com\/units\//, "the sitemap has only the new addresses");
 });
 
 test("the last day of a page with endsUnit: true is a diamond (#690, #960)", () => {
