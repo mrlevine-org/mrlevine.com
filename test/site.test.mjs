@@ -429,3 +429,13 @@ test("Traversals Practice's ideas are a path of 4, before the assignment's, and 
   assert.match(html.slice(html.indexOf("id=assignment>")), /<ol class=path>\s*<li class="?step[^>]*>/);
   assert.doesNotMatch(read("binary-numbers"), /class=idea/);
 });
+
+test("search checks titles, so a word or a lesson comes first by its own name (#1058)", () => {
+  const module = { exports: {} };
+  new Function("module", "exports", readFileSync("../../packages/theme/assets/js/fuse.basic.min.js", "utf8"))(module, module.exports);
+  const { fuseopts } = JSON.parse(execSync("hugo config --format json")).params;
+  const fuse = new module.exports(JSON.parse(readFileSync("public/index.json", "utf8")), { ...fuseopts, ignoreLocation: true });
+  for (const [query, address] of [["list", "/glossary/list/"], ["binary", "/glossary/binary/"], ["encryption", "/courses/artificial-intelligence-foundations/encryption/"], ["list tracer", "/games/list-tracer/"]]) {
+    assert.equal(new URL(fuse.search(query)[0].item.permalink).pathname, address, query);
+  }
+});

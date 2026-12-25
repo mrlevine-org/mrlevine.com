@@ -77,4 +77,5 @@ theme = "theme"
 
   [params.fuseOpts]
     threshold = 0.2
-    keys = ["name", "summary", "content"]
+    # A title counts most, then the summary, then the rest of the page.
+    keys = [{ name = "title", weight = 3 }, { name = "summary", weight = 2 }, { name = "content", weight = 1 }]
