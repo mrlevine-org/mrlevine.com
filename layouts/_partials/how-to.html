@@ -1,0 +1,52 @@
+{{- /* How to use each place a lesson's steps name, as a popup its badge opens (root ADR 0031). Kept out of .Content, so search doesn't read them. */ -}}
+{{- $places := findRE `step-place is-\w+` .Content | uniq -}}
+{{- if $places }}
+{{- $lesson := .File.ContentBaseName }}{{ $rows := dict }}
+{{- $rows = dict "journal" (slice (slice "Folder" .Parent.Title) (slice "Note" (index (last 1 .Params.units) 0)) (slice "Heading" .Title)) }}
+{{- with index hugo.Data.code_org .Parent.File.ContentBaseName }}{{ $course := .course }}
+  {{- range .units }}{{ $unit := . }}{{ with index .lessons $lesson }}
+    {{- $rows = merge $rows (dict "code" (slice (slice "Course" $course) (slice "Unit" (printf "%s: %s" $unit.number $unit.name)) (slice "Lesson" (printf "%v: %s" . (strings.TrimPrefix "Project: " $.Title))))) }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- range slice
+  (dict "place" "code" "title" "Open Code.org" "before" "<p>Click <strong>Launch Code.org</strong> in Canvas Modules, or your work can’t be graded.</p>" "after" (printf `<a class="how-to-go" href="%s" target="_blank" rel="noopener">Open Canvas</a>` site.Params.canvas))
+  (dict "place" "journal" "title" "Open your Unit Journal" "before" "<p>In <strong>Notability</strong>, open:</p>" "after" "<p>New note? Put your first and last name at the top.</p>")
+  (dict "place" "game" "title" "Play a Game" "before" "<ol><li><strong>Sign in</strong>, or your plays can’t be graded.</li><li>Tap the square, then <strong>Start</strong>.</li><li>Play again to raise your grade.</li></ol>" "after" "") }}
+{{- if in $places (printf "step-place is-%s" .place) }}
+<dialog class="how-to" id="how-to-{{ .place }}" aria-labelledby="how-to-{{ .place }}-title">
+  <div class="how-to-box">
+    <h2 id="how-to-{{ .place }}-title">{{ .title }}</h2>
+    <button type="button" class="how-to-close" aria-label="Close">×</button>
+    {{ .before | safeHTML }}
+    {{- with index $rows .place }}
+    <table>{{ range . }}<tr><th scope="row">{{ index . 0 }}</th><td>{{ index . 1 }}</td></tr>{{ end }}</table>
+    {{- end }}
+    {{ .after | safeHTML }}
+  </div>
+</dialog>
+{{- end }}
+{{- end }}
+<script>
+  {
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // Fades as pages do (style.css). The dialog is the dark behind its box too, so one fade covers both.
+    const fade = (dialog, opacity, duration, easing) => dialog.animate({ opacity }, { duration: still.matches ? 0 : duration, easing, fill: "forwards" }).finished;
+    const close = async (dialog) => {
+      await fade(dialog, [1, 0], 180, "ease-in");
+      dialog.close();
+    };
+    addEventListener("click", ({ target }) => {
+      const badge = target.closest("button.step-place");
+      if (badge) {
+        const dialog = document.getElementById(`how-to-${badge.dataset.place}`);
+        dialog.showModal();
+        fade(dialog, [0, 1], 300, "ease-out");
+      } else if (target.matches(".how-to, .how-to-close")) close(target.closest(".how-to"));
+    });
+    for (const dialog of document.querySelectorAll(".how-to")) dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close(dialog);
+    });
+  }
+</script>
+{{- end }}

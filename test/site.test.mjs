@@ -224,7 +224,7 @@ test("a lesson has its level's square, and each level's start screen links the o
 });
 
 // A lesson's assignment as a path (root ADR 0023, #850).
-test("Loops Explore's assignment is a path of 3 steps, each with its place and time, and the places' how-to pages exist", () => {
+test("Loops Explore's assignment is a path of 3 steps, each with its place and time, and a popup for each place", () => {
   const html = readFileSync("public/courses/computer-science-principles/loops-explore/index.html", "utf8");
   const path = html.slice(html.indexOf("<ol class=path>"), html.indexOf("</ol></div>", html.indexOf("<ol class=path>")));
   const steps = path.split(/<li class="?step[^>]*>/).slice(1);
@@ -235,8 +235,7 @@ test("Loops Explore's assignment is a path of 3 steps, each with its place and t
   }
   assert.match(steps[0], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
   assert.match(steps[2], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
-  for (const page of ["how-to/unit-journal", "how-to/code-org", "how-to/games"]) assert.ok(existsSync(`public/${page}/index.html`), page);
-  assert.match(path, /href=\/how-to\/code-org\//);
+  assert.deepEqual([...html.matchAll(/<dialog class=how-to id=how-to-(\w+)/g)].map(([, place]) => place), ["code", "journal"], "only for its own places");
 });
 
 // Every assignment is a path whose times fit its class days (root ADR 0023, 0024, #852).
@@ -286,10 +285,22 @@ test("a lesson's step times add up to at most 40 minutes a class day once trimme
   }
 });
 
-test("a step in two places shows one split badge, and each place's badge links to its how-to page (#857)", () => {
+test("a step in two places shows one split badge, and each place's badge opens its popup (#857, #1104)", () => {
   const html = readFileSync("public/courses/artificial-intelligence-foundations/how-ai-uses-data/index.html", "utf8");
-  assert.match(html, /<span class=step-places><a class="step-place is-code" href=\/how-to\/code-org\/ aria-label="How to use Code.org">Code.org<\/a><a class="step-place is-journal" href=\/how-to\/unit-journal\/ aria-label="How to use Unit Journal">Unit Journal<\/a><\/span>/);
+  assert.match(html, /<span class=step-places><button type=button class="step-place is-code" data-place=code aria-haspopup=dialog aria-label="How to use Code.org">Code.org<\/button>\s*<button type=button class="step-place is-journal" data-place=journal aria-haspopup=dialog aria-label="How to use Unit Journal">Unit Journal<\/button>\s*<\/span>/);
   assert.doesNotMatch(html, /step-then|class=step-how/);
+});
+
+test("every lesson with a Code.org step says its course, unit and lesson there, and search doesn't read the popups (#1104)", () => {
+  let popups = 0;
+  for (const file of lessons()) {
+    const html = readFileSync(`public/${file.replace(/^content\//, "").replace(/\.md$/, "")}/index.html`, "utf8");
+    if (!html.includes("data-place=code")) continue;
+    assert.match(html, /<th scope=row>Course<\/th><td>[^<]+<\/td><\/tr><tr><th scope=row>Unit<\/th><td>\d+[a-z]?: [^<]+<\/td><\/tr><tr><th scope=row>Lesson<\/th><td>\d+: /, file);
+    popups++;
+  }
+  assert.ok(popups > 130, `only ${popups} popups`);
+  assert.doesNotMatch(readFileSync("public/index.json", "utf8"), /Launch Code\.org in Canvas|\/how-to\//);
 });
 
 test("/games/ lists Finish the Sentence, whose page has a square for each level and its script, and its old address forwards", () => {

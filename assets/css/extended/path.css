@@ -50,13 +50,15 @@
   padding: 0 10px 0 8px;
   border: 2px solid currentColor;
   border-radius: 12px;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 .step-places > .step-place:not(:only-child):first-child { border-radius: 12px 0 0 12px; }
 .step-places > .step-place:not(:only-child):last-child { border-radius: 0 12px 12px 0; border-left: 0; }
 .step-place::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
-.post-content a.step-place { box-shadow: none; text-decoration: none; }
-a.step-place::after { content: "\203A"; font-size: 16px; line-height: 1; margin-left: 2px; }
-a.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.step-place::after { content: "\203A"; font-size: 16px; line-height: 1; margin-left: 2px; }
+.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .step-place.is-game { color: var(--place-game); }
 .step-place.is-journal { color: var(--place-journal); }
 .step-place.is-code { color: var(--place-code); }
@@ -85,3 +87,18 @@ a.step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 
 .unit-grade { font-variant-numeric: tabular-nums; }
 .unit-bar { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--today-accent) 0 0) left / calc(var(--grade) * 1%) 100% no-repeat, var(--tertiary); }
 @media (prefers-reduced-motion: reduce) { .post-content .unit-games li { transition: none; } }
+
+/* A place's popup (how-to.html): the dialog is the dark behind its box, so both fade as one. */
+.how-to { width: 100%; height: 100%; max-width: none; max-height: none; padding: 16px; border: 0; background: rgb(0 0 0 / 0.6); color: var(--primary); overflow: auto; overscroll-behavior: contain; }
+.how-to[open] { display: grid; place-items: center; }
+.how-to::backdrop { background: none; }
+.how-to-box { position: relative; box-sizing: border-box; width: min(100%, 420px); padding: 20px 24px 24px; border: 1px solid var(--secondary); border-radius: 14px; background: var(--entry); font-size: 18px; line-height: 1.5; }
+.how-to h2 { margin: 0 40px 8px 0; font-size: 22px; line-height: 1.3; }
+.how-to-close { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.how-to .how-to-box ol { margin: 0; padding-left: 24px; list-style: decimal; }
+.how-to table { width: 100%; margin: 12px 0; border-collapse: collapse; }
+.how-to :is(th, td) { padding: 6px 12px; border: 1px solid var(--tertiary); text-align: left; }
+.how-to th { width: 1%; color: var(--secondary); font-weight: 400; }
+.how-to td { font-weight: 700; }
+.how-to-go { display: inline-block; padding: 8px 18px; border-radius: var(--radius); background: var(--primary); color: var(--theme); font-weight: 700; }
+.how-to :is(.how-to-go, .how-to-close):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

@@ -1,0 +1,192 @@
+# Where each lesson is on Code.org, for its popup (#1104): the course students click, then its unit and lesson numbers, which differ from ours. From Code.org's public course pages.
+computer-science-principles:
+  course: Computer Science Principles
+  units:
+    - number: "1"
+      name: Digital Information
+      lessons:
+        welcome-to-csp: 1
+        representing-information: 2
+        circle-square-patterns: 3
+        binary-numbers: 4
+        overflow-and-rounding: 5
+        representing-text: 6
+        black-and-white-images: 7
+        color-images: 8
+        lossless-compression: 9
+        lossy-compression: 10
+        intellectual-property: 11
+        project-digital-information-dilemmas: 12
+    - number: "2"
+      name: The Internet
+      lessons:
+        welcome-to-the-internet: 1
+        building-a-network: 2
+        the-need-for-addressing: 3
+        routers-and-redundancy: 4
+        packets: 5
+        http-and-dns: 6
+    - number: "3"
+      name: Intro to App Design
+      lessons:
+        introduction-to-apps: 1
+        introduction-to-design-mode: 2
+        project-designing-an-app-part-1: 3
+        the-need-for-programming-languages: 4
+        intro-to-programming: 5
+        debugging: 6
+        project-designing-an-app-part-2: 7
+    - number: "4"
+      name: Variables, Conditionals, and Functions
+      lessons:
+        variables-explore: 1
+        variables-investigate: 2
+        variables-practice: 3
+        variables-make: 4
+        conditionals-explore: 5
+        conditionals-investigate: 6
+        conditionals-practice: 7
+        conditionals-make: 8
+        functions-explore-and-investigate: 9
+        functions-practice: 10
+        functions-make: 11
+        project-decision-maker-app: 12
+    - number: "5"
+      name: Data
+      lessons:
+        learning-from-data: 1
+        exploring-one-column: 2
+        filtering-and-cleaning-data: 3
+        exploring-two-columns: 4
+        big-open-and-crowdsourced-data: 5
+        machine-learning: 6
+        algorithmic-bias: 7
+        project-tell-a-data-story: 8
+    - number: "6"
+      name: Lists, Loops, and Traversals
+      lessons:
+        lists-explore: 1
+        lists-investigate: 2
+        lists-practice: 3
+        lists-make: 4
+        loops-explore: 5
+        loops-investigate: 6
+        loops-practice: 7
+        loops-make: 8
+        traversals-explore: 9
+        traversals-investigate: 10
+        traversals-practice: 11
+artificial-intelligence-foundations:
+  course: AI Foundations Year 1
+  units:
+    - number: "1"
+      name: Problem Solving with AI
+      lessons:
+        talking-to-machines: 1
+        beyond-words: 2
+        the-ais-brain: 3
+        smart-or-just-predictable: 4
+        uncovering-contradictions: 5
+        understanding-bias: 6
+        ais-wild-imagination: 7
+        debugging-and-refining-outputs: 8
+        ai-as-a-co-creator: 9
+        remixing-creativity-and-originality: 10
+        ownership-ethics-and-creativity: 11
+        ais-role-in-society: 12
+        project-ai-time-capsule: 13
+    - number: "2"
+      name: AI and the Systems That Power It
+      lessons:
+        introduction-to-computer-systems: 1
+        hardware: 2
+        troubleshooting-and-optimizing-hardware: 3
+        software-and-operating-systems: 4
+        troubleshooting-and-optimizing-software: 5
+        build-a-computer-system: 6
+        data-in-computer-systems: 7
+        processing-data-in-a-system: 8
+        how-ai-uses-data: 9
+        iot-and-emerging-technologies: 10
+        user-testing: 11
+        just-because-we-can-should-we: 12
+        project-sustainable-systems: 13
+    - number: "4"
+      name: AI-Powered Threats and Defenses
+      lessons:
+        introduction-to-cybersecurity: 1
+        cybersecurity-threats: 2
+        phishing-and-password-attacks: 3
+        phishing-with-ai: 4
+        successful-cybersecurity-stories: 5
+        confidentiality-integrity-and-availability: 6
+        authentication-authorization-and-accounting: 7
+        aaa-and-ai: 8
+        encryption: 9
+    - number: "6"
+      name: AI-Generated Design
+      lessons:
+        welcome-to-web-apps: 1
+        the-users-experience: 2
+        build-your-first-web-page-with-ai: 3
+        finding-your-style: 4
+        brand-identity: 5
+        intro-to-css: 6
+        meet-your-user: 7
+        site-maps: 8
+        accessibility-in-design: 9
+        wireframes: 10
+        from-wireframes-to-layouts: 11
+        designing-for-responsiveness: 12
+        project-digital-magazine: 13
+    - number: "12"
+      name: AI History (AI Ready Skills Prep)
+      lessons:
+        milestones-and-eras-of-ai: 1
+        the-people-who-shaped-ai: 2
+computer-science-discoveries:
+  course: Computer Science Discoveries
+  units:
+    - number: "1"
+      name: Problem Solving and Computing
+      lessons:
+        intro-to-problem-solving: 1
+        input-and-output: 5
+        processing: 6
+        storage: 7
+    - number: "3b"
+      name: Interactive Animations and Games
+      lessons:
+        programming-for-a-purpose: 1
+        plotting-shapes: 2
+        drawing-in-game-lab: 3
+        shapes-and-parameters: 4
+        variables: 5
+        random-numbers: 6
+        mini-project-robot-faces: 7
+        sprites: 8
+        sprite-properties: 9
+        text: 10
+        mini-project-captioned-scenes: 11
+        the-draw-loop: 12
+        sprite-movement: 13
+        mini-project-animation: 14
+        conditionals: 15
+        keyboard-input: 16
+        mouse-input: 17
+        project-interactive-card: 18
+        velocity: 19
+        collision-detection: 20
+        mini-project-side-scroller: 21
+        complex-sprite-movement: 22
+        collisions: 23
+        mini-project-flyer-game: 24
+        functions: 25
+        the-game-design-process: 26
+        using-the-game-design-process: 27
+    - number: "5"
+      name: Data and Society
+      lessons:
+        representing-images: 4
+        structuring-data: 10
+        data-and-machine-learning: 15

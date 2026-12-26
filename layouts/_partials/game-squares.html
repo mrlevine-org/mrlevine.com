@@ -10,7 +10,7 @@ and the rest apart. Its lessons are matched in RawContent, not Content: a lesson
   {{- end -}}
 {{- end -}}
 {{- $arrow := `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>` -}}
-{{- $start := printf `<template data-start="%s"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="%s">Games</a>%s<a href="%s">%s</a>%s</nav><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p><a href="%s">How every game works</a></p></details></template>
+{{- $start := printf `<template data-start="%s"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="%s">Games</a>%s<a href="%s">%s</a>%s</nav><p class="game-how">%s</p><p class="game-time">%s</p><p class="game-found">Found in %s</p><details class="answer"><summary><strong>How it works</strong></summary>%s<p>Your grade is your best play, plus 10%% for each other good play, up to 100%%.</p></details></template>
 <noscript><p>Playing needs JavaScript.</p></noscript>
-<script type="module" src="%s"></script>` $game $page.Parent.RelPermalink $arrow $page.RelPermalink $page.Title $arrow $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) ("how-to/games/" | relURL) (printf "games/%s/game.js" $game | relURL) -}}
+<script type="module" src="%s"></script>` $game $page.Parent.RelPermalink $arrow $page.RelPermalink $page.Title $arrow $page.Params.how $page.Params.time $found ($page.Params.works | $page.RenderString (dict "display" "block")) (printf "games/%s/game.js" $game | relURL) -}}
 {{- return dict "squares" $squares "start" $start -}}

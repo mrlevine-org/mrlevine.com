@@ -48,6 +48,8 @@ theme = "theme"
   ShowBreadCrumbs = true
   ShowPostNavLinks = true
   dateFormat = "Mon, Jan 2"
+  # Where the Code.org popup's button goes. A remix sets its own school's.
+  canvas = "https://mccarthyhigh.instructure.com/"
   # The glossary's mentions and the lessons are pages of the site's own sections.
   mainSections = ["courses"]
 

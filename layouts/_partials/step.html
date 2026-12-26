@@ -1,8 +1,5 @@
 {{- /* One step of a lesson's path (root ADR 0023, 0024): dict "page" "place" ("game", "journal", "code", or two) "time" "title" "body" (HTML). */ -}}
-{{- $places := dict
-  "game" (dict "name" "Game" "how" "how-to/games/")
-  "journal" (dict "name" "Unit Journal" "how" "how-to/unit-journal/")
-  "code" (dict "name" "Code.org" "how" "how-to/code-org/") -}}
+{{- $places := dict "game" "Game" "journal" "Unit Journal" "code" "Code.org" -}}
 {{- if not .time }}{{ errorf "step: every step has a time, like time=\"~5 mins\" (%s)" .page.File.Path }}{{ end -}}
 <li class="step">
 <div class="step-top">
@@ -10,11 +7,7 @@
 {{- range split .place " " -}}
   {{- $place := index $places . -}}
   {{- if not $place }}{{ errorf "step: place %q is not game, journal or code (%s)" . $.page.File.Path }}{{ end -}}
-  {{- if $place.how -}}
-  <a class="step-place is-{{ . }}" href="{{ $place.how | relURL }}" aria-label="How to use {{ $place.name }}">{{ $place.name }}</a>
-  {{- else -}}
-  <span class="step-place is-{{ . }}">{{ $place.name }}</span>
-  {{- end -}}
+  <button type="button" class="step-place is-{{ . }}" data-place="{{ . }}" aria-haspopup="dialog" aria-label="How to use {{ $place }}">{{ $place }}</button>
 {{- end -}}
 </span>
 <span class="step-time">{{ .time }}</span>
