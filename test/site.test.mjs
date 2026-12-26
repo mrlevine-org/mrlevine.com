@@ -365,7 +365,7 @@ test("Traversals Practice asks 4 questions, each with a closed answer, and the c
   assert.ok(ideas[1].indexOf("cities") < ideas[1].indexOf("<details"));
 });
 
-test("an idea is only its question, something to look at, and its answer: no other text (#974)", () => {
+test("an idea is only its question, the terms it needs, something to look at, and its answer: no other text (#974)", () => {
   const course = "content/courses";
   const lessons = readdirSync(course, { recursive: true }).filter((file) => file.endsWith(".md")).map((file) => [file, readFileSync(join(course, file), "utf8")]).filter(([, text]) => text.includes("{{< goal >}}"));
   assert.ok(lessons.length > 0);
@@ -374,7 +374,7 @@ test("an idea is only its question, something to look at, and its answer: no oth
     assert.equal(above.trim(), "", `${file}: question 1 comes first`);
     for (const idea of ideas) {
       const [question, ...rest] = idea.split("\n");
-      const other = rest.join("\n").replace(/^{{< collapse >}}[\s\S]*?^{{<\/ collapse >}}$/m, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/^!\[.*\]\(.*\)$|^{{< video .*>}}$|^\|.*\|$/gm, "").trim();
+      const other = rest.join("\n").replace(/^{{< collapse >}}[\s\S]*?^{{<\/ collapse >}}$/m, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/^!\[.*\]\(.*\)$|^{{< video .*>}}$|^{{% define ".*" %}}$|^\|.*\|$/gm, "").trim();
       assert.match(question, /\?$/, `${file}: "${question}" is a question`);
       assert.doesNotMatch(idea, /^{{< collapse >}}\s+(?!1\. )\d+\. /m, `${file}: "${question}" has an answer that starts like a numbered list`);
       assert.equal(other, "", `${file}: "${question}" has other text`);
