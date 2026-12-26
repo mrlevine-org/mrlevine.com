@@ -28,7 +28,8 @@ Mr. Levine's classes at www.mrlevine.com (root [ADR 0015](../../docs/adr/0015-po
 - **Question of the Day** (`{{< question-of-the-day question="..." hint="..." >}}`): a `hint` is one short line pointing to where the answer is, never extra work. Don't change it in a lesson already taught: journals are graded against it.
 - **Visuals:** at least one simple SVG in `static/images/`, placed beside what it explains, with alt text saying what it shows. Trim its `viewBox` to what's drawn, so it starts where the text and code do. Draw it for light mode on a transparent background in mid-tones, because dark mode inverts it.
 - **Code:** a fenced block with `js {linenos=table}`.
-- **Videos** have captions. Say in the chat where you found anything you added, and whether you changed it.
+- **Videos** play on the site, with captions. Never link to YouTube. If an old lesson only names or links a video, leave it out: Mr. Levine chose not to show it. For a new lesson, suggest downloading the video, and ask before uploading it.
+- **Sources:** say in the chat where you found anything you added, and whether you changed it.
 - **A lesson already taught** (check the calendar) keeps its tips and wording until its course runs again.
 
 ## Rules
