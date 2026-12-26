@@ -1,141 +1,96 @@
 ---
 title: The AI's Brain
 units: [Problem Solving With AI]
-summary: AI makes better predictions with more context.
+summary: Explain how AI learns to predict words, and test how more context changes its answers.
 weight: 30
 days: 2
+standards: [HS-ALG-ML-07, HS-ALG-PS-04]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Analyze how training data shapes AI behavior and biases.
-- Evaluate how AI’s learning affects accuracy and reliability.
-- Experiment with AI responses to identify learning patterns.
-- Explain how AI models, especially LLMs, use neural networks and training data.
+## Lesson
+### How can you guess what a friend will text next?
+{{< collapse >}}
 
-## Lesson Overview
-### How do you predict future events?
-Think of a time you predicted:
+You've read so many of their texts that you know their patterns. AI learns the same way: it finds patterns in millions of examples, then predicts what comes next.
 
-- What would happen to a character in a book or movie
-- Which team would win a sports game
-- Something else
-
-{{< collapse summary="Click here to reveal the answer." >}}
-
-Your brain helps you notice patterns based on what you have experienced before.
-
-{{</ collapse >}}
-
-### How is AI's brain similar to your brain?
-{{< collapse summary="Click here to reveal the answer." >}}
-
-- Both process an enormous amount of data.
-- Both predict based on pattern recognition.
-- Both are able to make better predictions with more data.
-
-{{</ collapse >}}
-
-### How do AI chatbots work?
-{{< collapse summary="Click here to reveal the answer." >}}
-
-_Watch "How Chatbots and Large Language Models Work" on YouTube_
-
-{{% define "Neural Network" %}}
-{{% define "Large Language Model (LLM)" %}}
 {{% define "Training Data" %}}
+
 {{% define "Training" %}}
 
 {{</ collapse >}}
 
-### What is the difference between LLMs and typical neural networks?
-{{< collapse summary="Click here to reveal the answer." >}}
+### What does AI have instead of a brain?
+{{< collapse >}}
 
-Unlike a typical neural network which trains on a specific task, like how to recognize faces or images, an LLM is trained on the largest amount of information possible, such as everything available on the Internet.
+A network of small math steps, called neurons. Each one passes its result to the next, until the network predicts a word.
+
+![The words "The students opened their" go into a network of connected circles, and the word "books" comes out.](/images/neural-network.svg)
+
+{{% define "Neural Network" %}}
 
 {{</ collapse >}}
 
-### Why is it important for the AI to look at longer sequences such as sentences or paragraphs? (Day 2)
-{{< collapse summary="Click here to reveal the answer." >}}
+### How can one chatbot answer almost anything?
+{{< collapse >}}
 
-{{% param summary %}}
+Most neural networks learn one job, like recognizing faces. A chatbot's network learns from a huge amount of text about almost everything.
+
+{{% define "Large Language Model (LLM)" %}}
+
+{{</ collapse >}}
+
+### Can AI learn the wrong thing?
+{{< collapse >}}
+
+Yes. If its training data is wrong, unfair, or missing people, its answers will be too. People rate its answers to help fix this, but they can't catch everything.
+
+{{</ collapse >}}
+
+### Why does AI answer better when you tell it more?
+{{< collapse >}}
+
+AI makes better predictions with more context:
+
+| What AI sees                 | Words it might pick   |
+|------------------------------|-----------------------|
+| _opened their_               | eyes, presents, doors |
+| _The students opened their_  | books, laptops        |
 
 {{</ collapse >}}
 
 ## Assignment
 {{< path >}}
-{{< terms "Neural Network" "Large Language Model (LLM)" "Training Data" "Training" />}}
-{{< step place="journal" time="~20 mins" title="Unplugged Neural Networks (Day 1)" >}}
-#### Round 1: Limited Context Prediction
-Get in a groups (up to five per group).
+{{< terms "Training Data" "Training" "Neural Network" "Large Language Model (LLM)" />}}
+{{< step place="journal" time="~8 mins" title="Predict with 3 words" >}}
+Get in a group of 3 to 5 with one sheet of paper. Each of you is a **neuron**.
 
-Take turns adding one word based only on the last three words.
+1. Copy this start: _Space travel is_
+2. Add one word, fold the paper so only the **last 3 words** show, and pass it on.
+3. After 5 new words, unfold it. Write the whole sentence in your journal.
 
-1. Neuron 1: Look at the starting prompt and write one word in your column to continue the sentence.
-2. Neuron 2-5: Look only at the **last three words** and write one word in your column to continue the sentence.
+On your own? Add all 5 words, and cover the rest each time.
+{{< /step >}}
+{{< step place="journal" time="~8 mins" title="Predict with the whole sentence" >}}
+Do it again with no folding, so everyone reads **every word** before adding one.
 
-| Starting prompt   | Neuron 1 | Neuron 2 | Neuron 3 | Neuron 4 | Neuron 5 |
-|-------------------|----------|----------|----------|----------|----------|
-| _Space travel is_ |          |          |          |          |          |
-
-#### Round 2: More Context Available
-Take turns adding one word based on the full starting prompt.
-
-1. Look at the starting prompt and the words added to the sentence by previous Neurons and write one word in your box to continue the sentence and pass the paper to the next Neuron.
-
-| Starting Prompt | _The exhausted student left school to go home to_ |
-|-----------------|---------------------------------------------------|
-| Neuron 1        |                                                   |
-| Neuron 2        |                                                   |
-| Neuron 3        |                                                   |
-| Neuron 4        |                                                   |
-| Neuron 5        |                                                   |
+1. Copy this start: _The exhausted student left school to go home to_
+2. After 5 new words, write the whole sentence in your journal.
+3. Under it, write what was easier this time, and why.
 {{< /step >}}
 {{< game "next-word" "little-context" >}}
-{{< step place="code journal" time="~25 mins" title="Prompting Challenge (Day 2)" >}}
-AI responds differently based on how much detail you provide in your prompt.
+{{< code-org time="~20 mins" >}}
+**Day 2 starts here.** Give AI no examples, then one, then a few. Watch how its answers change.
+{{< /code-org >}}
+{{< step place="journal" time="~7 mins" title="Compare AI's three answers" >}}
+Finish each sentence:
 
-In today's Code.org levels, you will test three levels of prompting:
-
-- Zero-shot
-- One-shot
-- Multi-shot
-
-Your Task:
-
-1. Choose a career scenario:
-    - Sports Journalist
-    - Video Game Developer
-    - Travel Agent
-2. At each level, write and test a prompt.
-3. Answer the reflection question using the sentence frames provided.
-
-#### Level 1: Minimal Context Given
-Question: _What kind of response does AI give when you don’t provide much detail?_
-
-Use these sentence frames:
-
-- The AI’s response was mostly about  ______.
-- I noticed the response felt  ______ (e.g., vague, specific, repetitive, creative).
-
-#### Level 2: Providing a Single Example
-Question: _How does adding one example change the AI’s response?_
-
-Use these sentence frames:
-
-- Compared to before, the AI’s response was more  ______ because  ______.
-- The example I included helped the AI  ______ (e.g., change tone, add detail, focus the topic).
-
-#### Level 3: Providing Multiple Examples for Refinement
-Question: _How does more structure or multiple examples improve the AI’s response?_
-
-Use these sentence frames:
-
-- With more structure/examples, the AI’s response became  ______.
-- This shows that AI responds better when you  ______.
+- With **no examples**, AI's answer was...
+- With **one example**, it changed by...
+- With **a few examples**, it changed by...
 {{< /step >}}
 {{< game "next-word" "lots-of-context" >}}
-{{< code-org open="true" />}}
 {{< question-of-the-day question="How do AI models learn?" hint="Reflect on what you learned about how AI learns, predicts, or responds to prompts" >}}
 {{< /path >}}
