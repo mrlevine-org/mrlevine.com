@@ -5,7 +5,7 @@
 {{- $rows = dict "journal" (slice (slice "Folder" .Parent.Title) (slice "Note" (index (last 1 .Params.units) 0)) (slice "Heading" .Title)) }}
 {{- with index hugo.Data.code_org .Parent.File.ContentBaseName }}{{ $course := .course }}
   {{- range .units }}{{ $unit := . }}{{ with index .lessons $lesson }}
-    {{- $rows = merge $rows (dict "code" (slice (slice "Course" $course) (slice "Unit" (printf "%s: %s" $unit.number $unit.name)) (slice "Lesson" (printf "%v: %s" . (strings.TrimPrefix "Project: " $.Title))))) }}
+    {{- $rows = merge $rows (dict "code" (slice (slice "Course" $course) (slice "Unit" (printf "%s: %s" $unit.number $unit.name)) (slice "Lesson" (printf "%v: %s" .number (strings.TrimPrefix "Project: " $.Title))))) }}
   {{- end }}{{ end }}
 {{- end }}
 {{- range slice

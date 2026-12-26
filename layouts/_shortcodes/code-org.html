@@ -1,9 +1,24 @@
-{{- /* Today's Code.org lesson, a step in a lesson's path: {{< code-org />}}, or {{< code-org open="true" />}} when later steps play its levels.
-Words about it go inside: {{< code-org >}}| Levels | ... |{{< /code-org >}}. */ -}}
-{{- $unit := index .Page.Params.units 0 -}}
-{{- $body := printf `<p>On Code.org, open <strong>%s</strong> in <strong>%s</strong>.</p>%s` .Page.Title $unit (.Page.RenderString (dict "display" "block") (.InnerDeindent | strings.TrimSpace)) | safeHTML -}}
-{{- if .Get "open" -}}
-  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~2 mins") "title" "Open today's Code.org lesson" "body" $body) -}}
+{{- /* A lesson's Code.org levels, a step in its path: {{< code-org />}} for all of them, {{< code-org levels="3-5" />}} for one stretch, with journal
+steps between (root ADR 0032), or {{< code-org open="true" />}} in a lesson not split yet, whose later steps play its levels. A lesson already taught keeps its old words. It lists the levels' groups
+by the names in data/code_org.yaml, unless words about them go inside: {{< code-org >}}...{{< /code-org >}}. */ -}}
+{{- $inner := .Page.RenderString (dict "display" "block") (.InnerDeindent | strings.TrimSpace) -}}
+{{- if or (.Get "open") (partial "taught.html" .Page) -}}
+  {{- $body := printf `<p>On Code.org, open <strong>%s</strong> in <strong>%s</strong>.</p>%s` .Page.Title (index .Page.Params.units 0) $inner | safeHTML -}}
+  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default (cond (eq (.Get "open") "true") "~2 mins" "~20 mins")) "title" (cond (eq (.Get "open") "true") "Open today's Code.org lesson" "Complete today's Code.org lesson") "body" $body) -}}
 {{- else -}}
-  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~20 mins") "title" "Complete today's Code.org lesson" "body" $body) -}}
+  {{- $groups := slice -}}
+  {{- $lesson := .Page.File.ContentBaseName -}}
+  {{- range (index hugo.Data.code_org .Page.Parent.File.ContentBaseName).units }}{{ with index .lessons $lesson }}{{ $groups = .levels }}{{ end }}{{ end -}}
+  {{- if not $groups }}{{ errorf "code-org: %s has no levels in data/code_org.yaml" .Page.File.Path }}{{ end -}}
+  {{- $first := 1 }}{{ $last := index (index (last 1 $groups) 0) 1 -}}
+  {{- with .Get "levels" }}{{ $ends := split . "-" }}{{ $first = int (index $ends 0) }}{{ $last = int (index (last 1 $ends) 0) }}{{ end -}}
+  {{- $list := "" -}}
+  {{- range $groups -}}
+    {{- $from := math.Max (index . 0) $first | int }}{{ $to := math.Min (index . 1) $last | int -}}
+    {{- if and (le $from $to) (index . 2) -}}
+      {{- $list = printf `%s<li><strong>%s:</strong> %s</li>` $list (cond (eq $from $to) (string $from) (printf "%d–%d" $from $to)) (index . 2 | markdownify) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $title := cond (eq $first $last) (printf "Complete level %d" $first) (printf "Complete levels %d–%d" $first $last) -}}
+  {{- partial "step.html" (dict "page" .Page "place" "code" "time" (.Get "time" | default "~20 mins") "title" $title "body" (cond (ne $inner "") $inner (printf `<ul class="step-levels">%s</ul>` $list) | safeHTML)) -}}
 {{- end -}}

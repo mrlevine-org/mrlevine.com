@@ -234,7 +234,7 @@ test("Loops Explore's assignment is a path of 3 steps, each with its place and t
     assert.match(step, /class=step-time>~\d+ mins</);
   }
   assert.match(steps[0], /<a href=\/glossary\/iteration\/>Iteration<\/a>/, "a term links to its glossary page");
-  assert.match(steps[2], /open <strong>Loops Explore<\/strong> in <strong>Lists, Loops, and Traversals<\/strong>/);
+  assert.match(steps[2], /<h3[^>]*>Complete levels? [\d–]+<\/h3>/);
   assert.deepEqual([...html.matchAll(/<dialog class=how-to id=how-to-(\w+)/g)].map(([, place]) => place), ["code", "journal"], "only for its own places");
 });
 
@@ -289,6 +289,12 @@ test("a step in two places shows one split badge, and each place's badge opens i
   const html = readFileSync("public/courses/artificial-intelligence-foundations/how-ai-uses-data/index.html", "utf8");
   assert.match(html, /<span class=step-places><button type=button class="step-place is-code" data-place=code aria-haspopup=dialog aria-label="How to use Code.org">Code.org<\/button>\s*<button type=button class="step-place is-journal" data-place=journal aria-haspopup=dialog aria-label="How to use Unit Journal">Unit Journal<\/button>\s*<\/span>/);
   assert.doesNotMatch(html, /step-then|class=step-how/);
+});
+
+test("a Code.org step lists its stretch of levels by their groups' names (#1102)", () => {
+  const steps = (lesson) => readFileSync(`public/courses/artificial-intelligence-foundations/${lesson}/index.html`, "utf8");
+  assert.match(steps("talking-to-machines"), /Complete levels 1–6<\/h3><ul class=step-levels><li><strong>1:<\/strong> AI Predictions<\/li><li><strong>2–4:<\/strong> Prompting AI</);
+  assert.match(steps("beyond-words"), /Complete levels 3–5<\/h3><ul class=step-levels><li><strong>3:<\/strong> Scenario-Based Prompting</);
 });
 
 test("every lesson with a Code.org step says its course, unit and lesson there, and search doesn't read the popups (#1104)", () => {

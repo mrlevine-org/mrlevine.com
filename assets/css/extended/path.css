@@ -63,6 +63,7 @@
 .step-place.is-game { --place: var(--place-game); }
 .step-place.is-journal { --place: var(--place-journal); }
 .step-place.is-code { --place: var(--place-code); }
+.post-content .step-levels { list-style: none; margin: 0; padding: 0; }
 .step-time { margin-left: auto; font-size: 14px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .post-content .step h3, .post-content .idea h3 { margin: 6px 0 8px; font-size: 20px; }
 .post-content .step > p:last-child, .post-content .step > ol:last-child, .post-content .step > ul:last-child { margin-bottom: 0; }

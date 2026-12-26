@@ -1,4 +1,8 @@
 {{- /* The Question of the Day, a step in a lesson's path: {{< question-of-the-day question="..." hint="..." >}}. Never change one in a lesson already taught: journals are graded against it. */ -}}
-{{- $body := printf `<p>Record the Question of the Day and answer it concisely in your own words or bullet points:</p><blockquote><p>%s</p></blockquote>` (.Get "question" | markdownify) -}}
-{{- with .Get "hint" }}{{ $body = printf `%s<p><em>(Hint: %s)</em></p>` $body (. | markdownify) }}{{ end -}}
-{{- partial "step.html" (dict "page" .Page "place" "journal" "time" (.Get "time" | default "~3 mins") "title" "Answer the Question of the Day" "body" ($body | safeHTML)) -}}
+{{- $title := .Get "question" }}{{ $body := "<p>Write this Question of the Day and answer it your way, with an example from today.</p>" -}}
+{{- if partial "taught.html" .Page -}}
+  {{- $title = "Answer the Question of the Day" -}}
+  {{- $body = printf `<p>Record the Question of the Day and answer it concisely in your own words or bullet points:</p><blockquote><p>%s</p></blockquote>` (.Get "question" | markdownify) -}}
+  {{- with .Get "hint" }}{{ $body = printf `%s<p><em>(Hint: %s)</em></p>` $body (. | markdownify) }}{{ end -}}
+{{- end -}}
+{{- partial "step.html" (dict "page" .Page "place" "journal" "time" (.Get "time" | default "~3 mins") "title" $title "body" ($body | safeHTML)) -}}

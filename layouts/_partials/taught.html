@@ -1,0 +1,5 @@
+{{- /* Whether a lesson was last taught before the steps' words changed (#1102). It keeps the old ones, which its journals were graded against (root ADR 0023).
+       Delete this and its uses after the 2026-27 school year. */ -}}
+{{- $taught := false -}}
+{{- with partial "lesson-date.html" . }}{{ $taught = lt .last "2027-01-01" }}{{ end -}}
+{{- return $taught -}}

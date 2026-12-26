@@ -69,8 +69,6 @@ After Level 2, answer the following questions:
 - What unexpected details did AI pull from the image description?
 - Could someone's location, identity, or background be inferred? Why is that a privacy risk?
 {{< /step >}}
-{{< code-org time="~15 mins" >}}
-Finish Levels 3 and 4.
-{{< /code-org >}}
+{{< code-org levels="3-5" time="~15 mins" />}}
 {{< question-of-the-day question="What is the effect of using multimodal inputs with AI?" hint="Reflect on any observations you made using multimodal AI" >}}
 {{< /path >}}

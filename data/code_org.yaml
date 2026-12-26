@@ -1,192 +1,192 @@
-# Where each lesson is on Code.org, for its popup (#1104): the course students click, then its unit and lesson numbers, which differ from ours. From Code.org's public course pages.
+# Where each lesson is on Code.org, for its popup and its steps (#1104, #1102): the course students click, then its unit and lesson numbers, which differ from ours, and its levels in Code.org's named groups: [first, last, name]. From Code.org's public course pages.
 computer-science-principles:
   course: Computer Science Principles
   units:
     - number: "1"
       name: Digital Information
       lessons:
-        welcome-to-csp: 1
-        representing-information: 2
-        circle-square-patterns: 3
-        binary-numbers: 4
-        overflow-and-rounding: 5
-        representing-text: 6
-        black-and-white-images: 7
-        color-images: 8
-        lossless-compression: 9
-        lossy-compression: 10
-        intellectual-property: 11
-        project-digital-information-dilemmas: 12
+        welcome-to-csp: {number: 1, levels: [[1, 1, "Check For Understanding"]]}
+        representing-information: {number: 2, levels: [[1, 1, "Check for Understanding"]]}
+        circle-square-patterns: {number: 3, levels: [[1, 1, "Check for Understanding"]]}
+        binary-numbers: {number: 4, levels: [[1, 2, "Check for Understanding - Flippy Do"], [3, 4, "Check for Understanding"]]}
+        overflow-and-rounding: {number: 5, levels: [[1, 1, "Widget: Binary Odometer"], [2, 2, "Check For Understanding - Overflow"], [3, 3, "Check For Understanding"]]}
+        representing-text: {number: 6, levels: [[1, 1, "Check for Understanding"]]}
+        black-and-white-images: {number: 7, levels: [[1, 2, "Pixelation Widget: B&W"], [3, 4, "Sampling an Analog Image: Challenges A&B"], [5, 5, "Check For Understanding"], [6, 6, "Sampling an Analog Image: Challenge C"], [7, 8, "Check For Understanding"]]}
+        color-images: {number: 8, levels: [[1, 1, "RGB Color"], [2, 2, "Pixelation Widget: Color"], [3, 3, "More Shades of Color"], [4, 5, "Pixelation Widget: Color"], [6, 6, "Color Sampling Widget"], [7, 7, "Pixelation Widget: Color"], [8, 9, "Check For Understanding"]]}
+        lossless-compression: {number: 9, levels: [[1, 1, "Widget: Text Compression"], [2, 3, "Check For Understanding"]]}
+        lossy-compression: {number: 10, levels: [[1, 2, "Lossy Compression Widget"], [3, 3, "Check For Understanding"]]}
+        intellectual-property: {number: 11, levels: [[1, 2, "Check For Understanding"]]}
+        project-digital-information-dilemmas: {number: 12, levels: [[1, 2, "Check For Understanding"], [3, 3, "End of Unit Survey"]]}
     - number: "2"
       name: The Internet
       lessons:
-        welcome-to-the-internet: 1
-        building-a-network: 2
-        the-need-for-addressing: 3
-        routers-and-redundancy: 4
-        packets: 5
-        http-and-dns: 6
+        welcome-to-the-internet: {number: 1, levels: [[1, 3, "The Pre-Unit Pulse"], [4, 4, "Internet Simulator"], [5, 5, "Check For Understanding"]]}
+        building-a-network: {number: 2, levels: [[1, 1, "Check For Understanding"]]}
+        the-need-for-addressing: {number: 3, levels: [[1, 1, "Internet Simulator"], [2, 3, "Check For Understanding"]]}
+        routers-and-redundancy: {number: 4, levels: [[1, 1, "Internet Simulator"], [2, 3, "Check For Understanding"]]}
+        packets: {number: 5, levels: [[1, 1, "Internet Simulator"], [2, 2, "Check for Understanding - Packets"], [3, 3, "Check For Understanding"]]}
+        http-and-dns: {number: 6, levels: [[1, 1, "Internet Simulator"], [2, 2, "Check For Understanding - DNS"], [3, 3, "Check For Understanding - HTTP"]]}
     - number: "3"
       name: Intro to App Design
       lessons:
-        introduction-to-apps: 1
-        introduction-to-design-mode: 2
-        project-designing-an-app-part-1: 3
-        the-need-for-programming-languages: 4
-        intro-to-programming: 5
-        debugging: 6
-        project-designing-an-app-part-2: 7
+        introduction-to-apps: {number: 1, levels: [[1, 3, "The Pre-Unit Pulse"], [4, 8, "App Exploration"], [9, 13, "App Investigation"], [14, 14, "Check For Understanding"]]}
+        introduction-to-design-mode: {number: 2, levels: [[1, 6, "Design Mode Exploration"], [7, 7, "Copy an App"], [8, 8, "Check For Understanding"]]}
+        project-designing-an-app-part-1: {number: 3, levels: [[1, 1, "Sample Prototype"], [2, 2, "Build Your Screens"]]}
+        the-need-for-programming-languages: {number: 4, levels: [[1, 1, "Check For Understanding"]]}
+        intro-to-programming: {number: 5, levels: [[1, 7, "Code Investigation"], [8, 8, "Check for Understanding"]]}
+        debugging: {number: 6, levels: [[1, 5, "Debugging"], [6, 6, "Practice"], [7, 7, "Check for Understanding"]]}
+        project-designing-an-app-part-2: {number: 7, levels: [[1, 1, "Add Code"], [2, 2, "Add More Code"], [3, 3, "Submit Your App"], [4, 4, "End of Unit Survey"]]}
     - number: "4"
       name: Variables, Conditionals, and Functions
       lessons:
-        variables-explore: 1
-        variables-investigate: 2
-        variables-practice: 3
-        variables-make: 4
-        conditionals-explore: 5
-        conditionals-investigate: 6
-        conditionals-practice: 7
-        conditionals-make: 8
-        functions-explore-and-investigate: 9
-        functions-practice: 10
-        functions-make: 11
-        project-decision-maker-app: 12
+        variables-explore: {number: 1, levels: [[1, 2, "The Pre-Unit Pulse"], [3, 5, "Explore Sample Apps"], [6, 6, "Check For Understanding"]]}
+        variables-investigate: {number: 2, levels: [[1, 2, "Investigation #1: Thermostat App v.1"], [3, 4, "Investigation #2: Thermostat App v.2"], [5, 6, "Investigation #3: Thermostat App v.3"], [7, 7, "Assessment: Check For Understanding"]]}
+        variables-practice: {number: 3, levels: [[1, 2, "Assigning Numbers and Strings"], [3, 7, "Variables and Operators"], [8, 9, "Debugging Scope Issues"], [10, 10, "Putting it Together"], [11, 12, "Assessment: Check For Understanding: AP Practice"]]}
+        variables-make: {number: 4, levels: [[1, 1, "Try the Photo Liker app"], [2, 2, "Make the Photo Liker app"]]}
+        conditionals-explore: {number: 5, levels: [[1, 2, "Assessment: Check For Understanding"]]}
+        conditionals-investigate: {number: 6, levels: [[1, 1, "Predict"], [2, 2, "If-Statements"], [3, 3, "If-Else Statements"], [4, 4, "If-Else-If Statements"], [5, 5, "Logical Operators: AND OR"], [6, 6, "Patterns: If-else-if"], [7, 7, "Check Your Understanding"]]}
+        conditionals-practice: {number: 7, levels: [[1, 7, "Conditional Statements with App Development"], [8, 9, "Check For Understanding: AP Practice"]]}
+        conditionals-make: {number: 8, levels: [[1, 1, "Try to the Museum Ticket Generator App"], [2, 2, "Make the Museum Ticket Generator App"]]}
+        functions-explore-and-investigate: {number: 9, levels: [[1, 2, "Explore Functions"], [3, 6, "Declaring and Calling Functions"], [7, 7, "Update Screen Pattern"], [8, 8, "Check For Understanding"]]}
+        functions-practice: {number: 10, levels: [[1, 5, "Declare and Call Functions"], [6, 7, "Function Scope"], [8, 8, "Putting It Together"], [9, 9, "When to Declare Functions"], [10, 10, "Check For Understanding: AP Practice"]]}
+        functions-make: {number: 11, levels: [[1, 1, "Quote Maker App"], [2, 2, "Make the Quote Maker App"]]}
+        project-decision-maker-app: {number: 12, levels: [[1, 2, "Sample Apps"], [3, 3, "Design Mode"], [4, 4, "Create the Variables"], [5, 5, "Create the Function"], [6, 6, "Add onEvents"], [7, 7, "Test the Decision Maker App"], [8, 8, "Submit Your Decision Maker App"], [9, 9, "End of Unit Survey"]]}
     - number: "5"
       name: Data
       lessons:
-        learning-from-data: 1
-        exploring-one-column: 2
-        filtering-and-cleaning-data: 3
-        exploring-two-columns: 4
-        big-open-and-crowdsourced-data: 5
-        machine-learning: 6
-        algorithmic-bias: 7
-        project-tell-a-data-story: 8
+        learning-from-data: {number: 1, levels: [[1, 3, "The Pre-Unit Pulse"], [4, 4, "Exploring Metadata"], [5, 5, "Check For Understanding"]]}
+        exploring-one-column: {number: 2, levels: [[1, 1, "Making Bar Charts and Histograms"], [2, 2, "Check For Understanding"]]}
+        filtering-and-cleaning-data: {number: 3, levels: [[1, 1, "Cleaning Data"], [2, 2, "Filtering Data"], [3, 3, "Check For Understanding"]]}
+        exploring-two-columns: {number: 4, levels: [[1, 1, "Crosstab and Scatter Charts"], [2, 2, "Which Type of Chart?"], [3, 3, "Check For Understanding"]]}
+        big-open-and-crowdsourced-data: {number: 5, levels: [[1, 1, "Check For Understanding"]]}
+        machine-learning: {number: 6, levels: [[1, 7, "AI for Oceans - Machine Learning"], [8, 8, "Check for Understanding"]]}
+        algorithmic-bias: {number: 7, levels: [[1, 1, "Cropping Widget"], [2, 3, "Check For Understanding"]]}
+        project-tell-a-data-story: {number: 8, levels: [[1, 2, "Data Story Workspace"], [3, 3, "End of Unit Survey"]]}
     - number: "6"
       name: Lists, Loops, and Traversals
       lessons:
-        lists-explore: 1
-        lists-investigate: 2
-        lists-practice: 3
-        lists-make: 4
-        loops-explore: 5
-        loops-investigate: 6
-        loops-practice: 7
-        loops-make: 8
-        traversals-explore: 9
-        traversals-investigate: 10
-        traversals-practice: 11
+        lists-explore: {number: 1, levels: [[1, 3, "The Pre-Unit Pulse"], [4, 4, "Check For Understanding"]]}
+        lists-investigate: {number: 2, levels: [[1, 2, "Accessing Lists"], [3, 3, "Changing Lists"], [4, 4, "Data Tab Investigation"], [5, 6, "List Patterns"], [7, 7, "Check for Understanding"]]}
+        lists-practice: {number: 3, levels: [[1, 10, "App Development: Lists in Action!"]]}
+        lists-make: {number: 4, levels: [[1, 1, "Try the Reminders App"], [2, 2, "Make the Reminders App"]]}
+        loops-explore: {number: 5, levels: [[1, 1, "Check For Understanding"]]}
+        loops-investigate: {number: 6, levels: [[1, 2, "Coin Flipper App"], [3, 3, "Font Tester App"], [4, 4, "Check For Understanding"]]}
+        loops-practice: {number: 7, levels: [[1, 3, "While Loop Practice"], [4, 4, "Putting It Together"], [5, 7, "For Loop Practice"], [8, 9, "Loops and Screen Elements"], [10, 11, "Check For Understanding: AP Practice"]]}
+        loops-make: {number: 8, levels: [[1, 1, "Try the Lock Screen Maker"], [2, 2, "Make the Lock Screen Maker"]]}
+        traversals-explore: {number: 9, levels: [[1, 1, "Assessment: Check For Understanding"]]}
+        traversals-investigate: {number: 10, levels: [[1, 2, "Mile Tracker Investigate and Modify"], [3, 3, "Random Dog Picker Investigation"], [4, 5, "Traversal Patterns"], [6, 6, "Check For Understanding"]]}
+        traversals-practice: {number: 11, levels: [[1, 3, "Traversal Practice"], [4, 6, "Reduce and Filter Practice"], [7, 7, "Putting It Together"], [8, 8, "Check For Understanding: AP Practice"]]}
 artificial-intelligence-foundations:
   course: AI Foundations Year 1
   units:
     - number: "1"
       name: Problem Solving with AI
       lessons:
-        talking-to-machines: 1
-        beyond-words: 2
-        the-ais-brain: 3
-        smart-or-just-predictable: 4
-        uncovering-contradictions: 5
-        understanding-bias: 6
-        ais-wild-imagination: 7
-        debugging-and-refining-outputs: 8
-        ai-as-a-co-creator: 9
-        remixing-creativity-and-originality: 10
-        ownership-ethics-and-creativity: 11
-        ais-role-in-society: 12
-        project-ai-time-capsule: 13
+        talking-to-machines: {number: 1, levels: [[1, 1, "AI Predictions"], [2, 4, "Prompting AI"], [5, 5, "Prompting Practice"], [6, 6, "Check Your Understanding"]]}
+        beyond-words: {number: 2, levels: [[1, 2, "AI's Image Observation Skills"], [3, 3, "Scenario-Based Prompting"], [4, 4, "Check Your Understanding"], [5, 5, "Practice with a Multimodal Model"]]}
+        the-ais-brain: {number: 3, levels: [[1, 4, "Prompting Challenges"]]}
+        smart-or-just-predictable: {number: 4, levels: [[1, 4, "AI vs Human Tasks"], [5, 5, "Check Your Understanding"]]}
+        uncovering-contradictions: {number: 5, levels: [[1, 1, "Two Truths and a Lie"], [2, 2, "Examining AI Contradictions Activity Guide"], [3, 4, "AI Contradictions in Practice"], [5, 6, "Try Your Own"], [7, 8, "Check Your Understanding"]]}
+        understanding-bias: {number: 6, levels: [[1, 1, "Career Clothing"], [2, 2, "Check Your Understanding"], [3, 3, "Decision-Making Roles"], [4, 5, "AI Audit Challenge"]]}
+        ais-wild-imagination: {number: 7, levels: [[1, 1, "Reduce AI Hallucinations"], [2, 2, "Check Your Understanding"]]}
+        debugging-and-refining-outputs: {number: 8, levels: [[1, 1, "Adding a Task"], [2, 6, "AI Prompting Framework"], [7, 9, "Check Your Understanding"]]}
+        ai-as-a-co-creator: {number: 9, levels: [[1, 5, "Collaborate on a Product Launch"], [6, 6, "Check Your Understanding"]]}
+        remixing-creativity-and-originality: {number: 10, levels: [[1, 1, "AI in Music Lab"], [2, 2, "Students as the Pilot"], [3, 4, "Students as the Co-Pilot"], [5, 5, "Check Your Understanding"]]}
+        ownership-ethics-and-creativity: {number: 11, levels: [[1, 1, "Ownership, Ethics, and Creativity"], [2, 2, "Check Your Understanding"]]}
+        ais-role-in-society: {number: 12, levels: [[1, 1, "Articles"], [2, 2, "AI in the Community"], [3, 3, "Check Your Understanding"], [4, 4, "Optional: Collaborate with AI"]]}
+        project-ai-time-capsule: {number: 13, levels: [[1, 1, "AI Prediction"], [2, 2, "Final Product"], [3, 3, "End of Unit Survey"]]}
     - number: "2"
       name: AI and the Systems That Power It
       lessons:
-        introduction-to-computer-systems: 1
-        hardware: 2
-        troubleshooting-and-optimizing-hardware: 3
-        software-and-operating-systems: 4
-        troubleshooting-and-optimizing-software: 5
-        build-a-computer-system: 6
-        data-in-computer-systems: 7
-        processing-data-in-a-system: 8
-        how-ai-uses-data: 9
-        iot-and-emerging-technologies: 10
-        user-testing: 11
-        just-because-we-can-should-we: 12
-        project-sustainable-systems: 13
+        introduction-to-computer-systems: {number: 1, levels: [[1, 1, "Pick an Innovation"], [2, 9, "Industry Interviews"], [10, 10, "Exploring Technical Roles"], [11, 11, "Your Role in Innovation"], [12, 13, "Check For Understanding"]]}
+        hardware: {number: 2, levels: [[1, 1, "Storage Components"], [2, 2, "Processing Components"], [3, 3, "Connecting Components"], [4, 6, "Career Hardware Needs"]]}
+        troubleshooting-and-optimizing-hardware: {number: 3, levels: [[1, 1, "Wearable Troubleshooting Scenario"], [2, 2, "Troubleshooting Maya's Wearable"], [3, 3, "Hardware Troubleshooting Scenarios"], [4, 4, "Tech Support Chatbot"], [5, 7, "Hardware Careers: Components and Troubleshooting"]]}
+        software-and-operating-systems: {number: 4, levels: [[1, 2, "Software Scavenger Hunt Debrief"]]}
+        troubleshooting-and-optimizing-software: {number: 5, levels: [[1, 1, "Troubleshooting"], [2, 2, "Reflection"], [3, 3, "Optimization"], [4, 4, "New Progression"]]}
+        build-a-computer-system: {number: 6, levels: [[1, 1, "Computer Build User Profiles"], [2, 2, "PCPartPicker"], [3, 4, "Computer Build Assistant"]]}
+        data-in-computer-systems: {number: 7, levels: [[1, 3, "Sensors and AI Chatbot"]]}
+        processing-data-in-a-system: {number: 8, levels: [[1, 1, "Validating Library Data"], [2, 2, "Processing Library Data"], [3, 5, "Reflection"]]}
+        how-ai-uses-data: {number: 9, levels: [[1, 1, "Processing Unit Battle"], [2, 2, "Explore an AI Model"], [3, 3, "Determine AI Hardware"]]}
+        iot-and-emerging-technologies: {number: 10, levels: [[1, 1, "Security, Privacy, and Data Ownership"]]}
+        user-testing: {number: 11, levels: [[1, 1, "User Testing Results"], [2, 2, "Using AI to Analyze Data"], [3, 3, "Alice's Scenario"], [4, 4, "Josh's Scenario"], [5, 6, "Lydia's Scenario"]]}
+        just-because-we-can-should-we: {number: 12, levels: [[1, 1, "AI Artifact Station"], [2, 2, "Check for Understanding"]]}
+        project-sustainable-systems: {number: 13, levels: [[1, 1, "Explore Sustainable Development Goal Targets"], [2, 2, "Brainstorm Your Project"], [3, 3, "Understanding Your Users"], [4, 4, "Ethics and Impact"], [5, 5, "Computer System Diagram Feedback"], [6, 6, "End of Unit Survey"]]}
     - number: "4"
       name: AI-Powered Threats and Defenses
       lessons:
-        introduction-to-cybersecurity: 1
-        cybersecurity-threats: 2
-        phishing-and-password-attacks: 3
-        phishing-with-ai: 4
-        successful-cybersecurity-stories: 5
-        confidentiality-integrity-and-availability: 6
-        authentication-authorization-and-accounting: 7
-        aaa-and-ai: 8
-        encryption: 9
+        introduction-to-cybersecurity: {number: 1, levels: [[1, 1, "Check for Understanding"], [2, 2, "The Day Everything Broke Activity Guide"]]}
+        cybersecurity-threats: {number: 2, levels: [[1, 4, "Cybersecurity Attacks Demos"], [5, 5, "Check for Understanding"], [6, 6, "Chat with a Cyber Expert"]]}
+        phishing-and-password-attacks: {number: 3, levels: [[1, 3, "Phishing Investigation"], [4, 4, "Check for Understanding"], [5, 5, "Breach Reports"]]}
+        phishing-with-ai: {number: 4, levels: [[1, 3, "Phishing Scams"], [4, 4, "Check For Understanding"], [5, 5, "Create a Deep Fake Script"], [6, 6, "Check for Understanding"]]}
+        successful-cybersecurity-stories: {number: 5, levels: [[1, 1, "Defense in Action Activity Guide"], [2, 2, "Check for Understanding"]]}
+        confidentiality-integrity-and-availability: {number: 6, levels: [[1, 1, "Attack/Defender Activity Guide"], [2, 2, "AI Chat: Investigate a CIA Scenario"], [3, 4, "CIA Careers"]]}
+        authentication-authorization-and-accounting: {number: 7, levels: [[1, 1, "Check for Understanding"]]}
+        aaa-and-ai: {number: 8, levels: [[1, 1, "Fraud Detection Investigation"], [2, 2, "Check For Understanding"], [3, 3, "Human vs AI Detection"], [4, 5, "Adaptive Security"]]}
+        encryption: {number: 9, levels: [[1, 1, "My Encryption"]]}
     - number: "6"
       name: AI-Generated Design
       lessons:
-        welcome-to-web-apps: 1
-        the-users-experience: 2
-        build-your-first-web-page-with-ai: 3
-        finding-your-style: 4
-        brand-identity: 5
-        intro-to-css: 6
-        meet-your-user: 7
-        site-maps: 8
-        accessibility-in-design: 9
-        wireframes: 10
-        from-wireframes-to-layouts: 11
-        designing-for-responsiveness: 12
-        project-digital-magazine: 13
+        welcome-to-web-apps: {number: 1, levels: [[1, 1, "Check for Understanding"]]}
+        the-users-experience: {number: 2, levels: [[1, 1, "UX Designers"], [2, 3, "Usability Checklist"], [4, 4, "Check for Understanding"]]}
+        build-your-first-web-page-with-ai: {number: 3, levels: [[1, 1, "Explore Web Lab"], [2, 2, "Check for Understanding"], [3, 3, "AI Design Challenges"]]}
+        finding-your-style: {number: 4, levels: [[1, 1, "Style Critique"], [2, 2, "Mood Board Design"], [3, 3, "Check for Understanding"], [4, 4, "Apply Styles From Your Mood Board"]]}
+        brand-identity: {number: 5, levels: [[1, 1, "Brand Designers"], [2, 2, "Brand Analysis"], [3, 3, "Create a Brand Kit"], [4, 4, "Check for Understanding"]]}
+        intro-to-css: {number: 6, levels: [[1, 1, "Front-End Developers"], [2, 3, "Apply and Test a Stylesheet"], [4, 4, "Style Choice Challenge"], [5, 5, "Check for Understanding"]]}
+        meet-your-user: {number: 7, levels: [[1, 1, "User Persona and Problem Statement"], [2, 2, "Check for Understanding"]]}
+        site-maps: {number: 8, levels: [[1, 1, "Site Map and User Flow"], [2, 2, "Check for Understanding"], [3, 3, "Build Your Web App with AI"]]}
+        accessibility-in-design: {number: 9, levels: [[1, 1, "Inclusive Designers"], [2, 2, "Accessibility Audit"], [3, 4, "Accessibility Issues and Fixes"], [5, 5, "Check for Understanding"]]}
+        wireframes: {number: 10, levels: [[1, 1, "Wireframe an App Idea"], [2, 2, "Check for Understanding"]]}
+        from-wireframes-to-layouts: {number: 11, levels: [[1, 1, "Generate From a Wireframe"], [2, 2, "Check for Understanding"]]}
+        designing-for-responsiveness: {number: 12, levels: [[1, 1, "Web App Responsiveness"], [2, 2, "Check for Understanding"]]}
+        project-digital-magazine: {number: 13, levels: [[1, 5, "Milestone 1: Define"], [6, 6, "Milestone 1 Reflection"], [7, 8, "Milestone 2: Build"], [9, 9, "Milestone 2 Reflection"], [10, 11, "Milestone 3: Finalize"], [12, 12, "Final Reflection"]]}
     - number: "12"
       name: AI History (AI Ready Skills Prep)
       lessons:
-        milestones-and-eras-of-ai: 1
-        the-people-who-shaped-ai: 2
+        milestones-and-eras-of-ai: {number: 1, levels: [[1, 1, "Milestones and Eras of AI"], [2, 2, "Compare Chatbots"]]}
+        the-people-who-shaped-ai: {number: 2, levels: [[1, 1, "Explore AI Contributors"]]}
 computer-science-discoveries:
   course: Computer Science Discoveries
   units:
     - number: "1"
       name: Problem Solving and Computing
       lessons:
-        intro-to-problem-solving: 1
-        input-and-output: 5
-        processing: 6
-        storage: 7
+        intro-to-problem-solving: {number: 1, levels: [[1, 1, "Check-In Survey"]]}
+        input-and-output: {number: 5, levels: [[1, 1, "App: Pet Chooser"], [2, 2, "App: Story Creator"], [3, 3, "App: Improved Pet App"]]}
+        processing: {number: 6, levels: [[1, 1, "App: Is It Your Birthday?"], [2, 2, "App: National Parks"], [3, 3, "App: How Many Countries"], [4, 4, "App: My Famous Birthday"], [5, 5, "App: Stamp Notebook"], [6, 6, "App: The Fastest Finger"], [7, 7, "App: Guess the Number"], [8, 8, "App: Where Should I Live?"]]}
+        storage: {number: 7, levels: [[1, 1, "App: Outfit Picker"], [2, 2, "App: Friend Finder"], [3, 3, "App: Choose a Kid's Movie"]]}
     - number: "3b"
       name: Interactive Animations and Games
       lessons:
-        programming-for-a-purpose: 1
-        plotting-shapes: 2
-        drawing-in-game-lab: 3
-        shapes-and-parameters: 4
-        variables: 5
-        random-numbers: 6
-        mini-project-robot-faces: 7
-        sprites: 8
-        sprite-properties: 9
-        text: 10
-        mini-project-captioned-scenes: 11
-        the-draw-loop: 12
-        sprite-movement: 13
-        mini-project-animation: 14
-        conditionals: 15
-        keyboard-input: 16
-        mouse-input: 17
-        project-interactive-card: 18
-        velocity: 19
-        collision-detection: 20
-        mini-project-side-scroller: 21
-        complex-sprite-movement: 22
-        collisions: 23
-        mini-project-flyer-game: 24
-        functions: 25
-        the-game-design-process: 26
-        using-the-game-design-process: 27
+        programming-for-a-purpose: {number: 1, levels: [[1, 1, "Animation and Game Templates"], [2, 2, "Check-In Survey"]]}
+        plotting-shapes: {number: 2, levels: [[1, 1, "Drawing Shapes"]]}
+        drawing-in-game-lab: {number: 3, levels: [[1, 1, "Predict - Introduction to Game Lab"], [2, 6, "Skill Building"], [7, 7, "Practice"], [8, 8, "Assessment"], [9, 9, "Challenges"]]}
+        shapes-and-parameters: {number: 4, levels: [[1, 1, "Predict"], [2, 6, "Skill Building"], [7, 7, "Practice"], [8, 8, "Assessment"], [9, 9, "Challenges"]]}
+        variables: {number: 5, levels: [[1, 1, "Prediction"], [2, 2, "Predict"], [3, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        random-numbers: {number: 6, levels: [[1, 1, "Predict"], [2, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        mini-project-robot-faces: {number: 7, levels: [[1, 1, "Review Shape Blocks"], [2, 2, "Create Your Robot Face"]]}
+        sprites: {number: 8, levels: [[1, 1, "Predict"], [2, 7, "Skill Building"], [8, 8, "Check for Understanding"], [9, 9, "Practice"], [10, 10, "Assessment"], [11, 11, "Challenges"]]}
+        sprite-properties: {number: 9, levels: [[1, 1, "Prediction"], [2, 3, "Skill Building"], [4, 4, "Practice"], [5, 5, "Assessment"], [6, 6, "Challenges"]]}
+        text: {number: 10, levels: [[1, 1, "Prediction"], [2, 3, "Skill Building"], [4, 4, "Practice"], [5, 5, "Assessment"], [6, 6, "Challenges"]]}
+        mini-project-captioned-scenes: {number: 11, levels: [[1, 1, "Captioned Scene Example"], [2, 2, "Create a Background"], [3, 3, "Add Sprites"], [4, 4, "Add Text"], [5, 5, "Review Your Scene"]]}
+        the-draw-loop: {number: 12, levels: [[1, 1, "Predict"], [2, 2, "Skill Building"], [3, 3, "Predict"], [4, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        sprite-movement: {number: 13, levels: [[1, 1, "Prediction"], [2, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        mini-project-animation: {number: 14, levels: [[1, 1, "Example Animated Scene"], [2, 2, "Draw a Background"], [3, 3, "Add Sprites"], [4, 4, "Add Text"], [5, 5, "Add Movement"], [6, 6, "Review Your Animated Scene"]]}
+        conditionals: {number: 15, levels: [[1, 1, "Prediction"], [2, 2, "Quick Check"], [3, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        keyboard-input: {number: 16, levels: [[1, 1, "Prediction"], [2, 4, "Skill Building"], [5, 5, "Practice"], [6, 6, "Assessment"], [7, 7, "Challenges"]]}
+        mouse-input: {number: 17, levels: [[1, 1, "Prediction"], [2, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        project-interactive-card: {number: 18, levels: [[1, 1, "Demo App: Interactive Card"], [2, 2, "Interactive Card Examples"], [3, 7, "Project Work"], [8, 8, "Reflection"]]}
+        velocity: {number: 19, levels: [[1, 1, "Predict"], [2, 7, "Skill Building"], [8, 8, "Practice"], [9, 9, "Assessment"], [10, 10, "Challenges"]]}
+        collision-detection: {number: 20, levels: [[1, 1, "Sample Game"], [2, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        mini-project-side-scroller: {number: 21, levels: [[1, 1, "Side Scroller Example"], [2, 2, "Draw Your Background"], [3, 3, "Create Your Sprites"], [4, 4, "Player Controls"], [5, 5, "Looping"], [6, 6, "Sprite Interactions"], [7, 7, "Scoring & Scoreboard"], [8, 8, "Review Your Game"]]}
+        complex-sprite-movement: {number: 22, levels: [[1, 1, "Prediction"], [2, 4, "Skill Building"], [5, 5, "Practice"], [6, 6, "Assessment"], [7, 7, "Challenges"]]}
+        collisions: {number: 23, levels: [[1, 1, "Code Prediction"], [2, 5, "Skill Building"], [6, 6, "Practice"], [7, 7, "Assessment"], [8, 8, "Challenges"]]}
+        mini-project-flyer-game: {number: 24, levels: [[1, 1, "Flyer Game Example"], [2, 2, "Make Your Sprites"], [3, 5, "Player Controls"], [6, 6, "Sprite Movement"], [7, 7, "Sprite Interactions"], [8, 8, "Review Your Game"]]}
+        functions: {number: 25, levels: [[1, 1, "Predict"], [2, 3, "Skill Building"], [4, 4, "Predict"], [5, 5, "Practice"], [6, 6, "Quick Check"], [7, 9, "Collector Game"], [10, 10, "Challenges"]]}
+        the-game-design-process: {number: 26, levels: [[1, 1, "Same Game"], [2, 2, "Plan Your Project"], [3, 4, "Set Up Sprites"], [5, 7, "Control Your Player"], [8, 12, "Sprite Interactions"], [13, 13, "Challenges"]]}
+        using-the-game-design-process: {number: 27, levels: [[1, 1, "Sample Platform Jumper Game"], [2, 2, "Build a Platform Jumper"], [3, 6, "Platform Jumper - Background and Variables"], [7, 9, "Platform Jumper - Platforms"], [10, 12, "Platform Jumper - Items"], [13, 16, "Platform Jumper - Player"], [17, 17, "Platform Jumper Review"], [18, 18, "Challenges"]]}
     - number: "5"
       name: Data and Society
       lessons:
-        representing-images: 4
-        structuring-data: 10
-        data-and-machine-learning: 15
+        representing-images: {number: 4, levels: [[1, 5, "Representing Images"]]}
+        structuring-data: {number: 10, levels: [[1, 1, "Pizza Party Data"]]}
+        data-and-machine-learning: {number: 15, levels: [[1, 3, "AI for Oceans: Fish vs Not Fish"], [4, 5, "AI for Oceans: Types of Fish"]]}
