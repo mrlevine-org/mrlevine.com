@@ -47,21 +47,22 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.6;
-  padding: 0 10px 0 8px;
-  border: 2px solid currentColor;
-  border-radius: 12px;
-  background: none;
+  padding: 1px 5px 1px 10px;
+  border: 2px solid var(--place);
+  border-radius: 14px;
+  background: var(--place);
+  color: var(--theme);
   font-family: inherit;
   cursor: pointer;
 }
-.step-places > .step-place:not(:only-child):first-child { border-radius: 12px 0 0 12px; }
-.step-places > .step-place:not(:only-child):last-child { border-radius: 0 12px 12px 0; border-left: 0; }
-.step-place::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
-.step-place::after { content: "\203A"; font-size: 16px; line-height: 1; margin-left: 2px; }
+.step-places > .step-place:not(:only-child):first-child { border-radius: 14px 0 0 14px; }
+.step-places > .step-place:not(:only-child):last-child { border-radius: 0 14px 14px 0; margin-left: 2px; }
+/* A question mark, so the badge looks like help to tap. */
+.step-place::after { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--theme); color: var(--place); font-size: 13px; font-weight: 800; line-height: 1; }
 .step-place:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-.step-place.is-game { color: var(--place-game); }
-.step-place.is-journal { color: var(--place-journal); }
-.step-place.is-code { color: var(--place-code); }
+.step-place.is-game { --place: var(--place-game); }
+.step-place.is-journal { --place: var(--place-journal); }
+.step-place.is-code { --place: var(--place-code); }
 .step-time { margin-left: auto; font-size: 14px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .post-content .step h3, .post-content .idea h3 { margin: 6px 0 8px; font-size: 20px; }
 .post-content .step > p:last-child, .post-content .step > ol:last-child, .post-content .step > ul:last-child { margin-bottom: 0; }
