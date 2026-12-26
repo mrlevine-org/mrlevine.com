@@ -116,3 +116,6 @@ DA: {parent: CSTA-2017, text: "Data & Analysis"}
 ALG: {parent: CSTA-2026, text: "Algorithms and Design"}
 PS: {parent: ALG, text: "Algorithmic Problem Solving"}
 HS-ALG-PS-04: {parent: PS, text: "Describe the differences between deterministic and probabilistic algorithms."}
+SYS: {parent: CSTA-2026, text: "Systems and Security"}
+IM: {parent: SYS, text: "Impacts of Computing Systems"}
+HS-DAT-IM-27: {parent: IM, text: "Evaluate the societal, environmental, and ethical implications of large-scale data collection and processing, including within AI applications."}

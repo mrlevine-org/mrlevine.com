@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <g fill="none" stroke="#337ab7" stroke-width="3">
+    <rect x="2" y="2" width="150" height="58" rx="10"/>
+    <rect x="2" y="76" width="150" height="58" rx="10"/>
+    <rect x="2" y="150" width="150" height="58" rx="10"/>
+  </g>
+  <!-- Words: lines of text -->
+  <g stroke="#5b8c3a" stroke-width="4" stroke-linecap="round">
+    <path d="M18,22 H48 M18,32 H48 M18,42 H38"/>
+  </g>
+  <!-- Picture: a mountain and sun -->
+  <path d="M16,120 L30,98 L38,110 L43,104 L52,120 Z" fill="#5b8c3a"/>
+  <circle cx="46" cy="93" r="5" fill="#c77d0a"/>
+  <!-- Sound: a wave -->
+  <g stroke="#c77d0a" stroke-width="4" stroke-linecap="round">
+    <path d="M18,173 V185 M26,166 V192 M34,171 V187 M42,163 V195 M50,174 V184"/>
+  </g>
+  <g fill="none" stroke="#777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160,31 L236,84 M160,105 H236 M160,179 L236,126"/>
+    <path d="M222,83 L236,84 L231,71 M226,97 L236,105 L226,113 M231,139 L236,126 L222,127"/>
+    <path d="M394,105 H456 M446,97 L456,105 L446,113"/>
+  </g>
+  <rect x="246" y="60" width="140" height="90" rx="14" fill="none" stroke="#337ab7" stroke-width="4"/>
+  <rect x="466" y="72" width="150" height="66" rx="10" fill="none" stroke="#5b8c3a" stroke-width="3"/>
+  <g fill="#333" font-weight="bold">
+    <text x="102" y="37">Words</text>
+    <text x="102" y="111">Pictures</text>
+    <text x="102" y="185">Sounds</text>
+    <text x="316" y="100">Multimodal</text>
+    <text x="316" y="122">model</text>
+    <text x="541" y="111">One response</text>
+  </g>
+</svg>
