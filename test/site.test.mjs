@@ -382,6 +382,21 @@ test("an idea is only its question, something to look at, and its answer: no oth
   }
 });
 
+test("a lesson's assignment lists its terms in the order the lesson introduces them (#1151)", () => {
+  // Already taught: each keeps its order until its course runs again.
+  const taught = ["computer-science-discoveries/conditionals", "computer-science-principles/binary-numbers", "computer-science-principles/debugging", "computer-science-principles/the-need-for-addressing"];
+  let checked = 0;
+  for (const file of markdown().filter((f) => f.startsWith("content/courses/") && !taught.some((lesson) => f.endsWith(`/${lesson}.md`)))) {
+    const text = readFileSync(file, "utf8");
+    const introduced = [...text.matchAll(/{{% define "([^"]+)"/g)].map((m) => m[1]);
+    const listed = [...text.matchAll(/{{< terms ([^>]*)>}}/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((term) => term[1])).filter((term) => introduced.includes(term));
+    if (listed.length < 2) continue;
+    assert.deepEqual(listed, introduced.filter((term) => listed.includes(term)), file);
+    checked++;
+  }
+  assert.ok(checked > 40, `only ${checked} lessons checked`);
+});
+
 test("the calendars link each day of a lesson that takes several, and a one-day lesson has no day (#976)", () => {
   for (const page of ["courses/computer-science-principles", "calendar"]) {
     const html = readFileSync(`public/${page}/index.html`, "utf8");
