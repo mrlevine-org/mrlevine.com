@@ -58,6 +58,6 @@ It samples from a probability distribution every time you prompt it. That means 
 {{< code-org-account >}}
 {{< code-org time="~20 mins" />}}
 {{< new-unit-journal >}}
-{{< terms "Artificial Intelligence (AI)" "Probability" "Abstraction" "Prompt" />}}
+{{< terms "Artificial Intelligence (AI)" "Prompt" "Abstraction" "Probability" />}}
 {{< question-of-the-day question="How can I use AI effectively?" hint="Think about what prompting strategies you used to get the most helpful AI chatbot output." >}}
 {{< /path >}}

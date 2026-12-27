@@ -31,7 +31,7 @@ You can reduce AI contradictions by refining your prompts (e.g. specifying a rel
 
 ## Assignment
 {{< path >}}
-{{< terms "Context" "Contradiction" />}}
+{{< terms "Contradiction" "Context" />}}
 {{< step place="journal" time="~20 mins" title="Examine AI Contradictions" >}}
 1. Review both of the chats below between a person and an AI-powered virtual doctor:
     ![Image](/images/ai-contradictions.png)

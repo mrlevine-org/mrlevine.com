@@ -19,6 +19,6 @@ weight: 170
 ## Assignment
 {{< path >}}
 {{< code-org time="~40 mins" />}}
-{{< terms "Decomposition" "Troubleshooting" />}}
+{{< terms "Troubleshooting" "Decomposition" />}}
 {{< question-of-the-day question="Why is it important to have a strategy for troubleshooting?" >}}
 {{< /path >}}
