@@ -4,6 +4,8 @@
     "(<h[1-6] id=\"([^\"]+)\".+)(</h[1-6]+>)"
     "${1}<a hidden class=\"anchor\" aria-hidden=\"true\" href=\"#${2}\">#</a>${3}"
     | string }}
+{{- /* A checklist's boxes can't be ticked, so a screen reader says what they are before each line (#1296). */ -}}
+{{- $html = replaceRE `<input( checked="")? disabled="" type="checkbox">` `<input$1 disabled="" type="checkbox" aria-label="To do">` $html }}
 {{- $halves := split $html `<h2 id="lesson">` }}
 {{- if eq (len $halves) 2 }}
   {{- $lesson := index (split (index $halves 1) "<h2 ") 0 }}
