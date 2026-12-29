@@ -53,9 +53,9 @@ theme = "theme"
   # The glossary's mentions and the lessons are pages of the site's own sections.
   mainSections = ["courses"]
 
-  # A remix changes this link to its own repo, as AGPL asks.
+  # A remix changes the GitHub link to its own repo, as AGPL asks, and Privacy and Terms to its own.
   [params.footer]
-    text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com)"
+    text = "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Source on [GitHub](https://github.com/mrlevine-org/mrlevine.com) · [Privacy](https://mrlevine.org/privacy/) · [Terms](https://mrlevine.org/terms/)"
 
   [params.profileMode]
     enabled = true
