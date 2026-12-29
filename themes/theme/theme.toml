@@ -3,7 +3,7 @@
 
 name = "PaperMod"
 license = "AGPL-3.0-or-later"
-licenselink = "https://github.com/mrlevine-org/monorepo/blob/main/LICENSE"
+licenselink = "https://github.com/mrlevine-org/open-monorepo/blob/main/LICENSE"
 description = "A fast, clean, responsive Hugo theme"
 homepage = "https://github.com/adityatelange/hugo-PaperMod/"
 demosite = "https://adityatelange.github.io/hugo-PaperMod/"
