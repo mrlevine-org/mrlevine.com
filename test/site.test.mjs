@@ -323,22 +323,28 @@ test("/games/ lists Finish the Sentence, whose page has a square for each level 
   const html = readFileSync("public/games/finish-the-sentence/index.html", "utf8");
   assert.match(readFileSync("public/games/next-word/index.html", "utf8"), /http-equiv=refresh content="0; url=https:\/\/www\.mrlevine\.com\/games\/finish-the-sentence\/"/);
   for (const level of ["little-context", "lots-of-context"]) assert.match(html, new RegExp(`class=game-square data-game=next-word data-level=${level}`));
-  assert.match(html, /<template data-start=next-word><nav class=breadcrumbs aria-label=Breadcrumb><a href=\/games\/>Games<\/a>.*?<a href=\/games\/finish-the-sentence\/>Finish the Sentence<\/a>.*?<\/nav><p class=game-how>Tap the word the AI thinks comes next\.<\/p><p class=game-time>2 min<\/p>/);
+  assert.match(html, /<template data-start=next-word><nav class=breadcrumbs aria-label=Breadcrumb><a href=\/games\/>Games<\/a>.*?<a href=\/games\/finish-the-sentence\/>Finish the Sentence<\/a>.*?<\/nav><p class=game-how>See what AI says, add a clue, then tap what it says now\.<\/p><p class=game-time>3 min<\/p>/);
   assert.match(html, /<script type=module src=\/games\/next-word\/game\.js>/);
   assert.ok(existsSync("public/games/next-word/choices.json"));
 });
 
-// Finish the Sentence's multiple choice (classroom ADR 0010, #876).
-test("Finish the Sentence's sentences each have 4 different choices, likeliest first, their odds among the 4 adding to 100%", () => {
+// Finish the Sentence's rounds (classroom ADR 0015, #1390).
+test("Finish the Sentence's rounds each have 4 different choices, likeliest first, a clue that changes the AI's word, and a why", () => {
   const { levels } = JSON.parse(readFileSync("static/games/next-word/choices.json", "utf8"));
   assert.deepEqual(Object.keys(levels), ["little-context", "lots-of-context"]);
-  for (const [level, sentences] of Object.entries(levels)) {
-    assert.ok(sentences.length >= 25, `${level}: enough that a play of 7 rarely repeats`);
-    for (const { start, choices } of sentences) {
-      assert.equal(choices.length, 4, start);
-      assert.equal(new Set(choices.map(([w]) => w)).size, 4, start);
-      assert.ok(choices.every(([w, p, raw], i) => /^[a-z]+$/.test(w) && p >= 0 && raw >= 0 && (i === 0 || p <= choices[i - 1][1])), start);
-      assert.ok(Math.abs(choices.reduce((s, [, p]) => s + p, 0) - 100) < 1, start);
+  for (const [level, rounds] of Object.entries(levels)) {
+    assert.ok(rounds.length >= 25, `${level}: enough that a play of 7 rarely repeats`);
+    assert.equal(new Set(rounds.map((r) => r.start)).size, rounds.length, `${level}: no clue twice`);
+    for (const { start, end, first, choices, why } of rounds) {
+      const words = choices.map(([w]) => w);
+      assert.ok(start && end && why, start);
+      assert.equal(words.length, 4, start);
+      assert.equal(new Set(words).size, 4, start);
+      assert.ok(choices.every(([w, now, was], i) => /^[a-z]+$/.test(w) && now >= 0 && was >= 0 && (i === 0 || now <= choices[i - 1][1])), start);
+      for (const i of [1, 2]) assert.ok(choices.reduce((s, c) => s + c[i], 0) < 100.5, start);
+      // The word without the clue is one of the 4, at its odds there, and the clue moves the AI off it.
+      assert.ok(words.indexOf(first[0]) > 0, start);
+      assert.equal(first[1], choices[words.indexOf(first[0])][2], start);
     }
   }
 });

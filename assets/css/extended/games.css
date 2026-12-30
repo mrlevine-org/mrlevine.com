@@ -174,7 +174,14 @@
 .nw-start { font-size: 1.5em; line-height: 1.4; margin: 0 0 16px; }
 .nw-blank { color: var(--secondary); }
 .nw-start:focus { outline: none; }
-.nw-start strong { color: var(--place-game); }
+.nw-start strong, .nw-end strong { color: var(--place-game); }
+.nw-end { font-size: 1.2em; margin: 0 0 20px; }
+.nw-why { margin: 0 0 20px; }
+.nw-was { color: var(--secondary); }
+.nw-how { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 20px; }
+.nw-how li { display: flex; gap: 14px; }
+.nw-how .game-key { flex: none; }
+.nw-how p { margin: 0 0 6px; }
 .nw-said { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-weight: 600; }
 .nw-points { flex: none; padding: 4px 14px; border-radius: 99px; background: var(--place-game); color: var(--theme); font-size: 1.2em; font-variant-numeric: tabular-nums; }
 .nw-bars { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 4px; }

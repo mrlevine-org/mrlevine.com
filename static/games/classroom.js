@@ -15,6 +15,35 @@ export const result = (grade, good, tip) => [
   el("p", { className: good ? "game-good" : "game-tip" }, good ? "Good play" : tip),
 ];
 
+// The site's fade (style.css), between a game's screens: the old one fades out, then the next fades in. Drawn here rather than
+// with view transitions, so older iPhones and Firefox show it too.
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const fade = (node, opacity, duration, easing, more) => node.animate({ opacity }, { duration: still.matches ? 0 : duration, easing, fill: "forwards", ...more }).finished;
+const fadeOut = (node, more) => fade(node, [getComputedStyle(node, more?.pseudoElement).opacity, 0], 180, "ease-in", more);
+const fadeIn = (node, more) => fade(node, [0, 1], 300, "ease-out", more);
+const whole = (dialog, how) => Promise.all([how(dialog), how(dialog, { pseudoElement: "::backdrop" })]);
+const turns = new WeakMap();
+// Fades a dialog's body to its next screen, which draw() puts there. False if another screen, or closing, came first.
+export async function turn(dialog, draw) {
+  const body = dialog.querySelector(".game-body");
+  const mine = (turns.get(dialog) ?? 0) + 1;
+  turns.set(dialog, mine);
+  body.inert = true; // a second tap can't answer or skip a screen on its way out
+  if (body.childElementCount) await fadeOut(body);
+  if (turns.get(dialog) !== mine || !dialog.open) return false;
+  draw();
+  dialog.scrollTop = 0;
+  body.inert = false;
+  fadeIn(body);
+  return true;
+}
+export async function leave(dialog) {
+  turns.set(dialog, -1);
+  dialog.inert = true;
+  await whole(dialog, fadeOut);
+  dialog.close();
+}
+
 // Whether the player last tapped or typed, so a square's outline shows only for a keyboard (games.css).
 addEventListener("pointerdown", () => (document.documentElement.dataset.tapped = ""), true);
 addEventListener("keydown", () => delete document.documentElement.dataset.tapped, true);
@@ -108,28 +137,36 @@ export function classroom(game) {
   }
 
   // Fills a play's dialog with the start screen: the level's picture and name, how to play, and Start. No clock runs yet.
-  function open(card, dialog, start) {
+  // howTo, if the game has one, shows its how-to screen, from a link under Start.
+  function open(card, dialog, start, howTo) {
     const about = document.querySelector(`template[data-start="${game}"]`).content.cloneNode(true);
     const [crumbs, how, time, found, works] = about.children;
     for (const lesson of found.querySelectorAll("a")) if (lesson.dataset.level !== card.dataset.level) lesson.remove();
     const begin = el("button", { type: "button", className: "game-play", textContent: "Start" });
     const close = el("button", { type: "button", className: "game-close", textContent: "×" });
     close.setAttribute("aria-label", "Close");
-    close.addEventListener("click", () => dialog.close());
-    begin.addEventListener("click", () => {
+    close.addEventListener("click", () => leave(dialog));
+    const go = (next) => () => {
       ready = null;
-      dialog.classList.remove("is-ready");
-      start();
-    });
+      return turn(dialog, () => {
+        dialog.classList.remove("is-ready");
+        dialog.querySelector(".game-body").replaceChildren();
+        next();
+      });
+    };
+    begin.addEventListener("click", go(start));
+    const learn = howTo && el("button", { type: "button", className: "game-link", textContent: "How to play" });
+    learn?.addEventListener("click", go(howTo));
     ready = { card, grade: el("span"), who: el("p", { className: "game-who" }) };
     const facts = el("p", { className: "game-facts" }, el("span", {}, time.textContent), ready.grade);
     dialog.classList.add("is-ready");
     dialog.querySelector(".game-body").replaceChildren(
-      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), crumbs, el("h2", { textContent: card.dataset.title }), how, begin, facts, ready.who, found.querySelector("a") && found, works, close),
+      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), crumbs, el("h2", { textContent: card.dataset.title }), how, begin, ...(learn ? [learn] : []), facts, ready.who, found.querySelector("a") && found, works, close),
     );
     renderReady();
     dialog.addEventListener("close", () => (ready = null));
     dialog.showModal();
+    whole(dialog, fadeIn);
     begin.focus();
   }
 
