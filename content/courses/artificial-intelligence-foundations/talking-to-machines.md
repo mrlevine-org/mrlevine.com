@@ -1,7 +1,7 @@
 ---
 title: Talking to Machines
 units: [Problem Solving With AI]
-summary: Change a prompt and see how AI’s response changes.
+summary: Prompt an AI chatbot and see how it responds.
 weight: 10
 standards: [HS-ALG-PS-04]
 ---
