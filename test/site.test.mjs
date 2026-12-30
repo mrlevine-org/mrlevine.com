@@ -238,6 +238,15 @@ test("Loops Explore's assignment is a path of 3 steps, each with its place and t
   assert.deepEqual([...html.matchAll(/<dialog class=how-to id=how-to-(\w+)/g)].map(([, place]) => place), ["code", "journal"], "only for its own places");
 });
 
+// A class day's heading in a path: no number, and never the only thing after itself.
+test("a path's day headings count up from 1, each with a step after it", () => {
+  for (const file of markdown().filter((f) => /^content\/courses\//.test(f))) {
+    const marks = [...readFileSync(file, "utf8").matchAll(/^\{\{< day (\d+) >\}\}\n(.*)$/gm)];
+    assert.deepEqual(marks.map((m) => Number(m[1])), marks.map((_, i) => i + 1), file);
+    for (const [, day, next] of marks) assert.match(next, /^\{\{< (?!day|\/path)/, `${file}: day ${day}`);
+  }
+});
+
 // Every assignment is a path whose times fit its class days (root ADR 0023, 0024, #852).
 const assignment = (text) => {
   const i = text.indexOf("\n## Assignment\n");

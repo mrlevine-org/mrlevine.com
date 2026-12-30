@@ -35,6 +35,11 @@
   width: 2px;
   background: var(--tertiary);
 }
+/* A class day's heading between steps: no number, and no line running into it. */
+.post-content .path > li.path-day { counter-increment: none; margin-left: 0; }
+.post-content .path > li.path-day:not(:first-child) { margin-top: 32px; }
+.path > li.path-day::before, .path > li.path-day::after, .path > li:has(+ .path-day)::after { display: none; }
+.post-content .path-day h3 { margin: 0; }
 .post-content .path > li.idea { padding: 8px 0; }
 .path > li.idea::before { box-sizing: border-box; top: 10px; border: 2px solid var(--primary); background: none; color: var(--primary); }
 .path > li.idea:not(:last-child)::after { top: 46px; bottom: -22px; }
