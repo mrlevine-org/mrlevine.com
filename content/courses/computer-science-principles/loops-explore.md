@@ -1,7 +1,7 @@
 ---
 title: Loops Explore
 units: ["Lists, Loops, and Traversals"]
-summary: Trace a loop, and describe where it exits.
+summary: Trace a loop and describe where it exits.
 weight: 560
 standards: [AAP-2.K.1, AAP-2.K.4, 3A-AP-15]
 ---

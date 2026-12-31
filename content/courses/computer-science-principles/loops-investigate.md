@@ -1,7 +1,7 @@
 ---
 title: Loops Investigate
 units: ["Lists, Loops, and Traversals"]
-summary: Read a for loop, and change how many times it runs.
+summary: Read a for loop and change how many times it runs.
 weight: 570
 standards: [AAP-3.F.1, AAP-3.F.2, AAP-3.F.3, AAP-3.F.4, AAP-3.F.5, AAP-3.F.6, AAP-3.F.7, AAP-3.F.8, 3A-AP-15, 3A-DA-12, 3B-AP-23]
 ---

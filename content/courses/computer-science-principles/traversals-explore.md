@@ -1,7 +1,7 @@
 ---
 title: Traversals Explore
 units: ["Lists, Loops, and Traversals"]
-summary: Use a loop to traverse a list, and trace each round.
+summary: Use a loop to traverse a list and trace each round.
 weight: 600
 standards: [AAP-2.O.1, AAP-2.O.2, AAP-2.O.4, DAT-2.D.6, 3A-AP-14, 3B-AP-10]
 ---

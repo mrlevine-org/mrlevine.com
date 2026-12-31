@@ -570,6 +570,14 @@ test("between pages, the old one is gone before the next one comes in (#1081)", 
   assert.equal(wait, out);
 });
 
+// A list of 3 has 2 commas, so one comma alone is the kind Mr. Levine doesn't want: "Read a loop, and change it" (2026-12-30).
+test("a goal has commas only in a list of 3 or more", () => {
+  for (const file of lessons().filter((f) => readFileSync(f, "utf8").includes("{{< goal >}}"))) {
+    const [, goal] = readFileSync(file, "utf8").match(/^summary: (.*)$/m);
+    assert.notEqual(goal.split(",").length, 2, `${file}: ${goal}`);
+  }
+});
+
 // Mr. Levine doesn't endorse them; students use Code.org's AI chat. A source's address can have one, and a person can be called Claude.
 test("no page names a paid AI product", () => {
   const paid = /\b(ChatGPT|OpenAI|Gemini|Copilot|Claude(?! (Shannon|Monet))|Grok|Perplexity|Midjourney|DeepSeek)\b/i;
