@@ -44,6 +44,14 @@ export async function leave(dialog) {
   dialog.close();
 }
 
+// The × that leaves a game from a screen with no clock.
+export function closer(dialog) {
+  const close = el("button", { type: "button", className: "game-close", textContent: "×" });
+  close.setAttribute("aria-label", "Close");
+  close.addEventListener("click", () => leave(dialog));
+  return close;
+}
+
 // Whether the player last tapped or typed, so a square's outline shows only for a keyboard (games.css).
 addEventListener("pointerdown", () => (document.documentElement.dataset.tapped = ""), true);
 addEventListener("keydown", () => delete document.documentElement.dataset.tapped, true);
@@ -137,15 +145,14 @@ export function classroom(game) {
   }
 
   // Fills a play's dialog with the start screen: the level's picture and name, how to play, and Start. No clock runs yet.
-  // howTo, if the game has one, shows its how-to screen, from a link under Start.
+  // howTo, if the game has one, shows its how-to screen, from a link under Start. It gets the game's rules (its page's works),
+  // which the start screen shows otherwise.
   function open(card, dialog, start, howTo) {
     const about = document.querySelector(`template[data-start="${game}"]`).content.cloneNode(true);
     const [crumbs, how, time, found, works] = about.children;
     for (const lesson of found.querySelectorAll("a")) if (lesson.dataset.level !== card.dataset.level) lesson.remove();
     const begin = el("button", { type: "button", className: "game-play", textContent: "Start" });
-    const close = el("button", { type: "button", className: "game-close", textContent: "×" });
-    close.setAttribute("aria-label", "Close");
-    close.addEventListener("click", () => leave(dialog));
+    const rules = howTo && works.querySelector("ul");
     const go = (next) => () => {
       ready = null;
       return turn(dialog, () => {
@@ -154,14 +161,14 @@ export function classroom(game) {
         next();
       });
     };
-    begin.addEventListener("click", go(start));
+    begin.addEventListener("click", go(() => start(rules)));
     const learn = howTo && el("button", { type: "button", className: "game-link", textContent: "How to play" });
-    learn?.addEventListener("click", go(howTo));
+    learn?.addEventListener("click", go(() => howTo(rules)));
     ready = { card, grade: el("span"), who: el("p", { className: "game-who" }) };
     const facts = el("p", { className: "game-facts" }, el("span", {}, time.textContent), ready.grade);
     dialog.classList.add("is-ready");
     dialog.querySelector(".game-body").replaceChildren(
-      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), crumbs, el("h2", { textContent: card.dataset.title }), how, begin, ...(learn ? [learn] : []), facts, ready.who, found.querySelector("a") && found, works, close),
+      el("div", { className: "game-start" }, el("img", { src: card.querySelector("img").src, alt: "" }), crumbs, el("h2", { textContent: card.dataset.title }), how, begin, ...(learn ? [learn] : []), facts, ready.who, found.querySelector("a") && found, ...(howTo ? [] : [works]), closer(dialog)),
     );
     renderReady();
     dialog.addEventListener("close", () => (ready = null));

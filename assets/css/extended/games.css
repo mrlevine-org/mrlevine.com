@@ -182,6 +182,8 @@
 .nw-how li { display: flex; gap: 14px; }
 .nw-how .game-key { flex: none; }
 .nw-how p { margin: 0 0 6px; }
+.nw-how + ul { margin: 0 0 24px; padding: 16px 0 0 1.4em; border-top: 1px solid var(--border); }
+.nw-how + ul li { margin: 0 0 8px; }
 .nw-said { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-weight: 600; }
 .nw-points { flex: none; padding: 4px 14px; border-radius: 99px; background: var(--place-game); color: var(--theme); font-size: 1.2em; font-variant-numeric: tabular-nums; }
 .nw-bars { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 4px; }

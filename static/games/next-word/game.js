@@ -3,7 +3,7 @@
 // The AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then the AI's real odds
 // (choices.json) show, before the clue and after, the player's pick marked, and why the best word beat the next.
 // Every square on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
-import { classroom, el, leave, result, turn } from "../classroom.js";
+import { classroom, closer, el, leave, result, turn } from "../classroom.js";
 import { nextWord } from "../grades.js";
 
 const SENTENCES = 7;
@@ -183,7 +183,8 @@ function play(card, level) {
   };
 
   // One worked example, the lesson's own, before this device's first play. The start screen's link shows it again.
-  const howTo = async () => {
+  // The game's rules go under it, so everything about how it works is in one place.
+  const howTo = async (rules) => {
     const go = el("button", { type: "button", className: "game-next", textContent: "Got it, play" });
     go.addEventListener("click", start);
     const heading = el("h2", { tabIndex: -1, textContent: "How to play" });
@@ -198,21 +199,23 @@ function play(card, level) {
           { className: "nw-how" },
           step(1, "AI finishes a sentence with the word it thinks is likeliest.", line("", "Opened their", "eyes", "51%")),
           step(2, "Then it gets a clue, and its answer changes.", line("The students", "opened their", "books", "almost 100%")),
-          step(3, "You guess what AI says after the clue. The likelier your word, the more points."),
+          step(3, "You guess what AI says after the clue."),
         ),
+        rules,
         el("div", { className: "game-actions" }, go),
+        closer(dialog),
       );
     });
     if (drawn) heading.focus();
   };
   const SEEN = "game:next-word:how";
-  const begin = () => {
+  const begin = (rules) => {
     let seen = false;
     try {
       seen = localStorage.getItem(SEEN);
       localStorage.setItem(SEEN, "yes");
     } catch {}
-    seen ? start() : howTo();
+    seen ? start() : howTo(rules);
   };
 
   function start() {
