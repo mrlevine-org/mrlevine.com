@@ -1,63 +1,67 @@
 ---
 title: Smart or Just Predictable?
 units: [Problem Solving With AI]
-summary: AI is better suited for certain tasks.
+summary: Compare AI with a person on the same tasks and decide when a person should check its work.
 weight: 40
+standards: [HS-ALG-ML-06, HS-ALG-PS-05, HS-SOC-HU-44]
 ---
 
-{{% param summary %}}
+## Goal
+{{< goal >}}
 
-## Today's Objectives
-- Compare AI and human performance to identify AI’s strengths and weaknesses.
-- Evaluate AI’s reliability and when human oversight is needed.
-- Justify when AI should or shouldn’t be used in real-world cases.
+## Lesson
+### How much AI would you want for each of these?
 
-## Lesson Overview
-### What level of AI involvement are you comfortable with?
-{{< collapse summary="Click here to reveal the answer." >}}
+| Vote with your fingers      | 0 fingers      | 5 fingers |
+|-----------------------------|----------------|-----------|
+| Finding out why you're sick | Only a doctor  | Only AI   |
+| Grading your essay          | Only a teacher | Only AI   |
+| Driving your school bus     | Only a driver  | Only AI   |
 
-Let's do a vote for multiple scenarios:
+{{< collapse >}}
 
-1. Just human
-2. Highly restricted AI involvement
-3. Moderately restricted AI involvement
-4. Slightly restricted AI involvement
-5. Unrestricted AI involvement
-6. Just AI
-
-Scenarios:
-
-- Diagnosing Medical Issues
-- Grading Essays
-- Driving a School Bus
+There's no one right answer. Ask what happens if AI is wrong: the more a mistake could hurt someone, the more a person should be in charge.
 
 {{</ collapse >}}
 
-### What does it mean to say AI hallucinates?
-{{< collapse summary="Click here to reveal the answer." >}}
+### Which of these fruits did AI make up?
+
+```text
+You: Name three fruits that end in "um".
+AI:  Plum, bananum, and strawberrum.
+```
+
+{{< collapse >}}
 
 {{% define "Hallucination" %}}
+
+Bananum and strawberrum. They're hallucinations: AI followed the pattern and didn't check if the words exist.
+
+{{</ collapse >}}
+
+### So is AI smart, or just predictable?
+{{< collapse >}}
+
+It predicts what sounds right, even when it's wrong. A person can understand the problem, check the facts, and take responsibility for a mistake.
 
 {{</ collapse >}}
 
 ## Assignment
 {{< path >}}
 {{< terms "Hallucination" />}}
-{{< step place="journal" time="~10 mins" title="Human vs AI Response Comparison" >}}
-For each task, think about how a human would do compared to AI. Rank each on the following categories:
+{{< step place="journal" time="~4 mins" title="Guess who does it better" >}}
+Copy this table. For each task, guess who does it better: **a person** or **AI**.
 
-- Speed: 1 (extremely slow) - 5 (extremely fast)
-- Accuracy: 1 (extremely inaccurate) - 5 (extremely accurate)
-- Creativity: 1 (not at all creative) - 5 (extremely creative)
-
-As you do each level on Code.org, rank how AI did on the task, then explain whether or not you would recommend using AI for a similar task in the future.
-
-Tasks:
-
-1. Solving a Math Problem
-2. Answering a Creative Question
-3. Providing Historical or Technical Information
+| Task                         | My guess | What I saw |
+|------------------------------|----------|------------|
+| Solve a math problem         |          |            |
+| Answer a creative question   |          |            |
+| Give facts about the past    |          |            |
 {{< /step >}}
-{{< code-org />}}
-{{< question-of-the-day question="Where does AI excel vs struggle?" hint="Think about when and why you would use AI as a collaborator and when you wouldn't." >}}
+{{< code-org time="~15 mins" />}}
+{{< step place="journal" time="~5 mins" title="Decide when to trust AI" >}}
+1. Fill in **What I saw**.
+2. Pick one task. Would you let AI do it? Write why, and who should check its work.
+{{< /step >}}
+{{< question-of-the-day question="Where does AI excel vs struggle?" >}}
 {{< /path >}}
