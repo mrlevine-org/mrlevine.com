@@ -24,39 +24,26 @@ A 2025 Vatican document says AI's training is “fundamentally different from th
 
 {{</ collapse >}}
 
-### What if the data AI learns from is wrong or unfair?
+### Would you train AI to draw doctors with these photos?
+
+| What to check  | 1,000 photos of doctors            |
+|----------------|------------------------------------|
+| Source         | Magazines from the 1980s           |
+| Quality        | 50 show nurses, labeled as doctors |
+| Who's in them  | 900 men and 100 women              |
+| Privacy        | Nobody asked the doctors           |
+
 {{< collapse >}}
 
 {{% define "Training Data" %}}
 
-AI learns that too. If most of its photos of doctors show men, it may draw every doctor as a man.
+Not yet. AI learns whatever is in its data, so it would draw most doctors as men. Better photos would be recent, labeled right, show all kinds of doctors, and be used with permission.
 
 People pick up unfair ideas from what they see and hear, too. But a person can question them and choose to change. AI needs people to fix it.
 
 {{</ collapse >}}
 
-### How does AI get from these words to the next one?
-
-![The words "The students opened their" go into a network of connected circles, and the word "books" comes out.](/images/neural-network.svg)
-
-{{< collapse >}}
-
-{{% define "Neural Network" %}}
-
-First, your words become numbers: vector embeddings. Each circle is a neuron that does one small math step and passes it on, until the network predicts a word.
-
-{{</ collapse >}}
-
-### What kind of AI is a chatbot like ChatGPT?
-{{< collapse >}}
-
-{{% define "Large Language Model (LLM)" %}}
-
-It's a neural network that learned from text on almost every topic. That's why one chatbot can explain, translate, and write code.
-
-{{</ collapse >}}
-
-### Why does AI pick different words here?
+### How does AI predict the next word in a sentence?
 
 | Prompt                       | AI's likely next words |
 |------------------------------|------------------------|
@@ -65,7 +52,24 @@ It's a neural network that learned from text on almost every topic. That's why o
 
 {{< collapse >}}
 
+{{% define "Neural Network" %}}
+
+1. AI splits your prompt into tokens: words, or pieces of words.
+2. Each token becomes numbers: vector embeddings.
+3. Each circle is a neuron that does one small math step and passes it on, until the network predicts the next token.
+
+![The words "The students opened their" go into a network of connected circles, and the word "books" comes out.](/images/neural-network.svg)
+
 AI makes better predictions with more context. “The students” tells it this is about school.
+
+{{</ collapse >}}
+
+### What kind of AI is Code.org's AI chat?
+{{< collapse >}}
+
+{{% define "Large Language Model (LLM)" %}}
+
+It's a neural network that learned from text on almost every topic, from across the Internet. That's why one AI chat can explain, translate, and write code.
 
 {{</ collapse >}}
 
