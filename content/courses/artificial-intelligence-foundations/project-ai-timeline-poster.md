@@ -25,7 +25,7 @@ AI went from **rules people wrote** to **patterns computers learn from data**.
 | **Expert systems**     | 1970s-80s             | Programs like MYCIN use rules from experts to suggest treatments for infections.              |
 | **AI winters**         | Mid-1970s, late 1980s | AI promised too much, so funding and interest dropped. Twice.                 |
 | **Learning from data** | 1990s-2000s           | Computers find patterns in examples instead of following hand-written rules.  |
-| **Deep learning**      | 2012 on               | 2012: AlexNet wins an image contest. 2017: transformers lead to chatbots like ChatGPT. |
+| **Deep learning**      | 2012 on               | 2012: AlexNet wins an image contest. 2017: transformers lead to today's AI chatbots.  |
 
 ### Who shaped AI?
 No single inventor. These are a few of the many people who shaped AI:

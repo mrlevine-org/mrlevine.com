@@ -569,3 +569,9 @@ test("between pages, the old one is gone before the next one comes in (#1081)", 
   const [, wait] = css.match(/::view-transition-new\(root\)\{animation:\d+ms ease-out (\d+)ms[^}]*page-in/);
   assert.equal(wait, out);
 });
+
+// Mr. Levine doesn't endorse them; students use Code.org's AI chat. A source's address can have one, and a person can be called Claude.
+test("no page names a paid AI product", () => {
+  const paid = /\b(ChatGPT|OpenAI|Gemini|Copilot|Claude(?! (Shannon|Monet))|Grok|Perplexity|Midjourney|DeepSeek)\b/i;
+  for (const file of markdown()) assert.doesNotMatch(readFileSync(file, "utf8").replace(/\]\([^)]*\)/g, "]"), paid, file);
+});

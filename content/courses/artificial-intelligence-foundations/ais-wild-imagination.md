@@ -60,7 +60,7 @@ Air Canada's chatbot, which uses AI, gave a traveler the wrong information. It s
 
 This shows that using AI without careful checks can cause big problems, like legal trouble or a damaged reputation. Mistakes like this, called "AI hallucinations," also raise concerns about fairness and accuracy in important areas like news, law, and health. Experts say we need better rules, clear warnings, or human checks to avoid these kinds of problems.
 
-#### Lawyers submitted bogus case law created by ChatGPT. A judge fined them $5,000
+#### Lawyers submitted bogus case law created by AI. A judge fined them $5,000
 _([AP, 2023](https://apnews.com/article/artificial-intelligence-chatgpt-fake-case-lawyers-d6ae9fa79d0542db9e1455397aef381c))_
 
 Two lawyers and their law firm were punished with a fine because they used an AI tool to do legal research, but the information it gave was made up. The lawyers gave the court fake cases that didn’t exist, and when the judge asked about it, they gave confusing and different excuses. Even though they said they were sorry, the court said they had acted carelessly and not in good faith. This shows how using AI without checking the facts can cause big problems and hurt trust in the legal system. It also shows that legal work needs to be carefully checked by people to avoid serious mistakes.

@@ -24,10 +24,10 @@ weight: 110
 ### What is transparency?
 {{% define "Transparency" %}}
 
-### Is OpenAI _really_ open?
+### Do AI companies say what they train on?
 {{< collapse summary="Click here to reveal the answer." >}}
 
-OpenAI has published documentation describing how it trains its models, but it doesn't always name specific datasets. Some creators argue that this lack of transparency makes it hard to know if their work was used, and without attribution, they may not get credit.
+Some describe how they train their models, but they don't always name specific datasets. Some creators argue that this lack of transparency makes it hard to know if their work was used, and without attribution, they may not get credit.
 
 In otherwise, AI companies could be training their models on copyrighted data.
 
@@ -49,7 +49,7 @@ In 2024, the European Union's AI Act passed, requiring companies to say if copyr
 Read each of the following real-world stories and record your answers to the questions.
 
 #### First Story
-In 2023, controversy arose when AI-generated books created using tools like ChatGPT were listed on Amazon under fake author names and marketed as legitimate works.
+In 2023, controversy arose when AI-generated books were listed on Amazon under fake author names and marketed as legitimate works.
 
 Record your answers to the following questions based on your opinion:
 
@@ -57,7 +57,7 @@ Record your answers to the following questions based on your opinion:
 - What should happen if AI uses copyrighted material in training?
 
 #### Second Story
-Debates over "real art" raged in 2022 after an AI-generated artwork titled "Théâtre D'opéra Spatial", created using MidJourney, won first place at the Colorado State Fair's digital art competition.
+Debates over "real art" raged in 2022 after an AI-generated artwork titled "Théâtre D'opéra Spatial" won first place at the Colorado State Fair's digital art competition.
 
 Record your answers to the following questions based on your opinion:
 

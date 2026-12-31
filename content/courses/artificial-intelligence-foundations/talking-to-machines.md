@@ -1,7 +1,7 @@
 ---
 title: Talking to Machines
 units: [Problem Solving With AI]
-summary: Prompt an AI chatbot and see how it responds.
+summary: Prompt AI and see how it responds.
 weight: 10
 standards: [HS-ALG-PS-04]
 ---
@@ -10,7 +10,7 @@ standards: [HS-ALG-PS-04]
 {{< goal >}}
 
 ## Lesson
-### How many U.S. adults have used an artificial intelligence (AI) chatbot like ChatGPT, Gemini, or Copilot?
+### How many U.S. adults have used an artificial intelligence (AI) chatbot?
 {{< collapse >}}
 
 {{% define "Artificial Intelligence (AI)" %}}

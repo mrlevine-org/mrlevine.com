@@ -18,7 +18,7 @@ weight: 310
 
 {{< collapse summary="Click here to reveal the answer." >}}
 
-{{< figure src="/images/ai-generated-pizza-landing-page.png" alt="A pizza restaurant landing page with a charcoal navigation bar, a hero section with a large headline and red Order Now button, three menu cards with prices, an Our Story section, and a footer" caption="Screenshot of a [real web page](/examples/ai-generated-pizza-landing-page/) Claude Opus 5.5 coded from the prompt above, plus extra context from reading this lesson first" >}}
+{{< figure src="/images/ai-generated-pizza-landing-page.png" alt="A pizza restaurant landing page with a charcoal navigation bar, a hero section with a large headline and red Order Now button, three menu cards with prices, an Our Story section, and a footer" caption="Screenshot of a [real web page](/examples/ai-generated-pizza-landing-page/) AI coded from the prompt above, plus extra context from reading this lesson first" >}}
 
 AI builds a page with the same parts you've seen on many other sites:
 
