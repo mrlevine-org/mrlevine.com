@@ -8,9 +8,8 @@ test("a play's grade", () => {
   assert.deepEqual(listTracer(12, 14, true), { grade: 100, good: true });
   assert.deepEqual(listTracer(15, 60, true), { grade: 25, good: false }, "random tapping");
   assert.deepEqual(listTracer(1, 1, false), { grade: 10, good: false }, "ended early");
-  assert.deepEqual(nextWord(600, 5, true), { grade: 100, good: true });
-  assert.deepEqual(nextWord(425, 3, true), { grade: 71, good: false }, "under half favorites");
-  assert.deepEqual(nextWord(400, 4, false), { grade: 67, good: false }, "ended early");
+  assert.deepEqual(nextWord(7, 7), { grade: 100, good: true }, "finished");
+  assert.deepEqual(nextWord(3, 7), { grade: 43, good: false }, "ended early");
 });
 
 test("a level's grade is its best play, plus 10 for each other good play, as classroom's tests have it", () => {

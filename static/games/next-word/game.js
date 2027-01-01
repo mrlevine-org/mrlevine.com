@@ -1,21 +1,20 @@
 // Finish the Sentence's play (once called Next Word, as its files and saved plays still are; classroom ADR 0015): 7 rounds, 25
 // seconds each. The player sees how the AI finishes a sentence, then a clue is added, and they pick which of 4 words it says now.
-// The AI's favorite scores 100, its 2nd 75, its 3rd 50, and a word it almost never says (under 1%) 25. Then the AI's real odds
-// (choices.json) show, before the clue and after, the player's pick marked, and why the best word beat the next.
+// Then the AI's real odds (choices.json) show, before the clue and after, the player's pick marked, and the same few lines on what
+// they mean. No pick is wrong: finishing is 100%, and a play's score is how many picks were the AI's favorite.
 // Every square on the page with data-game="next-word" gets one. Signed-in players' plays save to classroom (../classroom.js).
 import { classroom, closer, el, leave, result, turn } from "../classroom.js";
 import { nextWord } from "../grades.js";
 
 const SENTENCES = 7;
 const SECONDS = 25;
-const POINTS = [100, 75, 50, 25];
-const RARE = 1; // percent: a choice the AI gives less is "almost never", and scores the least
+const RARE = 1; // percent: odds under it show as "<1%"
+const SURE = 99.5; // percent: odds from it up show as ">99%", since AI is never quite certain
+const ABOUT = "This is a fast AI model with its thinking turned off. It blurts out a likely next word, so some of its answers are odd.";
 
 const { levels } = await fetch(new URL("choices.json", import.meta.url)).then((r) => r.json());
 
-// A choice's points: by the AI's rank among the 4, all of the rarest alike.
-const points = (choices, i) => (choices[i][1] < RARE ? POINTS[3] : POINTS[i]);
-const percent = (p) => (p < RARE ? "<1%" : `${Math.round(p)}%`);
+const percent = (p) => (p < RARE ? "<1%" : p >= SURE ? ">99%" : `${Math.round(p)}%`);
 
 const games = classroom("next-word");
 const { cards, render } = games;
@@ -31,7 +30,7 @@ const shuffle = (list) => {
 
 // A word's odds without the clue, then with it: "<1% → 95%", read aloud as "from under 1% to 95%".
 const change = (was, now) => {
-  const said = (p) => (p < RARE ? "under 1%" : percent(p));
+  const said = (p) => percent(p).replace("<", "under ").replace(">", "over ");
   const shown = el("span", { className: "nw-count" }, el("span", { className: "nw-was" }, `${percent(was)} → `), percent(now));
   shown.setAttribute("role", "img");
   shown.setAttribute("aria-label", `from ${said(was)} to ${said(now)}`);
@@ -61,19 +60,17 @@ function play(card, level) {
   const dialog = el("dialog", { className: "game-screen" });
   dialog.setAttribute("aria-label", `Finish the Sentence: ${title}`);
   const clock = el("span", { className: "game-clock" });
-  const score = el("span", { className: "game-score" });
   const quit = el("button", { type: "button", className: "game-quit", textContent: "End play" });
   const timer = el("span", { className: "nw-timer" });
   const body = el("div", { className: "game-body" });
   const live = el("p", { className: "game-live" });
   live.setAttribute("aria-live", "polite");
-  dialog.append(el("div", { className: "game-bar" }, el("strong", {}, title), clock, score, quit), el("div", { className: "nw-time" }, timer), body, live);
+  dialog.append(el("div", { className: "game-bar" }, el("strong", {}, title), clock, quit), el("div", { className: "nw-time" }, timer), body, live);
   document.body.append(dialog);
 
   let sentences = [];
   let at = 0; // the sentence being asked
   let order = []; // the 4 choices' places on screen, as indexes into the AI's order
-  let total = 0;
   let answered = 0;
   let right = 0; // picks that were the AI's favorite
   let left = SECONDS;
@@ -83,7 +80,6 @@ function play(card, level) {
     clock.textContent = `0:${String(left).padStart(2, "0")}`;
     timer.style.width = `${(left / SECONDS) * 100}%`;
     timer.classList.toggle("is-low", left <= 5);
-    score.textContent = `${total} points`;
     if (left === 5) live.textContent = "5 seconds left.";
   };
 
@@ -127,36 +123,35 @@ function play(card, level) {
     if (!ticking) return;
     clearInterval(ticking);
     ticking = null;
-    const { start, end, choices, why } = sentences[at];
-    const got = i == null ? 0 : points(choices, i);
-    total += got;
+    const { start, end, choices } = sentences[at];
     if (i === 0) right++;
     answered++;
     at++;
     tick();
     const [fav, odds] = choices[0];
-    const short = i == null ? "Time ran out" : i === 0 ? "You and AI agree!" : choices[i][1] < RARE ? `AI almost never says “${choices[i][0]}” here` : `That's AI's #${i + 1} pick`;
-    const said = `${short}: ${got} points. AI's favorite: “${fav}” (${percent(odds)}). ${why}`;
-    const next = el("button", { type: "button", className: "game-next", textContent: at < SENTENCES ? "Next round" : "See your score" });
+    const short = i === 0 ? `You and AI both said “${fav}”!` : `${i == null ? "Time ran out." : `You said “${choices[i][0]}.”`} AI says “${fav}” most.`;
+    const means = `Ask it 100 times, and it says “${fav}” ${odds >= SURE ? "nearly every time" : `about ${Math.round(odds)} times`}. That's how likely it is to say it, not how right it is.`;
+    const next = el("button", { type: "button", className: "game-next", textContent: at < SENTENCES ? "Next round" : "Finish" });
     next.addEventListener("click", () => (at < SENTENCES ? ask() : finish()));
     const draw = () =>
       body.replaceChildren(
         el("p", { className: "nw-start" }, el("strong", {}, start), ` ${end} `, el("strong", {}, fav)),
-        el("p", { className: "nw-said" }, el("span", { className: "nw-points" }, `+${got}`), short),
+        el("p", { className: "nw-said" }, short),
         el("p", { className: "nw-of" }, "How likely AI is to say each word: before the clue → after it"),
         bars(choices, i),
-        el("p", { className: "nw-why" }, why),
+        el("p", { className: "nw-why" }, means),
+        el("p", { className: "nw-of" }, ABOUT),
         el("div", { className: "game-actions" }, next),
       );
     if (!(await turn(dialog, draw))) return;
-    live.textContent = said;
+    live.textContent = `${short} ${means}`;
     next.focus();
   };
 
   const finish = async () => {
     clearInterval(ticking);
     ticking = null;
-    const { grade, good } = nextWord(total, right, answered === SENTENCES);
+    const { grade, good } = nextWord(answered, SENTENCES);
     const again = el("button", { type: "button", className: "game-next", textContent: "Play again" });
     const done = el("button", { type: "button", className: "game-quit", textContent: "Done" });
     again.addEventListener("click", start);
@@ -168,9 +163,9 @@ function play(card, level) {
         heading,
         ...(answered
           ? [
-              ...result(grade, good, `A good play is ${SENTENCES} rounds with at least 4 of AI's favorites.`),
-              el("p", {}, `${total} points. You picked AI's favorite ${right} of ${answered} times.`),
-              ...games.finish({ level, score: total, answers: answered, grade, good }, title),
+              ...result(grade, good, `Finish all ${SENTENCES} rounds for 100%.`),
+              el("p", {}, `You and AI agreed ${right} of ${answered} times.`),
+              ...games.finish({ level, score: right, answers: answered, grade, good }, title),
             ]
           : [el("p", { className: "game-result" }, "No answers, so no grade.")]),
         el("div", { className: "game-actions" }, again, done),
@@ -199,7 +194,7 @@ function play(card, level) {
           { className: "nw-how" },
           step(1, "AI finishes a sentence with the word it thinks is likeliest.", line("", "Opened their", "eyes", "51%")),
           step(2, "Then it gets a clue, and its answer changes.", line("The students", "opened their", "books", "almost 100%")),
-          step(3, "You guess what AI says after the clue."),
+          step(3, "You guess what AI says after the clue. There are no wrong answers: you're guessing what AI says, not what's right."),
         ),
         rules,
         el("div", { className: "game-actions" }, go),
@@ -222,7 +217,6 @@ function play(card, level) {
     const ends = new Set(); // a play never has the same sentence twice, with two clues
     sentences = shuffle(levels[level]).filter(({ end }) => !ends.has(end) && ends.add(end)).slice(0, SENTENCES);
     at = 0;
-    total = 0;
     answered = 0;
     right = 0;
     ask();

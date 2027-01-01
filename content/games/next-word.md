@@ -8,9 +8,9 @@ how: See what AI says, add a clue, then tap what it says now.
 time: 3 min
 levels: [little-context, lots-of-context]
 works: |
-  - You get 25 seconds a round. AI's favorite scores 100, its second 75, its third 50, and a word it almost never says 25.
-  - 600 points is 100%. A good play picks AI's favorite at least 4 of 7 times.
-  - The odds are real. An AI finished every sentence ahead of time, with the clue and without it.
+  - You get 25 seconds a round. Finish all 7 rounds for 100%.
+  - The odds are real. A fast AI model finished every sentence ahead of time, with its thinking turned off.
+  - The 4 words may not add up to 100%. The rest went to words we don't show.
 ---
 
 {{< game "next-word" >}}

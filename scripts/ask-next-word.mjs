@@ -85,7 +85,7 @@ const within100 = (ps) => ps.map((p) => round((p * 100) / Math.max(100, ps.reduc
 const most = (pairs) => pairs.sort((a, b) => b[1] - a[1]);
 
 // A round: the 3 or 4 likeliest words with the clue, and the likeliest without it, which has to change.
-async function ask({ start, end, words, why }) {
+async function ask({ start, end, words }) {
   const alone = end[0].toUpperCase() + end.slice(1);
   const whole = `${start} ${end}`;
   const own = await kept(`top|${alone}`, async () => (await call(chat(alone), { max_tokens: 4 })).text.trim().toLowerCase());
@@ -107,7 +107,7 @@ async function ask({ start, end, words, why }) {
   const b = within100(was);
   if (order[0] === first) console.log(`SAME WORD WITH AND WITHOUT THE CLUE: ${whole} ${first}`);
   console.log(`${whole} → ${order.map((w, i) => `${w} ${b[i]}→${a[i]}%`).join(", ")}`);
-  return { start, end, first: [first, b[order.indexOf(first)], first === own], choices: order.map((w, i) => [w, a[i], b[i]]), why };
+  return { start, end, first: [first, b[order.indexOf(first)], first === own], choices: order.map((w, i) => [w, a[i], b[i]]) };
 }
 
 const { levels } = JSON.parse(readFileSync(CANDIDATES, "utf8"));
@@ -117,7 +117,7 @@ for (const [level, rounds] of Object.entries(levels)) {
   for (const r of rounds) out[level].push(await ask(r));
 }
 const about =
-  "Finish the Sentence's rounds (classroom ADR 0015). Each has the end of a sentence, a clue that starts it (start), the AI's likeliest word without the clue (first: word, odds, and whether it's the AI's own top word or only the top of these), 4 choices, likeliest first ([word, its odds with the clue, its odds without], in percent), and why the best beat the next. Made by scripts/ask-next-word.mjs.";
+  "Finish the Sentence's rounds (classroom ADR 0015). Each has the end of a sentence, a clue that starts it (start), the AI's likeliest word without the clue (first: word, odds, and whether it's the AI's own top word or only the top of these), 4 choices, likeliest first ([word, its odds with the clue, its odds without], in percent). Made by scripts/ask-next-word.mjs.";
 const head = { about, model: MODEL, asked: new Date().toISOString().slice(0, 10) };
 const level = (name) => ` ${JSON.stringify(name)}: [\n${out[name].map((s) => `  ${JSON.stringify(s)}`).join(",\n")}\n ]`;
 writeFileSync(FILE, `${JSON.stringify(head, null, 1).slice(0, -2)},\n "levels": {\n${Object.keys(out).map(level).join(",\n")}\n }\n}\n`);

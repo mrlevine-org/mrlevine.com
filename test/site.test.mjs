@@ -329,19 +329,21 @@ test("/games/ lists Finish the Sentence, whose page has a square for each level 
 });
 
 // Finish the Sentence's rounds (classroom ADR 0015, #1390).
-test("Finish the Sentence's rounds each have 4 different choices, likeliest first, a clue that changes the AI's word, and a why", () => {
+test("Finish the Sentence's rounds each have 4 different choices, likeliest first, and a clue that changes the AI's word", () => {
   const { levels } = JSON.parse(readFileSync("static/games/next-word/choices.json", "utf8"));
   assert.deepEqual(Object.keys(levels), ["little-context", "lots-of-context"]);
   for (const [level, rounds] of Object.entries(levels)) {
     assert.ok(rounds.length >= 25, `${level}: enough that a play of 7 rarely repeats`);
     assert.equal(new Set(rounds.map((r) => r.start)).size, rounds.length, `${level}: no clue twice`);
-    for (const { start, end, first, choices, why } of rounds) {
+    for (const { start, end, first, choices } of rounds) {
       const words = choices.map(([w]) => w);
-      assert.ok(start && end && why, start);
+      assert.ok(start && end, start);
       assert.equal(words.length, 4, start);
       assert.equal(new Set(words).size, 4, start);
       assert.ok(choices.every(([w, now, was], i) => /^[a-z]+$/.test(w) && now >= 0 && was >= 0 && (i === 0 || now <= choices[i - 1][1])), start);
       for (const i of [1, 2]) assert.ok(choices.reduce((s, c) => s + c[i], 0) < 100.5, start);
+      // The game says AI says its first word "most", so no word left out can be likelier.
+      assert.ok(choices[0][1] > 50, start);
       // The word without the clue is one of the 4, at its odds there, and the clue moves the AI off it.
       assert.ok(words.indexOf(first[0]) > 0, start);
       assert.equal(first[1], choices[words.indexOf(first[0])][2], start);
